@@ -218,6 +218,7 @@ describe("branding input", () => {
         logoUrl: "https://cdn.example.com/logo.svg",
         panelText: null,
         socialProviders: ["github"],
+        smsSignIn: true,
       },
     });
   });

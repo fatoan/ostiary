@@ -42,7 +42,9 @@
         "invalidEmail": "请输入有效的邮箱地址。",
         "error": "无法发送邮件。请稍后再试。"
       },
-      "addAccountDescription": "此浏览器上已登录的账户将保持登录。"
+      "addAccountDescription": "此浏览器上已登录的账户将保持登录。",
+      "smsCode": "电信短信验证码",
+      "otherMethods": "其他登录方式"
     },
     "emailCode": {
       "title": "使用验证码登录",
@@ -163,7 +165,8 @@
         "usernameTaken": "该用户名已被占用，请换一个。"
       },
       "passwordSignUpOff": "已关闭使用密码注册。请使用以下方式之一创建账户：",
-      "signUpClosed": "此处无法创建新账户。请向管理员申请账户。"
+      "signUpClosed": "此处无法创建新账户。请向管理员申请账户。",
+      "smsSignUp": "使用短信注册"
     },
     "screen": {
       "headline": "一个账户，<accent>畅通所有应用</accent>。",
@@ -188,6 +191,19 @@
       "continue": "继续前往 <app>{name}</app>",
       "unverified": "未经验证的应用。",
       "unverifiedHint": "{name} 未审核此应用：仅在您信任它时继续。"
+    },
+    "smsCode": {
+      "title": "电信短信验证码",
+      "description": "输入中国大陆手机号，获取登录验证码。",
+      "phone": "手机号",
+      "code": "登录验证码",
+      "send": "发送验证码",
+      "resend": "重新发送验证码",
+      "resendIn": "{seconds} 秒后可重新发送",
+      "verify": "登录",
+      "invalidPhone": "请输入中国大陆手机号。",
+      "sendFailed": "验证码短信发送失败。",
+      "verifyFailed": "无法使用此验证码登录。"
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "登录",
             "submit": "登录",
             "noAccount": "没有账户？<link>立即创建</link>"
-          }
+          },
+          "smsSignIn": "电信短信验证码",
+          "smsSignInHint": "全局启用短信登录后，在此应用显示短信登录入口。"
         },
         "claims": {
           "title": "令牌声明",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "用户的会话结束时，Ostiary 会向此 https 地址发送已签名的注销令牌，以便应用也让该用户退出登录。",
           "backchannelSessionLabel": "应用需要会话 ID（sid）",
           "backchannelSessionHint": "让 Ostiary 在注销令牌中加入 sid：应用据此找到要结束的会话。",
-          "successPrivateKey": "不会签发密钥：应用使用由其已注册密钥之一签名的客户端断言进行认证。"
+          "successPrivateKey": "不会签发密钥：应用使用由其已注册密钥之一签名的客户端断言进行认证。",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "强制要求 PKCE",
+          "requirePkceHint": "使用授权码登录时，必须提供代码质询和验证器。",
+          "requirePkcePublic": "公开客户端始终强制要求 PKCE。",
+          "rotatedMethodSecret": "请立即复制新的客户端密钥。该密钥仅显示一次。"
         },
         "rowActions": {
           "menuLabel": "{name} 的操作",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "内置登录方式",
+          "builtInDescription": "请至少保留一种全局登录方式。平台管理员始终可以使用密码或通行密钥登录管理后台。",
+          "password": "邮箱或用户名与密码",
+          "passkey": "使用通行密钥登录",
+          "emailOtp": "通过邮件发送登录验证码",
+          "smsTitle": "电信短信验证码",
+          "smsDescription": "配置中国电信 FFCS Sendsms 网关，用于短信验证码登录。",
+          "smsEnabled": "启用短信登录",
+          "smsAllowSignUp": "允许新手机号自动注册",
+          "url": "接口 URL",
+          "custCode": "客户编码 (cust_code)",
+          "spCode": "服务编码 (sp_code)",
+          "addSerial": "扩展码 (addSerial，可选)",
+          "signatureId": "签名 ID (signature_id，可选)",
+          "gatewayPassword": "网关密钥 (password)",
+          "keepPassword": "留空保留已保存的密钥。",
+          "template": "短信模板",
+          "templateHint": "用 {code} 表示验证码，用 {minutes} 表示有效分钟数。",
+          "testPhone": "测试手机号",
+          "sendTest": "发送测试短信",
+          "testHint": "使用已保存的设置。测试验证码不能用于登录。",
+          "testSent": "网关已接收测试短信。",
+          "testFailed": "测试短信发送失败，请检查网关配置。",
+          "saved": "登录配置已保存。",
+          "saveFailed": "登录配置保存失败。",
+          "noGlobalSignIn": "请至少保留一种已启用的全局登录方式。",
+          "missingSmsFields": "请填写接口 URL、客户编码、服务编码和网关密钥。",
+          "invalidSmsUrl": "请输入不含凭据或片段的 HTTP 或 HTTPS 网关 URL。",
+          "invalidSmsTemplate": "短信模板必须包含验证码占位符。",
+          "invalidPhone": "请输入中国大陆手机号。"
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "此账户暂时无法删除。关闭此窗口即可查看原因。",
         "impersonating": "管理员正在查看此账户时，无法删除该账户。",
         "failed": "无法开始删除。请重试。"
-      }
+      },
+      "phoneOnlyDeletion": "仅通过手机号注册的账号，请联系管理员删除。"
     },
     "impersonation": {
       "viewingAs": "你正在以 <strong>{email}</strong> 的身份查看此账户。",

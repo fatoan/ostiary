@@ -13,11 +13,14 @@ import { revokeUserAccess } from "@ostiary/core/lib/security/user-access-revocat
 import { isExternalSignInPath } from "@ostiary/core/lib/security/external-sign-in";
 import { PUBLIC_ORGANIZATION_ID } from "@ostiary/core/lib/organization-public";
 import { joinPublicOrganization } from "@ostiary/core/lib/public-organization-membership";
+import { currentSmsProvider } from "@ostiary/core/lib/sms-provider";
+import { isPlaceholderEmail } from "@ostiary/core/lib/phone";
 import { env } from "@ostiary/core/lib/env";
 import { completeUserErasure, prepareUserErasure, type ErasurePlan } from "@ostiary/core/lib/account-data/erasure";
 import { emitWebhookEvents } from "@ostiary/core/lib/webhooks/outbox";
 import { makeEvent, memberSnapshot } from "@ostiary/core/lib/webhooks/events";
 import { auditActor } from "@ostiary/core/lib/auth-hooks/audit-hook";
+import { guardSignInSession } from "@ostiary/core/lib/auth-hooks/sign-in-methods";
 import { TWO_STEP_SIGN_IN_PATHS } from "@ostiary/core/lib/auth-hooks/sign-in-plugins";
 
 /** First-run setup: these addresses get the admin role once proven, see admin/admin-emails.ts. */
@@ -74,6 +77,19 @@ export function databaseHooks() {
         user: {
             create: {
                 before: async (newUser, context) => {
+                    if (context?.path === "/phone-number/verify") {
+                        // The phone plugin reaches this hook only after consuming a valid OTP.
+                        if (!(await currentSmsProvider())?.allowSignUp) {
+                            throw new APIError("FORBIDDEN", { message: "SMS registration is disabled.", code: "SMS_SIGN_UP_DISABLED" });
+                        }
+                        return { data: { ...newUser, emailVerified: false } };
+                    }
+                    if (newUser.phoneNumber != null || newUser.phoneNumberVerified === true) {
+                        throw new APIError("BAD_REQUEST", { message: "Verify the phone number by SMS.", code: "PHONE_VERIFICATION_REQUIRED" });
+                    }
+                    if (isPlaceholderEmail(newUser.email)) {
+                        throw new APIError("BAD_REQUEST", { message: "Use an email address that can receive mail.", code: "INVALID_EMAIL" });
+                    }
                     await refuseEmailAlias(newUser.email, context?.path);
                     // Only with an address the provider verified, never through SSO or SCIM. A
                     // password sign-up is promoted when its address is verified (update hook).
@@ -86,6 +102,15 @@ export function databaseHooks() {
                 },
             },
             update: {
+                before: async (changes, context) => {
+                    if (typeof changes.email === "string" && isPlaceholderEmail(changes.email)) {
+                        throw new APIError("BAD_REQUEST", { message: "Use an email address that can receive mail.", code: "INVALID_EMAIL" });
+                    }
+                    // Only the OTP-verification endpoint may write the phone identity.
+                    if (context?.path !== "/phone-number/verify" && (changes.phoneNumber !== undefined || changes.phoneNumberVerified !== undefined)) {
+                        throw new APIError("BAD_REQUEST", { message: "Verify the phone number by SMS.", code: "PHONE_VERIFICATION_REQUIRED" });
+                    }
+                },
                 // A banned account loses its API keys (admin ban; a ban written elsewhere, such
                 // as SCIM deactivation, is also refused at verification). Deleting an account
                 // deletes its keys with it (foreign key).
@@ -122,7 +147,8 @@ export function databaseHooks() {
         },
         session: {
             create: {
-                before: async (sess) => {
+                before: async (sess, ctx) => {
+                    if (ctx) await guardSignInSession(ctx, sess.userId);
                     // The policy's session lifetime (Better Auth only reads its own at start-up).
                     const expiresAt = policySessionExpiry(new Date(sess.expiresAt), await currentAuthPolicy());
                     return {

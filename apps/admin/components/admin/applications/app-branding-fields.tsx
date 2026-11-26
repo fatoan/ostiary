@@ -19,6 +19,7 @@ export type BrandingFormState = {
   logoSource: LogoSource;
   logoUrl: string;
   panelText: string;
+  smsSignIn: boolean;
   socialMode: "all" | "some";
   socialProviders: string[];
 };
@@ -210,6 +211,19 @@ export function SocialProvidersField({
           </p>
         </>
       )}
+    </Field>
+  );
+}
+
+export function SmsSignInField({ form, update }: { form: BrandingFormState; update: UpdateBrandingForm }) {
+  const t = useTranslations("admin.pages.applications.branding");
+  return (
+    <Field>
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" checked={form.smsSignIn} onChange={(event) => update("smsSignIn", event.target.checked)} />
+        {t("smsSignIn")}
+      </label>
+      <p className="text-muted-foreground text-xs">{t("smsSignInHint")}</p>
     </Field>
   );
 }

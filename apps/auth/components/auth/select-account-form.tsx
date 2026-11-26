@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@ostiary/core/components/ui/card";
 import { addAccountHref, type DeviceAccount } from "@ostiary/core/lib/device-accounts";
+import { displayEmail } from "@ostiary/core/lib/phone";
 import { AuthFormFallback } from "@/components/auth/auth-form-fallback";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -47,7 +48,7 @@ export function SelectAccountForm() {
   // A session from before multi-session was enabled has no device cookie: list it anyway.
   const choices: DeviceAccount[] =
     user && accounts && !accounts.some((a) => a.userId === user.id)
-      ? [{ token: "", userId: user.id, name: user.name ?? "", email: user.email }, ...accounts]
+      ? [{ token: "", userId: user.id, name: user.name ?? "", email: displayEmail(user.email) }, ...accounts]
       : (accounts ?? []);
 
   async function choose(account: DeviceAccount) {
@@ -98,7 +99,7 @@ export function SelectAccountForm() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{label}</span>
-                    {account.name ? <span className="block truncate text-xs text-muted-foreground">{account.email}</span> : null}
+                    {account.name && account.email ? <span className="block truncate text-xs text-muted-foreground">{account.email}</span> : null}
                   </span>
                   {busy === account.userId ? (
                     <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" aria-hidden />

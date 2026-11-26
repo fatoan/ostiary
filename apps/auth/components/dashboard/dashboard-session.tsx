@@ -1,5 +1,6 @@
 "use client";
 
+import { displayEmail } from "@ostiary/core/lib/phone";
 import * as React from "react";
 
 import { authClient } from "@/lib/auth-client";
@@ -43,7 +44,7 @@ function fromLive(live: LiveSession): DashboardSession {
     user: {
       id: user.id,
       name: user.name ?? "",
-      email: user.email,
+      email: displayEmail(user.email),
       emailVerified: Boolean(user.emailVerified),
       username: user.username ?? null,
       displayUsername: user.displayUsername ?? null,

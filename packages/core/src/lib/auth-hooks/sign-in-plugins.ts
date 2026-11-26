@@ -10,7 +10,7 @@ import { type Bag, str } from "@ostiary/core/lib/auth-hooks/values";
 export const PASSWORD_SIGN_IN_PATHS = new Set(["/sign-in/email", "/sign-in/username"]);
 
 /** Sign-ins that may stop for two-factor authentication: passwords and emailed codes. */
-export const TWO_STEP_SIGN_IN_PATHS = new Set([...PASSWORD_SIGN_IN_PATHS, "/sign-in/email-otp"]);
+export const TWO_STEP_SIGN_IN_PATHS = new Set([...PASSWORD_SIGN_IN_PATHS, "/sign-in/email-otp", "/phone-number/verify"]);
 
 type TwoFactorPlugin = ReturnType<typeof twoFactor>;
 
@@ -67,13 +67,13 @@ export const passwordSignInEvents = {
  * code proves the inbox: one factor, like a password. Run the same check after it (trusted
  * device, else the /two-factor challenge), so a code never skips an authenticator.
  */
-export function emailCodeTwoFactor(twoFactorPlugin: TwoFactorPlugin) {
+export function signInCodeTwoFactor(twoFactorPlugin: TwoFactorPlugin) {
     return {
-        id: "ostiary-email-code-two-factor",
+        id: "ostiary-sign-in-code-two-factor",
         hooks: {
             after: twoFactorPlugin.hooks.after.map((hook) => ({
                 ...hook,
-                matcher: (ctx: { path?: string }) => ctx.path === "/sign-in/email-otp",
+                matcher: (ctx: { path?: string }) => ctx.path === "/sign-in/email-otp" || ctx.path === "/phone-number/verify",
             })),
         },
     } satisfies BetterAuthPlugin;

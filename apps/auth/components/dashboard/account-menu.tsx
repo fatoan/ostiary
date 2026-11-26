@@ -33,7 +33,7 @@ function AccountRow({ account, active }: { account: Pick<DeviceAccount, "name" |
       </Avatar>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-medium text-foreground">{account.name || account.email}</span>
-        {account.name ? <span className="truncate text-xs text-muted-foreground">{account.email}</span> : null}
+        {account.name && account.email ? <span className="truncate text-xs text-muted-foreground">{account.email}</span> : null}
       </span>
       {active ? <CheckIcon className="size-4 text-muted-foreground" aria-hidden /> : null}
     </>
@@ -148,7 +148,7 @@ export function AccountMenu({
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={busy} onSelect={() => void signOutActive()}>
           <LogOutIcon className="size-4" aria-hidden />
-          {others.length > 0 ? t("accounts.signOutOf", { email: user.email }) : t("nav.signOut")}
+          {others.length > 0 ? t("accounts.signOutOf", { email: user.email || user.name }) : t("nav.signOut")}
         </DropdownMenuItem>
         {others.length > 0 ? (
           <DropdownMenuItem disabled={busy} onSelect={() => void signOutAll()}>

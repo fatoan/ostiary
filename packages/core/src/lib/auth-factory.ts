@@ -22,6 +22,7 @@ import {
     oneTap,
     openAPI,
     organization,
+    phoneNumber,
     username,
 } from "better-auth/plugins";
 import { twoFactor } from "better-auth/plugins/two-factor";
@@ -36,6 +37,9 @@ import { queueChangeEmailConfirmation } from "@ostiary/core/lib/email/queue-chan
 import { queuePasswordResetEmail } from "@ostiary/core/lib/email/queue-password-reset-email";
 import { queueVerificationEmail } from "@ostiary/core/lib/email/queue-verification-email";
 import { queueSignInCodeEmail } from "@ostiary/core/lib/email/queue-sign-in-code-email";
+import { phoneDisplayName } from "@ostiary/core/lib/phone";
+import { currentSmsProvider, sendSmsOtp } from "@ostiary/core/lib/sms-provider";
+import { idTokenIdentityClaims, phoneClaims, PHONE_CLAIMS, withoutPlaceholderEmail } from "@ostiary/core/lib/oidc-identity-claims";
 import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES } from "@ostiary/core/lib/sign-in-code";
 import { emailLocale } from "@ostiary/core/lib/email/email-locale";
 import { captchaPluginOptions } from "@ostiary/core/lib/captcha";
@@ -108,7 +112,7 @@ import {
     RECENT_SIGN_IN_SECONDS,
 } from "@ostiary/core/lib/auth-hooks/request-guards";
 import {
-    emailCodeTwoFactor,
+    signInCodeTwoFactor,
     externalSignInTwoFactor,
     passwordSignInEvents,
 } from "@ostiary/core/lib/auth-hooks/sign-in-plugins";
@@ -398,14 +402,9 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
             typeof user?.role === "string" ? { role: user.role } : {},
         // 1.7 leaves profile and email claims out of ID tokens (they are on UserInfo).
         // Many OIDC clients read them from the ID token, so keep issuing them per scope.
-        customIdTokenClaims: ({ user, scopes }) => ({
-            ...(scopes.includes("profile")
-                ? { name: user.name, ...(user.image ? { picture: user.image } : {}) }
-                : {}),
-            ...(scopes.includes("email")
-                ? { email: user.email, email_verified: Boolean(user.emailVerified) }
-                : {}),
-        }),
+        customIdTokenClaims: ({ user, scopes }) => idTokenIdentityClaims(user, scopes),
+        customUserInfoClaims: ({ user, scopes }) => phoneClaims(user, scopes),
+        advertisedMetadata: { claims_supported: ["sub", "name", "picture", "given_name", "family_name", "email", "email_verified", ...PHONE_CLAIMS] },
         // Each application's custom claims, set from the admin console (lib/client-claims). An
         // extension, not the options above: those are not told which client the token is for.
         // syncClientRegistration keeps it when it adds or removes the metadata document one.
@@ -441,6 +440,10 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
         trustedOrigins: [...trustedOrigins, "https://appleid.apple.com"],
         disabledPaths: [
             ...UNUSED_EMAIL_OTP_PATHS,
+            "/sign-in/phone-number",
+            "/phone-number/request-password-reset",
+            "/phone-number/reset-password",
+            "/phone-number/forget-password",
             ...API_KEY_PLUGIN_PATHS,
             DELETE_USER_LINK_PATH,
             ...SSO_MANAGEMENT_PATHS,
@@ -589,7 +592,7 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
             // social, One Tap, SSO and verification links (externalSignInTwoFactor). Must come before
             // the OAuth provider: its hook replaces the sign-in response before an authorization resumes.
             twoFactorPlugin,
-            emailCodeTwoFactor(twoFactorPlugin),
+            signInCodeTwoFactor(twoFactorPlugin),
             externalSignInTwoFactor(twoFactorPlugin, baseURL),
             passwordSignInEvents,
             adminEmailChangeUnverifies,
@@ -615,6 +618,38 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
                     queueSignInCodeEmail({ to: email, code: otp, locale });
                 },
             }),
+            phoneNumber({
+                otpLength: SIGN_IN_CODE_LENGTH,
+                expiresIn: SIGN_IN_CODE_MINUTES * 60,
+                allowedAttempts: 3,
+                signUpOnVerification: {
+                    getTempEmail: (phone) => `${phone.slice(1)}@phone.invalid`,
+                    getTempName: phoneDisplayName,
+                },
+                sendOTP: async ({ phoneNumber, code }) => {
+                    const settings = await currentSmsProvider();
+                    if (!settings) throw new APIError("FORBIDDEN", { message: "SMS sign-in is unavailable.", code: "SMS_SIGN_IN_UNAVAILABLE" });
+                    // The plugin writes the verification row before calling sendOTP, outside a transaction.
+                    try {
+                        await sendSmsOtp(settings, phoneNumber, code);
+                    } catch {
+                        throw new APIError("BAD_GATEWAY", { message: "Could not send a verification SMS.", code: "SMS_DELIVERY_FAILED" });
+                    }
+                },
+            }),
+            {
+                id: "ostiary-userinfo-email",
+                hooks: { after: [{
+                    matcher: (ctx) => ctx.path === "/oauth2/userinfo",
+                    handler: createAuthMiddleware(async (ctx) => {
+                        const value = ctx.context.returned;
+                        if (!value || typeof value !== "object" || value instanceof Error) return;
+                        const claims = value as Record<string, unknown>;
+                        const clean = withoutPlaceholderEmail(claims);
+                        if (clean !== claims) return ctx.json(clean);
+                    }),
+                }] },
+            },
             // Optional: off unless CAPTCHA_PROVIDER, CAPTCHA_SITE_KEY and CAPTCHA_SECRET_KEY are set.
             ...(captchaOptions ? [captcha(captchaOptions)] : []),
             // Google One Tap on the sign-in and sign-up pages, off unless turned on for Google in the

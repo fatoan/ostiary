@@ -42,7 +42,9 @@
         "invalidEmail": "Ange en giltig e-postadress.",
         "error": "Det gick inte att skicka mejlet. Försök igen om en minut."
       },
-      "addAccountDescription": "Konton som redan är inloggade i den här webbläsaren förblir inloggade."
+      "addAccountDescription": "Konton som redan är inloggade i den här webbläsaren förblir inloggade.",
+      "smsCode": "SMS-verifiering från China Telecom",
+      "otherMethods": "Andra inloggningsmetoder"
     },
     "emailCode": {
       "title": "Logga in med en kod",
@@ -163,7 +165,8 @@
         "usernameTaken": "Användarnamnet är redan upptaget. Prova ett annat."
       },
       "passwordSignUpOff": "Registrering med lösenord är avstängd. Skapa ditt konto med något av dessa:",
-      "signUpClosed": "Nya konton kan inte skapas här. Be en administratör om ett konto."
+      "signUpClosed": "Nya konton kan inte skapas här. Be en administratör om ett konto.",
+      "smsSignUp": "Registrera med SMS"
     },
     "screen": {
       "headline": "Ett konto för <accent>alla dina appar</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Fortsätt till <app>{name}</app>",
       "unverified": "Overifierad app.",
       "unverifiedHint": "{name} har inte granskat den: fortsätt bara om du litar på den."
+    },
+    "smsCode": {
+      "title": "SMS-verifiering från China Telecom",
+      "description": "Ange ditt mobilnummer från Fastlandskina för att få en inloggningskod.",
+      "phone": "Mobilnummer",
+      "code": "Inloggningskod",
+      "send": "Skicka kod",
+      "resend": "Skicka koden igen",
+      "resendIn": "Skicka igen om {seconds} s",
+      "verify": "Logga in",
+      "invalidPhone": "Ange ett mobilnummer från Fastlandskina.",
+      "sendFailed": "Det gick inte att skicka verifieringsmeddelandet.",
+      "verifyFailed": "Det gick inte att logga in med den här koden."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Logga in",
             "submit": "Logga in",
             "noAccount": "Inget konto? <link>Skapa ett</link>"
-          }
+          },
+          "smsSignIn": "SMS-verifiering från China Telecom",
+          "smsSignInHint": "Visa inloggning via sms för den här appen när metoden är aktiverad globalt."
         },
         "claims": {
           "title": "Token-claims",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "När en användares session tar slut skickar Ostiary en signerad utloggningstoken till denna https-URL så att appen också kan logga ut användaren.",
           "backchannelSessionLabel": "Appen behöver sessions-ID (sid)",
           "backchannelSessionHint": "Ber Ostiary att ta med sid i utloggningstoken: appen använder det för att hitta sessionen som ska avslutas.",
-          "successPrivateKey": "Ingen hemlighet utfärdas: appen autentiserar sig med ett klientpåstående signerat med en av dess registrerade nycklar."
+          "successPrivateKey": "Ingen hemlighet utfärdas: appen autentiserar sig med ett klientpåstående signerat med en av dess registrerade nycklar.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Kräv PKCE",
+          "requirePkceHint": "Kräv en kodutmaning och en kodverifierare i auktoriseringskodflödet.",
+          "requirePkcePublic": "Publika klienter kräver alltid PKCE.",
+          "rotatedMethodSecret": "Kopiera den nya hemligheten nu. Den visas bara en gång."
         },
         "rowActions": {
           "menuLabel": "Åtgärder för {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Inbyggda inloggningsmetoder",
+          "builtInDescription": "Behåll minst en global inloggningsmetod aktiverad. Plattformsadministratörer kan alltid logga in i administratörskonsolen med lösenord eller nyckel.",
+          "password": "E-postadress eller användarnamn och lösenord",
+          "passkey": "Logga in med passkey",
+          "emailOtp": "Mejla mig en inloggningskod",
+          "smsTitle": "SMS-verifiering från China Telecom",
+          "smsDescription": "Konfigurera China Telecoms FFCS Sendsms-gateway för inloggning via sms.",
+          "smsEnabled": "Aktivera SMS-inloggning",
+          "smsAllowSignUp": "Skapa konton för nya telefonnummer",
+          "url": "Gatewayens webbadress",
+          "custCode": "Kundkod (cust_code)",
+          "spCode": "Tjänstekod (sp_code)",
+          "addSerial": "Anknytning (addSerial, valfritt)",
+          "signatureId": "Signatur-ID (signature_id, valfritt)",
+          "gatewayPassword": "Lösenord till gatewayen",
+          "keepPassword": "Lämna tomt för att behålla det sparade lösenordet.",
+          "template": "Sms-mall",
+          "templateHint": "Använd {code} för koden och {minutes} för giltighetstiden i minuter.",
+          "testPhone": "Mobilnummer för test",
+          "sendTest": "Skicka test-SMS",
+          "testHint": "Använder de sparade inställningarna. Testkoden kan inte användas för inloggning.",
+          "testSent": "Gatewayen godkände testmeddelandet.",
+          "testFailed": "Det gick inte att skicka testmeddelandet. Kontrollera gatewayens inställningar.",
+          "saved": "Inloggningsinställningarna har sparats.",
+          "saveFailed": "Det gick inte att spara inloggningsinställningarna.",
+          "noGlobalSignIn": "Behåll minst en inloggningsmetod aktiverad.",
+          "missingSmsFields": "Ange gatewayens webbadress, kundkod, tjänstekod och lösenord.",
+          "invalidSmsUrl": "Ange en HTTP- eller HTTPS-adress till gatewayen utan inloggningsuppgifter eller fragment.",
+          "invalidSmsTemplate": "Mallen måste innehålla en platshållare för verifieringskoden.",
+          "invalidPhone": "Ange ett mobilnummer från Fastlandskina."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Kontot kan inte raderas än. Stäng det här fönstret för att se varför.",
         "impersonating": "Ett konto kan inte raderas medan en administratör visar det.",
         "failed": "Det gick inte att starta raderingen. Försök igen."
-      }
+      },
+      "phoneOnlyDeletion": "Kontakta en administratör om du vill ta bort ett konto som registrerats med ett telefonnummer."
     },
     "impersonation": {
       "viewingAs": "Du visar det här kontot som <strong>{email}</strong>.",

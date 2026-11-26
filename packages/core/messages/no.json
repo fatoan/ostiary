@@ -42,7 +42,9 @@
         "invalidEmail": "Skriv inn en gyldig e-postadresse.",
         "error": "Kunne ikke sende e-posten. Prøv igjen om ett minutt."
       },
-      "addAccountDescription": "Kontoer som allerede er logget inn i denne nettleseren, forblir logget inn."
+      "addAccountDescription": "Kontoer som allerede er logget inn i denne nettleseren, forblir logget inn.",
+      "smsCode": "SMS-verifisering fra China Telecom",
+      "otherMethods": "Andre påloggingsmetoder"
     },
     "emailCode": {
       "title": "Logg inn med en kode",
@@ -163,7 +165,8 @@
         "usernameTaken": "Det brukernavnet er allerede tatt. Prøv et annet."
       },
       "passwordSignUpOff": "Registrering med passord er slått av. Opprett kontoen din med en av disse:",
-      "signUpClosed": "Nye kontoer kan ikke opprettes her. Be en administrator om en konto."
+      "signUpClosed": "Nye kontoer kan ikke opprettes her. Be en administrator om en konto.",
+      "smsSignUp": "Registrer deg med SMS"
     },
     "screen": {
       "headline": "Én konto for <accent>alle appene dine</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Fortsett til <app>{name}</app>",
       "unverified": "Ubekreftet app.",
       "unverifiedHint": "{name} har ikke gjennomgått den: fortsett bare hvis du stoler på den."
+    },
+    "smsCode": {
+      "title": "SMS-verifisering fra China Telecom",
+      "description": "Oppgi mobilnummeret ditt fra Fastlands-Kina for å motta en innloggingskode.",
+      "phone": "Mobilnummer",
+      "code": "Innloggingskode",
+      "send": "Send kode",
+      "resend": "Send koden på nytt",
+      "resendIn": "Send på nytt om {seconds} s",
+      "verify": "Logg inn",
+      "invalidPhone": "Oppgi et mobilnummer fra Fastlands-Kina.",
+      "sendFailed": "Kunne ikke sende bekreftelses-SMS.",
+      "verifyFailed": "Kunne ikke logge inn med denne koden."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Logg inn",
             "submit": "Logg inn",
             "noAccount": "Har du ingen konto? <link>Opprett en</link>"
-          }
+          },
+          "smsSignIn": "SMS-verifisering fra China Telecom",
+          "smsSignInHint": "Vis innlogging med SMS for denne appen når metoden er aktivert globalt."
         },
         "claims": {
           "title": "Token-claims",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Når en brukers økt avsluttes, sender Ostiary et signert utloggingstoken til denne https-URL-en, slik at appen også kan logge brukeren ut.",
           "backchannelSessionLabel": "Appen trenger økt-ID-en (sid)",
           "backchannelSessionHint": "Ber Ostiary ta med sid i utloggingstokenet: appen bruker det til å finne økten som skal avsluttes.",
-          "successPrivateKey": "Ingen hemmelighet utstedes: appen autentiserer seg med en klientpåstand signert med en av de registrerte nøklene."
+          "successPrivateKey": "Ingen hemmelighet utstedes: appen autentiserer seg med en klientpåstand signert med en av de registrerte nøklene.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Krev PKCE",
+          "requirePkceHint": "Krev en kodeutfordring og en kodeverifikator i autorisasjonskodeflyten.",
+          "requirePkcePublic": "Offentlige klienter krever alltid PKCE.",
+          "rotatedMethodSecret": "Kopier den nye hemmeligheten nå. Den vises bare én gang."
         },
         "rowActions": {
           "menuLabel": "Handlinger for {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Innebygde påloggingsmetoder",
+          "builtInDescription": "Behold minst én global innloggingsmetode aktivert. Plattformadministratorer kan alltid logge på administratorkonsollen med passord eller tilgangsnøkkel.",
+          "password": "E-post eller brukernavn og passord",
+          "passkey": "Logg inn med passkey",
+          "emailOtp": "Send meg en innloggingskode på e-post",
+          "smsTitle": "SMS-verifisering fra China Telecom",
+          "smsDescription": "Konfigurer China Telecoms FFCS Sendsms-gateway for innlogging med SMS.",
+          "smsEnabled": "Aktiver pålogging med SMS",
+          "smsAllowSignUp": "Opprett kontoer for nye telefonnumre",
+          "url": "Nettadresse til gatewayen",
+          "custCode": "Kundekode (cust_code)",
+          "spCode": "Tjenestekode (sp_code)",
+          "addSerial": "Internnummer (addSerial, valgfritt)",
+          "signatureId": "Signatur-ID (signature_id, valgfritt)",
+          "gatewayPassword": "Passord til gatewayen",
+          "keepPassword": "La feltet stå tomt for å beholde det lagrede passordet.",
+          "template": "SMS-mal",
+          "templateHint": "Bruk {code} for koden og {minutes} for gyldighetstiden i minutter.",
+          "testPhone": "Mobilnummer for test",
+          "sendTest": "Send test-SMS",
+          "testHint": "Bruker de lagrede innstillingene. Testkoden kan ikke brukes til innlogging.",
+          "testSent": "Gatewayen godtok test-SMS-en.",
+          "testFailed": "Kunne ikke sende test-SMS-en. Kontroller innstillingene for gatewayen.",
+          "saved": "Innloggingsinnstillingene er lagret.",
+          "saveFailed": "Kunne ikke lagre innloggingsinnstillingene.",
+          "noGlobalSignIn": "Behold minst én innloggingsmetode aktivert.",
+          "missingSmsFields": "Angi nettadresse til gatewayen, kundekode, tjenestekode og passord.",
+          "invalidSmsUrl": "Angi en HTTP- eller HTTPS-adresse til gatewayen uten påloggingsinformasjon eller fragment.",
+          "invalidSmsTemplate": "Malen må inneholde plassholderen for bekreftelseskoden.",
+          "invalidPhone": "Oppgi et mobilnummer fra Fastlands-Kina."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Denne kontoen kan ikke slettes ennå. Lukk dette vinduet for å se hvorfor.",
         "impersonating": "En konto kan ikke slettes mens en administrator ser på den.",
         "failed": "Kunne ikke starte slettingen. Prøv igjen."
-      }
+      },
+      "phoneOnlyDeletion": "Kontakt en administrator for å slette en konto som er registrert med et telefonnummer."
     },
     "impersonation": {
       "viewingAs": "Du ser denne kontoen som <strong>{email}</strong>.",

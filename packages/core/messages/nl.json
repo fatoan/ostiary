@@ -42,7 +42,9 @@
         "invalidEmail": "Voer een geldig e-mailadres in.",
         "error": "De e-mail kon niet worden verstuurd. Probeer het over een minuut opnieuw."
       },
-      "addAccountDescription": "Accounts die al zijn aangemeld in deze browser blijven aangemeld."
+      "addAccountDescription": "Accounts die al zijn aangemeld in deze browser blijven aangemeld.",
+      "smsCode": "Sms-verificatie van China Telecom",
+      "otherMethods": "Andere aanmeldmethoden"
     },
     "emailCode": {
       "title": "Inloggen met een code",
@@ -163,7 +165,8 @@
         "usernameTaken": "Die gebruikersnaam is al in gebruik. Probeer een andere."
       },
       "passwordSignUpOff": "Registreren met een wachtwoord staat uit. Maak je account aan met een van deze:",
-      "signUpClosed": "Hier kunnen geen nieuwe accounts worden aangemaakt. Vraag een beheerder om een account."
+      "signUpClosed": "Hier kunnen geen nieuwe accounts worden aangemaakt. Vraag een beheerder om een account.",
+      "smsSignUp": "Registreren via sms"
     },
     "screen": {
       "headline": "Eén account voor <accent>al je apps</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Doorgaan naar <app>{name}</app>",
       "unverified": "Niet-geverifieerde app.",
       "unverifiedHint": "{name} heeft deze niet beoordeeld: ga alleen door als je de app vertrouwt."
+    },
+    "smsCode": {
+      "title": "Sms-verificatie van China Telecom",
+      "description": "Voer je mobiele nummer van het Chinese vasteland in om een aanmeldcode te ontvangen.",
+      "phone": "Mobiel nummer",
+      "code": "Inlogcode",
+      "send": "Code versturen",
+      "resend": "Code opnieuw verzenden",
+      "resendIn": "Opnieuw verzenden over {seconds} s",
+      "verify": "Inloggen",
+      "invalidPhone": "Voer een mobiel nummer van het Chinese vasteland in.",
+      "sendFailed": "De verificatie-sms kon niet worden verzonden.",
+      "verifyFailed": "Aanmelden met deze code is mislukt."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Inloggen",
             "submit": "Inloggen",
             "noAccount": "Geen account? <link>Maak er een aan</link>"
-          }
+          },
+          "smsSignIn": "Sms-verificatie van China Telecom",
+          "smsSignInHint": "Toont aanmelden via sms voor deze app als die methode algemeen is ingeschakeld."
         },
         "claims": {
           "title": "Token-claims",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Wanneer de sessie van een gebruiker eindigt, stuurt Ostiary een ondertekend uitlogtoken naar deze https-URL, zodat de app de gebruiker ook uitlogt.",
           "backchannelSessionLabel": "De app heeft de sessie-ID (sid) nodig",
           "backchannelSessionHint": "Laat Ostiary sid in het uitlogtoken opnemen: de app gebruikt die om de te beëindigen sessie te vinden.",
-          "successPrivateKey": "Er wordt geen geheim uitgegeven: de app authenticeert zich met een client-assertion die is ondertekend met een van haar geregistreerde sleutels."
+          "successPrivateKey": "Er wordt geen geheim uitgegeven: de app authenticeert zich met een client-assertion die is ondertekend met een van haar geregistreerde sleutels.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "PKCE vereisen",
+          "requirePkceHint": "Vereist een code challenge en een code verifier voor de autorisatiecodestroom.",
+          "requirePkcePublic": "Voor openbare clients is PKCE altijd verplicht.",
+          "rotatedMethodSecret": "Kopieer het nieuwe geheim nu. Het wordt slechts één keer getoond."
         },
         "rowActions": {
           "menuLabel": "Acties voor {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Ingebouwde aanmeldmethoden",
+          "builtInDescription": "Houd ten minste één algemene aanmeldmethode ingeschakeld. Platformbeheerders kunnen zich altijd met een wachtwoord of toegangssleutel aanmelden bij de beheerconsole.",
+          "password": "E-mailadres of gebruikersnaam en wachtwoord",
+          "passkey": "Inloggen met passkey",
+          "emailOtp": "Stuur mij een inlogcode per e-mail",
+          "smsTitle": "Sms-verificatie van China Telecom",
+          "smsDescription": "Configureer de FFCS Sendsms-gateway van China Telecom voor aanmelden via sms.",
+          "smsEnabled": "Aanmelden via sms inschakelen",
+          "smsAllowSignUp": "Accounts maken voor nieuwe telefoonnummers",
+          "url": "Gateway-URL",
+          "custCode": "Klantcode (cust_code)",
+          "spCode": "Servicecode (sp_code)",
+          "addSerial": "Extensie (addSerial, optioneel)",
+          "signatureId": "Handtekening-ID (signature_id, optioneel)",
+          "gatewayPassword": "Gatewaywachtwoord",
+          "keepPassword": "Laat leeg om het opgeslagen wachtwoord te behouden.",
+          "template": "Sms-sjabloon",
+          "templateHint": "Gebruik {code} voor de code en {minutes} voor de geldigheidsduur in minuten.",
+          "testPhone": "Mobiel nummer voor de test",
+          "sendTest": "Test-sms versturen",
+          "testHint": "Gebruikt de opgeslagen instellingen. Met de testcode kun je je niet aanmelden.",
+          "testSent": "De gateway heeft de test-sms geaccepteerd.",
+          "testFailed": "De test-sms kon niet worden verzonden. Controleer de gateway-instellingen.",
+          "saved": "Aanmeldinstellingen opgeslagen.",
+          "saveFailed": "De aanmeldinstellingen konden niet worden opgeslagen.",
+          "noGlobalSignIn": "Houd ten minste één aanmeldmethode ingeschakeld.",
+          "missingSmsFields": "Voer de gateway-URL, klantcode, servicecode en het wachtwoord in.",
+          "invalidSmsUrl": "Voer een HTTP- of HTTPS-gateway-URL in zonder inloggegevens of fragment.",
+          "invalidSmsTemplate": "Het sjabloon moet de tijdelijke aanduiding voor de verificatiecode bevatten.",
+          "invalidPhone": "Voer een mobiel nummer van het Chinese vasteland in."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Dit account kan nog niet worden verwijderd. Sluit dit venster om te zien waarom.",
         "impersonating": "Een account kan niet worden verwijderd terwijl een beheerder het bekijkt.",
         "failed": "Het verwijderen kon niet worden gestart. Probeer het opnieuw."
-      }
+      },
+      "phoneOnlyDeletion": "Neem contact op met een beheerder om een met een telefoonnummer geregistreerd account te verwijderen."
     },
     "impersonation": {
       "viewingAs": "Je bekijkt dit account als <strong>{email}</strong>.",

@@ -115,6 +115,7 @@ export default async function AdminApplicationsPage({
           name: client.name ?? client.clientId,
           public: client.tokenEndpointAuthMethod === "none",
           skipConsent: client.skipConsent,
+          requirePkce: true,
           disabled: client.disabled,
           tokenEndpointAuthMethod:
             client.tokenEndpointAuthMethod === "none" || client.tokenEndpointAuthMethod === "client_secret_post"

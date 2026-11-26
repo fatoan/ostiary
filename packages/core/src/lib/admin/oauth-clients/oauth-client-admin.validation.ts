@@ -3,6 +3,8 @@ import { isUsableLogoUri } from "@ostiary/core/lib/app-icons/site";
 import { ENV_API_SCOPES, OIDC_SCOPES } from "@ostiary/core/lib/oauth-scopes";
 
 import {
+  CONFIDENTIAL_AUTH_METHODS,
+  clientRequiresPkce,
   DEVICE_CODE_GRANT_TYPE,
   isMachineClient,
   type ClientJwks,
@@ -183,6 +185,7 @@ export const createOAuthClientBodySchema = (apiScopes: readonly string[] = ENV_A
       token_endpoint_auth_method: tokenEndpointAuthMethodSchema.default(
         "client_secret_basic",
       ),
+      require_pkce: z.boolean().default(true),
       grant_types: z
         .array(oauthGrantTypeSchema)
         .optional()
@@ -279,6 +282,8 @@ export type CreateOAuthClientBodyInput = z.input<
 const updateOAuthClientBodySchema = (apiScopes: readonly string[] = ENV_API_SCOPES) => z
   .object({
     client_name: z.string().optional(),
+    token_endpoint_auth_method: z.enum(CONFIDENTIAL_AUTH_METHODS).optional(),
+    require_pkce: z.boolean().optional(),
     redirect_uris: z.array(z.string().min(1)).min(1).optional(),
     skip_consent: z.boolean().optional(),
     enable_end_session: z.boolean().optional(),
@@ -309,6 +314,8 @@ const updateOAuthClientBodySchema = (apiScopes: readonly string[] = ENV_API_SCOP
   )
   .transform((data): UpdateOAuthClientAdminInput => {
     const out: UpdateOAuthClientAdminInput = {};
+    if (data.token_endpoint_auth_method !== undefined) out.token_endpoint_auth_method = data.token_endpoint_auth_method;
+    if (data.require_pkce !== undefined) out.require_pkce = data.require_pkce;
     if (data.client_name !== undefined) {
       out.client_name = data.client_name.trim() || undefined;
     }
@@ -403,6 +410,7 @@ export function parseCreateOAuthClientBody(
       client_name: v.client_name,
       ...(v.client_id ? { client_id: v.client_id } : {}),
       token_endpoint_auth_method: v.token_endpoint_auth_method,
+      require_pkce: clientRequiresPkce(v.token_endpoint_auth_method, v.require_pkce),
       grant_types: v.grant_types,
       response_types: v.grant_types.includes("authorization_code") ? ["code"] : [],
       type: v.type,

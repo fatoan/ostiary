@@ -33,13 +33,11 @@ export function EmailCodeSignIn({
   defaultEmail,
   callbackURL,
   captcha: captchaConfig,
-  onUsePassword,
   onTwoFactor,
 }: {
   defaultEmail?: string
   callbackURL: string
   captcha: CaptchaConfig | null
-  onUsePassword: () => void
   /** The account has two-factor authentication: the code was right, the second step is next. */
   onTwoFactor: () => void
 }) {
@@ -134,18 +132,6 @@ export function EmailCodeSignIn({
     if (digits.length === SIGN_IN_CODE_LENGTH && !busy) void verify(digits)
   }
 
-  const backToPassword = (
-    <FieldDescription className="text-center">
-      <button
-        type="button"
-        className="underline underline-offset-4 hover:text-primary disabled:opacity-50"
-        onClick={onUsePassword}
-      >
-        {t("usePassword")}
-      </button>
-    </FieldDescription>
-  )
-
   if (step === "email") {
     return (
       <Card>
@@ -175,7 +161,6 @@ export function EmailCodeSignIn({
                 <Button type="submit" loading={busy} className="w-full sm:w-auto">
                   {busy ? t("sending") : t("send")}
                 </Button>
-                {backToPassword}
               </Field>
             </FieldGroup>
           </form>
@@ -236,7 +221,6 @@ export function EmailCodeSignIn({
                   {t("newCode")}
                 </button>
               </FieldDescription>
-              {backToPassword}
             </Field>
           </FieldGroup>
         </form>

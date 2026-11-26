@@ -8,11 +8,16 @@ import { adminAction, input, type AdminActor } from "@/lib/admin-action";
 import { isSocialProvider, SOCIAL_PROVIDER_META, type SocialProvider } from "@ostiary/core/lib/social-provider-meta";
 import {
   deleteSocialProvider,
+  invalidateSocialProviders,
   reorderSocialProviders,
   saveSocialProvider,
   type SaveResult,
   type SocialProviderInput,
 } from "@ostiary/core/lib/social-providers";
+import { NO_GLOBAL_SIGN_IN, saveSignInMethods, saveSmsProvider, withAvailableSignIn } from "@ostiary/core/lib/sign-in-methods";
+import type { SignInMethods } from "@ostiary/core/lib/sign-in-method-options";
+import { sendTestSms, smsProviderInputSchema, type SmsProviderInput } from "@ostiary/core/lib/sms-provider";
+import { normalizeChinaPhone } from "@ostiary/core/lib/phone";
 import type { ActionResult } from "@/lib/action-result";
 
 /*
@@ -78,7 +83,7 @@ async function saveProviderRun(id: string, input: SocialProviderInput, actor: Ad
       (entry): entry is [string, string | null] => typeof entry[1] === "string" || entry[1] === null,
     ),
   );
-  const result = await saveSocialProvider(
+  const result = await withAvailableSignIn((tx) => saveSocialProvider(
     id,
     {
       enabled: Boolean(input.enabled),
@@ -88,8 +93,11 @@ async function saveProviderRun(id: string, input: SocialProviderInput, actor: Ad
       secrets,
     },
     session.user.id,
-  );
+    tx,
+  ));
+  if (result === NO_GLOBAL_SIGN_IN) return settingsError(result);
   if (!result.ok) return { ok: false, error: await saveError(id, result) };
+  invalidateSocialProviders();
   if (result.changed.length) {
     await audit({
       action: result.created ? "social_provider.create" : "social_provider.update",
@@ -123,6 +131,48 @@ export async function removeProvider(id: string): Promise<ActionResult> {
 async function removeProviderRun(id: string, actor: AdminActor): Promise<ActionResult> {
   const { audit } = actor;
   if (!isSocialProvider(id)) return { ok: false, error: (await getTranslations("admin.pages.signInProviders"))("errors.unknownProvider") };
-  if (await deleteSocialProvider(id)) await audit({ action: "social_provider.delete", target: target(id) });
+  const removed = await withAvailableSignIn((tx) => deleteSocialProvider(id, tx));
+  if (removed === NO_GLOBAL_SIGN_IN) return settingsError(removed);
+  invalidateSocialProviders();
+  if (removed) await audit({ action: "social_provider.delete", target: target(id) });
   return { ok: true };
+}
+
+async function settingsError(key: string): Promise<{ ok: false; error: string }> {
+  const t = await getTranslations("admin.pages.signInProviders.settings");
+  return { ok: false, error: t(key) };
+}
+
+const methodsInput = z.object({ password: z.boolean(), passkey: z.boolean(), emailOtp: z.boolean() });
+
+export async function saveMethods(methods: SignInMethods): Promise<ActionResult> {
+  return adminAction(methodsInput, methods, async (value, { session, audit }) => {
+    const error = await saveSignInMethods(value, session.user.id);
+    if (error) return settingsError(error);
+    await audit({ action: "sign_in_methods.update", metadata: value });
+    return { ok: true };
+  });
+}
+
+export async function saveSmsSettings(settings: SmsProviderInput): Promise<ActionResult> {
+  return adminAction(smsProviderInputSchema, settings, async (value, { session, audit }) => {
+    const error = await saveSmsProvider(value, session.user.id);
+    if (error) return settingsError(error);
+    await audit({ action: "sms_provider.update", metadata: { enabled: value.enabled, allowSignUp: value.allowSignUp } });
+    return { ok: true };
+  });
+}
+
+export async function testSms(phone: string): Promise<ActionResult> {
+  return adminAction(z.string().max(64), phone, async (value, { audit }) => {
+    const number = normalizeChinaPhone(value);
+    if (!number) return settingsError("invalidPhone");
+    try {
+      if (!(await sendTestSms(number))) return settingsError("missingSmsFields");
+    } catch {
+      return settingsError("testFailed");
+    }
+    await audit({ action: "sms_provider.test" });
+    return { ok: true };
+  });
 }

@@ -8,7 +8,7 @@ import { Label } from "@ostiary/core/components/ui/label";
 
 /** The scopes an application may be limited to: the sign-in scopes, then the APIs' scopes. */
 export type ScopeOptions = {
-  /** openid, profile, email, offline_access. */
+  /** openid, profile, email, phone, offline_access. */
   oidcScopes: string[];
   apis: { identifier: string; name: string; scopes: string[] }[];
   /** API scopes no API declares (OAUTH_API_SCOPES). */

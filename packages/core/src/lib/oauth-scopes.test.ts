@@ -24,7 +24,7 @@ describe("unrestrictedApiScopes", () => {
 
   it("gives the auth server and unknown APIs only unowned scopes", () => {
     expect(unrestrictedApiScopes("https://auth.example/api/auth", rows, ["env:write", "a:read"]).sort()).toEqual(
-      ["email", "env:write", "offline_access", "openid", "profile"],
+      ["email", "env:write", "offline_access", "openid", "phone", "profile"],
     );
   });
 });

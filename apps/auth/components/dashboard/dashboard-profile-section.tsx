@@ -165,10 +165,7 @@ export function DashboardProfileSection() {
           </FieldGroup>
         </form>
         <Separator />
-        <DashboardEmailField
-          email={user.email}
-          emailVerified={Boolean(user.emailVerified)}
-        />
+        {user.email && <DashboardEmailField email={user.email} emailVerified={Boolean(user.emailVerified)} />}
       </CardContent>
     </Card>
   );

@@ -42,7 +42,9 @@
         "invalidEmail": "올바른 이메일 주소를 입력하세요.",
         "error": "이메일을 보낼 수 없습니다. 잠시 후 다시 시도하세요."
       },
-      "addAccountDescription": "이 브라우저에 이미 로그인된 계정은 로그인 상태로 유지됩니다."
+      "addAccountDescription": "이 브라우저에 이미 로그인된 계정은 로그인 상태로 유지됩니다.",
+      "smsCode": "차이나텔레콤 SMS 인증",
+      "otherMethods": "다른 로그인 방법"
     },
     "emailCode": {
       "title": "코드로 로그인",
@@ -163,7 +165,8 @@
         "usernameTaken": "이미 사용 중인 사용자 이름입니다. 다른 이름을 입력하세요."
       },
       "passwordSignUpOff": "비밀번호로 가입은 꺼져 있습니다. 다음 중 하나로 계정을 만드세요:",
-      "signUpClosed": "여기서는 새 계정을 만들 수 없습니다. 관리자에게 계정을 요청하세요."
+      "signUpClosed": "여기서는 새 계정을 만들 수 없습니다. 관리자에게 계정을 요청하세요.",
+      "smsSignUp": "SMS로 가입"
     },
     "screen": {
       "headline": "<accent>모든 앱</accent>을 하나의 계정으로.",
@@ -188,6 +191,19 @@
       "continue": "<app>{name}</app>(으)로 계속",
       "unverified": "확인되지 않은 앱입니다.",
       "unverifiedHint": "{name}에서 검토하지 않은 앱입니다. 신뢰하는 경우에만 계속하세요."
+    },
+    "smsCode": {
+      "title": "차이나텔레콤 SMS 인증",
+      "description": "로그인 코드를 받으려면 중국 본토의 휴대전화 번호를 입력하세요.",
+      "phone": "휴대전화 번호",
+      "code": "로그인 코드",
+      "send": "코드 보내기",
+      "resend": "코드 다시 보내기",
+      "resendIn": "{seconds}초 후 다시 보내기",
+      "verify": "로그인",
+      "invalidPhone": "중국 본토의 휴대전화 번호를 입력하세요.",
+      "sendFailed": "인증 SMS를 보내지 못했습니다.",
+      "verifyFailed": "이 코드로 로그인하지 못했습니다."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "로그인",
             "submit": "로그인",
             "noAccount": "계정이 없으신가요? <link>계정 만들기</link>"
-          }
+          },
+          "smsSignIn": "차이나텔레콤 SMS 인증",
+          "smsSignInHint": "SMS 로그인이 전역에서 활성화된 경우 이 앱에 표시합니다."
         },
         "claims": {
           "title": "토큰 클레임",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "사용자의 세션이 끝나면 Ostiary가 이 https URL로 서명된 로그아웃 토큰을 보내 앱에서도 로그아웃할 수 있게 합니다.",
           "backchannelSessionLabel": "앱에 세션 ID(sid)가 필요함",
           "backchannelSessionHint": "로그아웃 토큰에 sid를 넣습니다. 앱은 이를 사용해 종료할 세션을 찾습니다.",
-          "successPrivateKey": "시크릿이 발급되지 않습니다. 앱은 등록된 키 중 하나로 서명한 클라이언트 어설션으로 인증합니다."
+          "successPrivateKey": "시크릿이 발급되지 않습니다. 앱은 등록된 키 중 하나로 서명한 클라이언트 어설션으로 인증합니다.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "PKCE 필수",
+          "requirePkceHint": "인가 코드 흐름에서 코드 챌린지와 코드 검증자를 요구합니다.",
+          "requirePkcePublic": "공개 클라이언트에는 항상 PKCE가 필요합니다.",
+          "rotatedMethodSecret": "새 시크릿을 지금 복사하세요. 한 번만 표시됩니다."
         },
         "rowActions": {
           "menuLabel": "{name} 작업",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "기본 로그인 방법",
+          "builtInDescription": "전역 로그인 방법을 하나 이상 활성화하세요. 플랫폼 관리자는 언제든지 비밀번호 또는 패스키로 관리 콘솔에 로그인할 수 있습니다.",
+          "password": "이메일 또는 사용자 이름과 비밀번호",
+          "passkey": "패스키로 로그인",
+          "emailOtp": "이메일로 로그인 코드 받기",
+          "smsTitle": "차이나텔레콤 SMS 인증",
+          "smsDescription": "SMS 로그인에 사용할 China Telecom FFCS Sendsms 게이트웨이를 설정합니다.",
+          "smsEnabled": "SMS 로그인 사용",
+          "smsAllowSignUp": "새 전화번호에 계정 만들기",
+          "url": "게이트웨이 URL",
+          "custCode": "고객 코드(cust_code)",
+          "spCode": "서비스 코드(sp_code)",
+          "addSerial": "내선 번호(addSerial, 선택 사항)",
+          "signatureId": "서명 ID(signature_id, 선택 사항)",
+          "gatewayPassword": "게이트웨이 비밀번호",
+          "keepPassword": "저장된 비밀번호를 유지하려면 비워 두세요.",
+          "template": "SMS 템플릿",
+          "templateHint": "인증 코드에는 {code}, 유효 시간(분)에는 {minutes}를 사용하세요.",
+          "testPhone": "테스트 휴대전화 번호",
+          "sendTest": "테스트 SMS 보내기",
+          "testHint": "저장된 설정을 사용합니다. 테스트 코드로는 로그인할 수 없습니다.",
+          "testSent": "게이트웨이가 테스트 SMS를 접수했습니다.",
+          "testFailed": "테스트 SMS를 보내지 못했습니다. 게이트웨이 설정을 확인하세요.",
+          "saved": "로그인 설정을 저장했습니다.",
+          "saveFailed": "로그인 설정을 저장하지 못했습니다.",
+          "noGlobalSignIn": "로그인 방법을 하나 이상 활성화하세요.",
+          "missingSmsFields": "게이트웨이 URL, 고객 코드, 서비스 코드 및 비밀번호를 입력하세요.",
+          "invalidSmsUrl": "인증 정보나 프래그먼트가 없는 HTTP 또는 HTTPS 게이트웨이 URL을 입력하세요.",
+          "invalidSmsTemplate": "템플릿에 인증 코드 자리표시자가 있어야 합니다.",
+          "invalidPhone": "중국 본토의 휴대전화 번호를 입력하세요."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "이 계정은 아직 삭제할 수 없습니다. 이 창을 닫으면 이유를 확인할 수 있습니다.",
         "impersonating": "관리자가 보고 있는 동안에는 계정을 삭제할 수 없습니다.",
         "failed": "삭제를 시작할 수 없습니다. 다시 시도하세요."
-      }
+      },
+      "phoneOnlyDeletion": "전화번호로 등록한 계정을 삭제하려면 관리자에게 문의하세요."
     },
     "impersonation": {
       "viewingAs": "<strong>{email}</strong>(으)로 이 계정을 보고 있습니다.",

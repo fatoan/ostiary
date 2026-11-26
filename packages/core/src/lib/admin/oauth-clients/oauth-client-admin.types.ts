@@ -6,6 +6,13 @@ export type TokenEndpointAuthMethod =
   | "client_secret_post"
   | "private_key_jwt";
 
+export const CONFIDENTIAL_AUTH_METHODS = ["client_secret_basic", "client_secret_post", "private_key_jwt"] as const;
+export type ConfidentialAuthMethod = (typeof CONFIDENTIAL_AUTH_METHODS)[number];
+
+export function clientRequiresPkce(method: string | null | undefined, required: boolean | null | undefined): boolean {
+  return method === "none" || required !== false;
+}
+
 export type OAuthClientApplicationType = "web" | "native" | "user-agent-based";
 
 /** RFC 8628 device authorization grant (CLIs, TVs). Same value as Better Auth's constant. */
@@ -37,6 +44,7 @@ export type CreateOAuthClientAdminInput = {
   /** Chosen by the admin, for an app moved from another provider; generated when left out. */
   client_id?: string;
   token_endpoint_auth_method: TokenEndpointAuthMethod;
+  require_pkce: boolean;
   grant_types: OAuthGrantType[];
   /** ["code"] with the authorization_code grant, [] for machine-only clients. */
   response_types: "code"[];
@@ -76,6 +84,8 @@ export type CreateOAuthClientAdminInput = {
  * (`in`); at least one must be set (see validation).
  */
 export type UpdateOAuthClientAdminInput = {
+  token_endpoint_auth_method?: ConfidentialAuthMethod;
+  require_pkce?: boolean;
   client_name?: string;
   redirect_uris?: string[];
   skip_consent?: boolean;

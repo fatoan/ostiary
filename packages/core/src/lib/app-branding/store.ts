@@ -25,6 +25,7 @@ export type AppBrandingSettings = {
   panelText: string | null;
   hasPanelImage: boolean;
   socialProviders: string[] | null;
+  smsSignIn: boolean;
   updatedAt: string | null;
 };
 
@@ -38,6 +39,7 @@ const EMPTY_BRANDING: AppBrandingSettings = {
   panelText: null,
   hasPanelImage: false,
   socialProviders: null,
+  smsSignIn: true,
   updatedAt: null,
 };
 
@@ -61,6 +63,7 @@ export type AuthScreenApp = {
   socialProviders: string[] | null;
   /** Token for links to screens the signed request does not reach (sign-up, reset). */
   token: string;
+  smsSignIn: boolean;
   /** Path that restarts the authorization request after sign-up or a password reset. */
   resumePath: string;
 };
@@ -101,6 +104,7 @@ function toSettings(row: BrandingRow | null): AppBrandingSettings {
     panelText: row.panelText,
     hasPanelImage: Boolean(row.panelImageData && row.panelImageContentType),
     socialProviders: row.socialProviders ?? null,
+    smsSignIn: row.smsSignIn,
     updatedAt: row.updatedAt.toISOString(),
   };
 }
@@ -175,6 +179,7 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
       panelText: null,
       panelImageUrl: null,
       socialProviders: null,
+      smsSignIn: true,
     };
   }
 
@@ -196,6 +201,7 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
     panelText: settings.panelText,
     panelImageUrl: settings.hasPanelImage ? appBrandingAssetPath(row.client.clientId, "panel", version) : null,
     socialProviders: settings.socialProviders,
+    smsSignIn: settings.smsSignIn,
   };
 }
 

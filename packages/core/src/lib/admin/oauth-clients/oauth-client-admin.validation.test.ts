@@ -36,6 +36,16 @@ describe("createOAuthClientBodySchema", () => {
 });
 
 describe("parseCreateOAuthClientBody", () => {
+  it("defaults PKCE to true, forces it for public clients, and accepts confidential POST authentication", () => {
+    const app = { redirect_uris: ["https://x.test/cb"] };
+    expect(parseCreateOAuthClientBody(app)).toMatchObject({ value: { require_pkce: true } });
+    expect(parseCreateOAuthClientBody({ ...app, token_endpoint_auth_method: "none", require_pkce: false }))
+      .toMatchObject({ value: { require_pkce: true } });
+    expect(parseCreateOAuthClientBody({ ...app, token_endpoint_auth_method: "client_secret_post", require_pkce: false }))
+      .toMatchObject({ value: { require_pkce: false, token_endpoint_auth_method: "client_secret_post" } });
+    expect(parseUpdateOAuthClientBody({ token_endpoint_auth_method: "client_secret_post", require_pkce: false }))
+      .toMatchObject({ value: { require_pkce: false, token_endpoint_auth_method: "client_secret_post" } });
+  });
   it("returns ok for valid input", () => {
     const r = parseCreateOAuthClientBody({
       redirect_uris: ["https://x/cb"],

@@ -3,6 +3,7 @@ import { socialProviders as builtInProviders } from "better-auth/social-provider
 
 import { db } from "@ostiary/core/db/index";
 import { socialProvider } from "@ostiary/core/db/schema";
+import type { SettingsTransaction } from "@ostiary/core/lib/app-settings";
 import { env } from "@ostiary/core/lib/env";
 import { refreshingCache } from "@ostiary/core/lib/refreshing-cache";
 import { openSecret, sealSecret } from "@ostiary/core/lib/secret-box";
@@ -101,8 +102,8 @@ function buttonName(id: SocialProvider, row: Row | undefined): string {
   return row?.config.buttonName?.trim() || SOCIAL_PROVIDER_META[id].name;
 }
 
-async function loadSocialProviders(): Promise<Loaded> {
-  const rows = await db.select().from(socialProvider).orderBy(asc(socialProvider.position), asc(socialProvider.id));
+export async function loadSocialProviders(connection: Pick<typeof db, "select"> = db): Promise<Loaded> {
+  const rows = await connection.select().from(socialProvider).orderBy(asc(socialProvider.position), asc(socialProvider.id));
   const fromEnv = envSocialProviders();
   const entries: { id: SocialProvider; name: string; position: number; options: Record<string, unknown>; oneTap: boolean }[] = [];
 
@@ -191,7 +192,7 @@ function currentSocialProviders(): Promise<Loaded> {
 }
 
 /** Makes the next request reload the providers (after an admin change). */
-function invalidateSocialProviders() {
+export function invalidateSocialProviders() {
   cache.invalidate();
 }
 
@@ -341,6 +342,7 @@ export async function saveSocialProvider(
   id: SocialProvider,
   input: SocialProviderInput,
   updatedBy: string | null,
+  tx: SettingsTransaction,
 ): Promise<SaveResult> {
   if (id in envSocialProviders()) {
     return {
@@ -350,7 +352,7 @@ export async function saveSocialProvider(
     };
   }
   const { plain, secret } = providerFieldKeys(id);
-  const [row] = await db.select().from(socialProvider).where(eq(socialProvider.id, id)).limit(1);
+  const [row] = await tx.select().from(socialProvider).where(eq(socialProvider.id, id)).limit(1);
   const stored = row ? decryptSecrets(row) : {};
 
   const config: Record<string, string> = {};
@@ -392,14 +394,13 @@ export async function saveSocialProvider(
   const now = new Date();
   const fields = { config, secrets: sealed, enabled: input.enabled, allowSignUp: input.allowSignUp, oneTap, updatedAt: now, updatedBy };
   if (row) {
-    await db.update(socialProvider).set(fields).where(eq(socialProvider.id, id));
+    await tx.update(socialProvider).set(fields).where(eq(socialProvider.id, id));
   } else {
     // New providers go last on the sign-in page.
-    const rows = await db.select({ position: socialProvider.position }).from(socialProvider);
+    const rows = await tx.select({ position: socialProvider.position }).from(socialProvider);
     const position = rows.reduce((max, r) => Math.max(max, r.position + 1), 0);
-    await db.insert(socialProvider).values({ id, position, ...fields, createdAt: now });
+    await tx.insert(socialProvider).values({ id, position, ...fields, createdAt: now });
   }
-  invalidateSocialProviders();
   return { ok: true, changed, created: !row };
 }
 
@@ -438,8 +439,7 @@ export async function reorderSocialProviders(ids: SocialProvider[], updatedBy: s
 }
 
 /** Forgets a provider's settings (and turns it off). Returns whether there was a row. */
-export async function deleteSocialProvider(id: SocialProvider): Promise<boolean> {
-  const deleted = await db.delete(socialProvider).where(eq(socialProvider.id, id)).returning({ id: socialProvider.id });
-  invalidateSocialProviders();
+export async function deleteSocialProvider(id: SocialProvider, tx: SettingsTransaction): Promise<boolean> {
+  const deleted = await tx.delete(socialProvider).where(eq(socialProvider.id, id)).returning({ id: socialProvider.id });
   return deleted.length > 0;
 }

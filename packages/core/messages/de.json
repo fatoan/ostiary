@@ -42,7 +42,9 @@
         "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
         "error": "Die E-Mail konnte nicht gesendet werden. Versuchen Sie es in einer Minute erneut."
       },
-      "addAccountDescription": "Bereits in diesem Browser angemeldete Konten bleiben angemeldet."
+      "addAccountDescription": "Bereits in diesem Browser angemeldete Konten bleiben angemeldet.",
+      "smsCode": "SMS-Verifizierung von China Telecom",
+      "otherMethods": "Weitere Anmeldemethoden"
     },
     "emailCode": {
       "title": "Mit einem Code anmelden",
@@ -163,7 +165,8 @@
         "usernameTaken": "Dieser Benutzername ist bereits vergeben. Versuchen Sie einen anderen."
       },
       "passwordSignUpOff": "Die Registrierung mit Passwort ist deaktiviert. Erstelle dein Konto mit einem dieser Anbieter:",
-      "signUpClosed": "Hier können keine neuen Konten erstellt werden. Bitte einen Administrator um ein Konto."
+      "signUpClosed": "Hier können keine neuen Konten erstellt werden. Bitte einen Administrator um ein Konto.",
+      "smsSignUp": "Per SMS registrieren"
     },
     "screen": {
       "headline": "Ein Konto für <accent>alle Ihre Apps</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Weiter zu <app>{name}</app>",
       "unverified": "Nicht verifizierte App.",
       "unverifiedHint": "{name} hat sie nicht geprüft: Fahren Sie nur fort, wenn Sie ihr vertrauen."
+    },
+    "smsCode": {
+      "title": "SMS-Verifizierung von China Telecom",
+      "description": "Geben Sie Ihre Mobilfunknummer vom chinesischen Festland ein, um einen Anmeldecode zu erhalten.",
+      "phone": "Mobilfunknummer",
+      "code": "Anmeldecode",
+      "send": "Code senden",
+      "resend": "Code erneut senden",
+      "resendIn": "Erneut senden in {seconds} s",
+      "verify": "Anmelden",
+      "invalidPhone": "Geben Sie eine Mobilfunknummer vom chinesischen Festland ein.",
+      "sendFailed": "Die Bestätigungs-SMS konnte nicht gesendet werden.",
+      "verifyFailed": "Die Anmeldung mit diesem Code ist fehlgeschlagen."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Anmelden",
             "submit": "Anmelden",
             "noAccount": "Kein Konto? <link>Jetzt erstellen</link>"
-          }
+          },
+          "smsSignIn": "SMS-Verifizierung von China Telecom",
+          "smsSignInHint": "Die SMS-Anmeldung für diese App anzeigen, wenn sie global aktiviert ist."
         },
         "claims": {
           "title": "Token-Claims",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Endet die Sitzung eines Benutzers, sendet Ostiary ein signiertes Logout-Token an diese https-URL, damit die App ihn ebenfalls abmeldet.",
           "backchannelSessionLabel": "Die App braucht die Sitzungs-ID (sid)",
           "backchannelSessionHint": "Ostiary nimmt sid in das Logout-Token auf: Die App findet damit die zu beendende Sitzung.",
-          "successPrivateKey": "Es wird kein Secret ausgestellt: Die App authentifiziert sich mit einer Client-Assertion, die mit einem ihrer registrierten Schlüssel signiert ist."
+          "successPrivateKey": "Es wird kein Secret ausgestellt: Die App authentifiziert sich mit einer Client-Assertion, die mit einem ihrer registrierten Schlüssel signiert ist.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "PKCE verlangen",
+          "requirePkceHint": "Beim Autorisierungscode-Verfahren eine Code-Challenge und einen Code-Verifier verlangen.",
+          "requirePkcePublic": "Für öffentliche Clients ist PKCE immer erforderlich.",
+          "rotatedMethodSecret": "Kopieren Sie das neue Secret jetzt. Es wird nur einmal angezeigt."
         },
         "rowActions": {
           "menuLabel": "Aktionen für {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Integrierte Anmeldemethoden",
+          "builtInDescription": "Lassen Sie mindestens eine globale Anmeldemethode aktiviert. Plattformadministratoren können sich weiterhin mit Passwort oder Passkey an der Admin-Konsole anmelden.",
+          "password": "E-Mail-Adresse oder Benutzername und Passwort",
+          "passkey": "Mit Passkey anmelden",
+          "emailOtp": "Anmeldecode per E-Mail senden",
+          "smsTitle": "SMS-Verifizierung von China Telecom",
+          "smsDescription": "Konfigurieren Sie das FFCS-Sendsms-Gateway von China Telecom für die SMS-Anmeldung.",
+          "smsEnabled": "Anmeldung per SMS aktivieren",
+          "smsAllowSignUp": "Konten für neue Mobilfunknummern erstellen",
+          "url": "Gateway-URL",
+          "custCode": "Kundencode (cust_code)",
+          "spCode": "Dienstcode (sp_code)",
+          "addSerial": "Durchwahl (addSerial, optional)",
+          "signatureId": "Signatur-ID (signature_id, optional)",
+          "gatewayPassword": "Gateway-Passwort",
+          "keepPassword": "Leer lassen, um das gespeicherte Passwort beizubehalten.",
+          "template": "SMS-Vorlage",
+          "templateHint": "Verwenden Sie {code} für den Code und {minutes} für die Gültigkeitsdauer in Minuten.",
+          "testPhone": "Mobilfunknummer für den Test",
+          "sendTest": "Test-SMS senden",
+          "testHint": "Verwendet die gespeicherten Einstellungen. Der Testcode ist für die Anmeldung ungültig.",
+          "testSent": "Das Gateway hat die Test-SMS angenommen.",
+          "testFailed": "Die Test-SMS konnte nicht gesendet werden. Prüfen Sie die Gateway-Einstellungen.",
+          "saved": "Anmeldeeinstellungen gespeichert.",
+          "saveFailed": "Die Anmeldeeinstellungen konnten nicht gespeichert werden.",
+          "noGlobalSignIn": "Lassen Sie mindestens eine Anmeldemethode aktiviert.",
+          "missingSmsFields": "Geben Sie Gateway-URL, Kundencode, Dienstcode und Passwort ein.",
+          "invalidSmsUrl": "Geben Sie eine HTTP- oder HTTPS-Gateway-URL ohne Zugangsdaten und ohne Fragment ein.",
+          "invalidSmsTemplate": "Die Vorlage muss den Platzhalter für den Bestätigungscode enthalten.",
+          "invalidPhone": "Geben Sie eine Mobilfunknummer vom chinesischen Festland ein."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Dieses Konto kann noch nicht gelöscht werden. Schließen Sie dieses Fenster, um den Grund zu sehen.",
         "impersonating": "Ein Konto kann nicht gelöscht werden, während ein Administrator es ansieht.",
         "failed": "Die Löschung konnte nicht gestartet werden. Versuchen Sie es erneut."
-      }
+      },
+      "phoneOnlyDeletion": "Wenden Sie sich an einen Administrator, um ein mit einer Mobilfunknummer registriertes Konto zu löschen."
     },
     "impersonation": {
       "viewingAs": "Sie sehen dieses Konto als <strong>{email}</strong>.",

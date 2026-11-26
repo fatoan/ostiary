@@ -4,6 +4,9 @@ import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/admin/common/page-header";
 import { AdminSignInProvidersPanel } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
+import { BuiltInSignInCard, SmsProviderCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { loadSignInMethods } from "@ostiary/core/lib/sign-in-methods";
+import { loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
 import { db } from "@ostiary/core/db/index";
 import { account } from "@ostiary/core/db/schema";
 import { brand } from "@ostiary/core/lib/brand";
@@ -27,7 +30,9 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
   await requireAdminSession();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "admin.pages.signInProviders" });
-  const [providers, linked] = await Promise.all([
+  const [methods, sms, providers, linked] = await Promise.all([
+    loadSignInMethods(),
+    loadSmsProviderAdminView(),
     listSocialProviderSettings(),
     db
       .select({ providerId: account.providerId, count: sql<number>`count(*)::int` })
@@ -38,6 +43,8 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description", { name: brand.name })} />
+      <BuiltInSignInCard initial={methods} />
+      <SmsProviderCard initial={sms} />
       <AdminSignInProvidersPanel
         authAppUrl={env.AUTH_APP_URL ?? ""}
         providers={providers.map((p) => ({

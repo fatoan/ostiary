@@ -1,4 +1,5 @@
-import { and, eq, inArray, like } from "drizzle-orm";
+import { randomBytes } from "node:crypto";
+import { and, eq, inArray, isNull, like } from "drizzle-orm";
 
 import { auth } from "@/lib/auth";
 import { db } from "@ostiary/core/db/index";
@@ -6,6 +7,7 @@ import { oauthClient, oauthClientResource, oauthResource } from "@ostiary/core/d
 import { markAdminRegisteredClient } from "@ostiary/core/lib/client-registration";
 import { withRequestedClientId } from "@ostiary/core/lib/admin/oauth-clients/requested-client-id";
 import {
+  hashClientSecret,
   parseStoredClientSecret,
   previousSecretExpiry,
   SECRET_GRACE_PERIODS,
@@ -15,10 +17,12 @@ import {
 import {
   BACKCHANNEL_WITHOUT_USERS_MESSAGE,
   deviceCodeUpdateError,
+  JWKS_WITHOUT_PRIVATE_KEY_JWT_MESSAGE,
   withDeviceCodeGrant,
 } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.validation";
 import { OIDC_SCOPES } from "@ostiary/core/lib/oauth-scopes";
-import { isMachineClient } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.types";
+import { OAUTH_TOKEN_PREFIXES } from "@ostiary/core/lib/oauth-token-prefixes";
+import { clientRequiresPkce, isMachineClient } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.types";
 import { betterAuthErrorMessage, betterAuthErrorStatus } from "@ostiary/core/lib/api/better-auth-error";
 import {
   BadRequestError,
@@ -92,6 +96,7 @@ export async function createOAuthClientForAdmin(
         ...(input.redirect_uris.length ? { redirect_uris: input.redirect_uris } : {}),
         client_name: input.client_name,
         token_endpoint_auth_method: input.token_endpoint_auth_method,
+        require_pkce: clientRequiresPkce(input.token_endpoint_auth_method, input.require_pkce),
         grant_types: input.grant_types,
         ...(input.response_types.length ? { response_types: input.response_types } : {}),
         // 1.7 knows "web" and "native"; a browser (user-agent-based) app is a web client, made
@@ -257,27 +262,29 @@ export async function updateOAuthClientForAdmin(
     tos_uri: tosUri,
     backchannel_logout_uri: backchannelLogoutUri,
     jwks,
+    token_endpoint_auth_method: authMethod,
+    require_pkce: requestedPkce,
     ...rest
   } = input;
   const clearPostLogoutUris = postLogoutUris !== undefined && postLogoutUris.length === 0;
   let grantTypes: string[] | undefined;
-  let storedGrantTypes: string[] | null = null;
+  const [row] = await db
+    .select({ grantTypes: oauthClient.grantTypes, authMethod: oauthClient.tokenEndpointAuthMethod, clientSecret: oauthClient.clientSecret })
+    .from(oauthClient)
+    .where(eq(oauthClient.clientId, clientId))
+    .limit(1);
+  if (!row) throw new NotFoundError("OAuth client not found");
+  const storedGrantTypes = row.grantTypes;
   const backchannel = backchannelLogoutUri !== undefined || rest.backchannel_logout_session_required !== undefined;
-  if (deviceCode !== undefined || scope !== undefined || jwks !== undefined || backchannel) {
-    const [row] = await db
-      .select({ grantTypes: oauthClient.grantTypes, authMethod: oauthClient.tokenEndpointAuthMethod })
-      .from(oauthClient)
-      .where(eq(oauthClient.clientId, clientId))
-      .limit(1);
-    if (!row) throw new NotFoundError("OAuth client not found");
-    storedGrantTypes = row.grantTypes;
-    if (jwks !== undefined && row.authMethod !== "private_key_jwt") {
-      throw new BadRequestError("Only an app that authenticates with private_key_jwt has keys to replace.");
-    }
-    if (backchannel && isMachineClient(row.grantTypes)) {
-      throw new BadRequestError(BACKCHANNEL_WITHOUT_USERS_MESSAGE);
-    }
-  }
+  if (backchannel && isMachineClient(storedGrantTypes)) throw new BadRequestError(BACKCHANNEL_WITHOUT_USERS_MESSAGE);
+  if (authMethod && row.authMethod === "none") throw new BadRequestError("A public client must keep its authentication method.");
+  const finalMethod = authMethod ?? row.authMethod;
+  const methodChanged = authMethod !== undefined && authMethod !== row.authMethod;
+  const keyAuth = finalMethod === "private_key_jwt";
+  if ((jwks && !keyAuth) || (methodChanged && keyAuth && !jwks)) throw new BadRequestError(JWKS_WITHOUT_PRIVATE_KEY_JWT_MESSAGE);
+  const requirePKCE = requestedPkce === undefined && finalMethod !== "none" ? undefined : clientRequiresPkce(finalMethod, requestedPkce);
+  // Basic and POST use the same secret. A switch from key authentication needs a new one.
+  const newSecret = methodChanged && !keyAuth && !row.clientSecret ? randomBytes(32).toString("base64url") : undefined;
   if (deviceCode !== undefined) {
     // Better Auth replaces the whole grant list, so start from the stored one.
     const refused = deviceCodeUpdateError(storedGrantTypes, deviceCode);
@@ -297,7 +304,7 @@ export async function updateOAuthClientForAdmin(
     ...(backchannelLogoutUri ? { backchannel_logout_uri: backchannelLogoutUri } : {}),
     ...(scope ? { scope, ...machineScopes(grantTypes ?? storedGrantTypes ?? undefined, scope) } : {}),
   };
-  const clears = {
+  const extraFields = {
     ...(logoUri === null ? { icon: null } : {}),
     ...(clearPostLogoutUris ? { postLogoutRedirectUris: null } : {}),
     // No scope list: the app may request every scope (Better Auth's default).
@@ -305,8 +312,12 @@ export async function updateOAuthClientForAdmin(
     ...(policyUri === null ? { policy: null } : {}),
     ...(tosUri === null ? { tos: null } : {}),
     ...(backchannelLogoutUri === null ? { backchannelLogoutUri: null, backchannelLogoutSessionRequired: null } : {}),
-    // Better Auth's update takes no keys: they are written here, checked by clientJwksError.
-    ...(jwks ? { jwks: JSON.stringify(jwks) } : {}),
+    // The Better Auth admin update schema omits these fields.
+    ...(requirePKCE !== undefined ? { requirePKCE } : {}),
+    ...(methodChanged ? { tokenEndpointAuthMethod: finalMethod, jwksUri: null } : {}),
+    ...(keyAuth && methodChanged ? { clientSecret: null } : {}),
+    ...(newSecret ? { clientSecret: hashClientSecret(newSecret) } : {}),
+    ...(jwks ? { jwks: JSON.stringify(jwks), jwksUri: null } : methodChanged ? { jwks: null } : {}),
   };
   let payload: OAuthClientAdminPayload;
   try {
@@ -322,13 +333,20 @@ export async function updateOAuthClientForAdmin(
   } catch (e) {
     throwFromBetterAuthCall(e);
   }
-  // Better Auth only takes a string and a non-empty list: cleared fields are set to null here
-  // once it has accepted the rest of the update.
-  if (Object.keys(clears).length > 0) {
-    await db
-      .update(oauthClient)
-      .set({ ...clears, updatedAt: new Date() })
-      .where(eq(oauthClient.clientId, clientId));
+  // Better Auth has now validated the metadata and authorized this client update.
+  if (Object.keys(extraFields).length > 0) {
+    const [updated] = await db.update(oauthClient)
+      .set({ ...extraFields, updatedAt: new Date() })
+      .where(and(eq(oauthClient.clientId, clientId), row.authMethod === null ? isNull(oauthClient.tokenEndpointAuthMethod) : eq(oauthClient.tokenEndpointAuthMethod, row.authMethod)))
+      .returning({ clientId: oauthClient.clientId });
+    if (!updated) throw new BadRequestError("The client authentication method changed. Reload and try again.");
+    if (requirePKCE !== undefined) payload.require_pkce = requirePKCE;
+    if (methodChanged) {
+      payload.token_endpoint_auth_method = finalMethod;
+      delete payload.jwks_uri;
+      if (!keyAuth) delete payload.jwks;
+    }
+    if (newSecret) payload.client_secret = OAUTH_TOKEN_PREFIXES.clientSecret + newSecret;
     if (logoUri === null) delete payload.logo_uri;
     if (clearPostLogoutUris) delete payload.post_logout_redirect_uris;
     if (scope === null) delete payload.scope;

@@ -121,10 +121,11 @@ export function DashboardDataSection({
               {status.impersonating ? (
                 <p className="text-sm text-muted-foreground">{t("deleteErrors.impersonating")}</p>
               ) : null}
+              {!status.email && <p className="text-sm text-muted-foreground">{t("phoneOnlyDeletion")}</p>}
               <Button
                 type="button"
                 variant="destructive"
-                disabled={blocked || status.impersonating}
+                disabled={blocked || status.impersonating || !status.email}
                 onClick={() => setDeleting(true)}
               >
                 <Trash2Icon className="size-4" aria-hidden />

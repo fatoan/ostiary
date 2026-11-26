@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { orderDeviceAccounts, type DeviceAccount } from "@ostiary/core/lib/device-accounts";
+import { displayEmail } from "@ostiary/core/lib/phone";
 import { authClient } from "@/lib/auth-client";
 
 /**
@@ -21,7 +22,9 @@ export function useDeviceAccounts(activeUserId: string | undefined) {
       // Unreadable (network error): list only the active account rather than load forever.
       .catch(() => [])
       .then((sessions) => {
-        if (!cancelled) setAccounts(orderDeviceAccounts(sessions, activeUserId));
+        if (cancelled) return;
+        const accounts = orderDeviceAccounts(sessions, activeUserId);
+        setAccounts(accounts.map((account) => ({ ...account, email: displayEmail(account.email) })));
       });
     return () => {
       cancelled = true;

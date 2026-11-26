@@ -120,6 +120,7 @@ function mapApiClientToRow(raw: unknown): OAuthApplicationRow | null {
     backchannelLogoutUri,
     backchannelLogoutSessionRequired,
     jwks,
+    requirePkce: publicClient || (o.require_pkce ?? o.requirePKCE) !== false,
     createdAt,
     // Dynamic clients carry the marker in their metadata, which Better Auth returns inline.
     registration: o.ostiary_registration === "dynamic" ? "dynamic" : "admin",

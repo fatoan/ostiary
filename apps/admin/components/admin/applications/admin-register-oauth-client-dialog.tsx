@@ -30,7 +30,7 @@ import {
 } from "@ostiary/core/components/ui/select";
 import { Textarea } from "@ostiary/core/components/ui/textarea";
 import { MotionPanel } from "@ostiary/core/components/motion/motion-panel";
-import { DEVICE_CODE_GRANT_TYPE } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.types";
+import { CONFIDENTIAL_AUTH_METHODS, DEVICE_CODE_GRANT_TYPE, type ConfidentialAuthMethod } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.types";
 import {
   EMPTY_SCOPE_OPTIONS,
   ScopePickerField,
@@ -62,7 +62,7 @@ function issuedCredentials(json: unknown): { clientId: string; secret: string | 
 }
 
 /** A value shown once after registration, with a copy button. */
-function IssuedValue({ label, copyLabel, value }: { label: string; copyLabel: string; value: string }) {
+export function IssuedValue({ label, copyLabel, value }: { label: string; copyLabel: string; value: string }) {
   return (
     <Field>
       <FieldLabel>{label}</FieldLabel>
@@ -119,7 +119,9 @@ export function AdminRegisterOAuthClientDialog({
   const [skipConsent, setSkipConsent] = React.useState(false);
   const [pairwise, setPairwise] = React.useState(false);
   // Confidential and machine apps: a client secret, or private_key_jwt with the app's public keys.
-  const [privateKeyJwt, setPrivateKeyJwt] = React.useState(false);
+  const [authMethod, setAuthMethod] = React.useState<ConfidentialAuthMethod>("client_secret_basic");
+  const [requirePkce, setRequirePkce] = React.useState(true);
+  const privateKeyJwt = authMethod === "private_key_jwt";
   const [jwksRaw, setJwksRaw] = React.useState("");
   const [backchannelUri, setBackchannelUri] = React.useState("");
   const [backchannelSession, setBackchannelSession] = React.useState(false);
@@ -143,7 +145,8 @@ export function AdminRegisterOAuthClientDialog({
     setLimitScopes(false);
     setSkipConsent(false);
     setPairwise(false);
-    setPrivateKeyJwt(false);
+    setAuthMethod("client_secret_basic");
+    setRequirePkce(true);
     setJwksRaw("");
     setBackchannelUri("");
     setBackchannelSession(false);
@@ -162,8 +165,9 @@ export function AdminRegisterOAuthClientDialog({
       client_name: clientName.trim() || undefined,
       client_id: customClientId.trim() || undefined,
       logo_uri: logoUri.trim() || undefined,
+      require_pkce: clientKind === "public" || requirePkce,
     };
-    let auth: Record<string, unknown> = { token_endpoint_auth_method: "client_secret_basic" };
+    let auth: Record<string, unknown> = { token_endpoint_auth_method: authMethod };
     if (clientKind !== "public" && privateKeyJwt) {
       let jwks: unknown;
       try {
@@ -325,19 +329,21 @@ export function AdminRegisterOAuthClientDialog({
                 <Field>
                   <FieldLabel htmlFor="oauth-reg-auth-method">{t("authMethodLabel")}</FieldLabel>
                   <Select
-                    value={privateKeyJwt ? "private_key_jwt" : "client_secret"}
-                    onValueChange={(v) => setPrivateKeyJwt(v === "private_key_jwt")}
+                    value={authMethod}
+                    onValueChange={(v) => setAuthMethod(v as ConfidentialAuthMethod)}
                   >
                     <SelectTrigger id="oauth-reg-auth-method" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="client_secret">{t("authMethodSecret")}</SelectItem>
-                      <SelectItem value="private_key_jwt">{t("authMethodPrivateKey")}</SelectItem>
+                      {CONFIDENTIAL_AUTH_METHODS.map((method) => <SelectItem key={method} value={method}>{t(`tokenMethods.${method}`)}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </Field>
               )}
+              {clientKind !== "machine" && <CheckboxField id="oauth-reg-pkce"
+                checked={clientKind === "public" || requirePkce} disabled={clientKind === "public" || pending}
+                onChange={setRequirePkce} label={t("requirePkce")} hint={t(clientKind === "public" ? "requirePkcePublic" : "requirePkceHint")} />}
               {clientKind !== "public" && privateKeyJwt ? (
                 <Field>
                   <FieldLabel htmlFor="oauth-reg-jwks">{t("jwksLabel")}</FieldLabel>

@@ -42,7 +42,9 @@
         "invalidEmail": "Zadejte platnou e-mailovou adresu.",
         "error": "E-mail se nepodařilo odeslat. Zkuste to znovu za minutu."
       },
-      "addAccountDescription": "Účty, které jsou v tomto prohlížeči už přihlášené, zůstanou přihlášené."
+      "addAccountDescription": "Účty, které jsou v tomto prohlížeči už přihlášené, zůstanou přihlášené.",
+      "smsCode": "Ověření SMS od China Telecom",
+      "otherMethods": "Další možnosti přihlášení"
     },
     "emailCode": {
       "title": "Přihlášení kódem",
@@ -163,7 +165,8 @@
         "usernameTaken": "Toto uživatelské jméno je už obsazené. Zkuste jiné."
       },
       "passwordSignUpOff": "Registrace s heslem je vypnutá. Vytvořte si účet pomocí jednoho z těchto:",
-      "signUpClosed": "Zde nelze vytvářet nové účty. Požádejte správce o účet."
+      "signUpClosed": "Zde nelze vytvářet nové účty. Požádejte správce o účet.",
+      "smsSignUp": "Registrace přes SMS"
     },
     "screen": {
       "headline": "Jeden účet pro <accent>všechny vaše aplikace</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Pokračovat do <app>{name}</app>",
       "unverified": "Neověřená aplikace.",
       "unverifiedHint": "{name} ji nezkontroloval: pokračujte, jen pokud jí důvěřujete."
+    },
+    "smsCode": {
+      "title": "Ověření SMS od China Telecom",
+      "description": "Zadejte své mobilní číslo z pevninské Číny a obdržíte přihlašovací kód.",
+      "phone": "Mobilní číslo",
+      "code": "Přihlašovací kód",
+      "send": "Poslat kód",
+      "resend": "Odeslat kód znovu",
+      "resendIn": "Odeslat znovu za {seconds} s",
+      "verify": "Přihlásit se",
+      "invalidPhone": "Zadejte mobilní číslo z pevninské Číny.",
+      "sendFailed": "Ověřovací SMS se nepodařilo odeslat.",
+      "verifyFailed": "S tímto kódem se nepodařilo přihlásit."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Přihlásit se",
             "submit": "Přihlásit se",
             "noAccount": "Nemáte účet? <link>Vytvořte si ho</link>"
-          }
+          },
+          "smsSignIn": "Ověření SMS od China Telecom",
+          "smsSignInHint": "Zobrazí přihlášení přes SMS pro tuto aplikaci, pokud je globálně zapnuté."
         },
         "claims": {
           "title": "Claimy tokenů",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Když relace uživatele skončí, Ostiary pošle na tuto https adresu podepsaný odhlašovací token, aby jej aplikace také odhlásila.",
           "backchannelSessionLabel": "Aplikace potřebuje ID relace (sid)",
           "backchannelSessionHint": "Ostiary vloží sid do odhlašovacího tokenu: aplikace podle něj najde relaci, kterou má ukončit.",
-          "successPrivateKey": "Nevydává se žádný tajný klíč: aplikace se ověřuje klientským tvrzením podepsaným jedním z jejích registrovaných klíčů."
+          "successPrivateKey": "Nevydává se žádný tajný klíč: aplikace se ověřuje klientským tvrzením podepsaným jedním z jejích registrovaných klíčů.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Vyžadovat PKCE",
+          "requirePkceHint": "U toku s autorizačním kódem vyžaduje výzvu a ověřovač kódu.",
+          "requirePkcePublic": "Veřejní klienti vždy vyžadují PKCE.",
+          "rotatedMethodSecret": "Nový tajný klíč zkopírujte hned. Zobrazí se pouze jednou."
         },
         "rowActions": {
           "menuLabel": "Akce pro {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Vestavěné způsoby přihlášení",
+          "builtInDescription": "Ponechte zapnutý alespoň jeden globální způsob přihlášení. Správci platformy se mohou do konzole správce vždy přihlásit heslem nebo přístupovým klíčem.",
+          "password": "E-mail nebo uživatelské jméno a heslo",
+          "passkey": "Přihlásit se přístupovým klíčem",
+          "emailOtp": "Poslat přihlašovací kód e-mailem",
+          "smsTitle": "Ověření SMS od China Telecom",
+          "smsDescription": "Nastavte bránu FFCS Sendsms společnosti China Telecom pro přihlášení přes SMS.",
+          "smsEnabled": "Povolit přihlášení přes SMS",
+          "smsAllowSignUp": "Vytvářet účty pro nová telefonní čísla",
+          "url": "Adresa URL brány",
+          "custCode": "Kód zákazníka (cust_code)",
+          "spCode": "Kód služby (sp_code)",
+          "addSerial": "Klapka (addSerial, nepovinné)",
+          "signatureId": "ID podpisu (signature_id, nepovinné)",
+          "gatewayPassword": "Heslo brány",
+          "keepPassword": "Pokud chcete ponechat uložené heslo, nechte pole prázdné.",
+          "template": "Šablona SMS",
+          "templateHint": "Použijte {code} pro kód a {minutes} pro dobu platnosti v minutách.",
+          "testPhone": "Zkušební mobilní číslo",
+          "sendTest": "Odeslat zkušební SMS",
+          "testHint": "Použije uložená nastavení. Zkušební kód nelze použít k přihlášení.",
+          "testSent": "Brána přijala zkušební SMS.",
+          "testFailed": "Zkušební SMS se nepodařilo odeslat. Zkontrolujte nastavení brány.",
+          "saved": "Nastavení přihlášení bylo uloženo.",
+          "saveFailed": "Nastavení přihlášení se nepodařilo uložit.",
+          "noGlobalSignIn": "Ponechte zapnutý alespoň jeden způsob přihlášení.",
+          "missingSmsFields": "Zadejte adresu URL brány, kód zákazníka, kód služby a heslo.",
+          "invalidSmsUrl": "Zadejte HTTP nebo HTTPS adresu brány bez přihlašovacích údajů a fragmentu.",
+          "invalidSmsTemplate": "Šablona musí obsahovat zástupný symbol pro ověřovací kód.",
+          "invalidPhone": "Zadejte mobilní číslo z pevninské Číny."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Tento účet zatím nelze smazat. Zavřete toto okno a uvidíte proč.",
         "impersonating": "Účet nelze smazat, když si ho prohlíží správce.",
         "failed": "Mazání se nepodařilo zahájit. Zkuste to znovu."
-      }
+      },
+      "phoneOnlyDeletion": "Pokud chcete odstranit účet registrovaný pomocí telefonního čísla, obraťte se na správce."
     },
     "impersonation": {
       "viewingAs": "Prohlížíte tento účet jako <strong>{email}</strong>.",

@@ -5,7 +5,7 @@ import type { OAuthResourceMetadata } from "@ostiary/core/lib/oauth-resource-pol
 import { refreshingCache } from "@ostiary/core/lib/refreshing-cache";
 
 /** Standard OpenID Connect scopes (Better Auth's defaults). */
-export const OIDC_SCOPES = ["openid", "profile", "email", "offline_access"] as const;
+export const OIDC_SCOPES = ["openid", "profile", "email", "phone", "offline_access"] as const;
 
 /**
  * Scopes from OAUTH_API_SCOPES (comma-separated, e.g. "orders:read,orders:write"). Kept for

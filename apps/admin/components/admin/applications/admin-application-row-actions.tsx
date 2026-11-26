@@ -60,6 +60,7 @@ export type OAuthApplicationRow = {
   backchannelLogoutSessionRequired?: boolean;
   /** The public keys of a private_key_jwt app, as formatted JSON. */
   jwks?: string | null;
+  requirePkce: boolean;
   /** After a rotation with a grace period: when the previous secret stops working (ISO date). */
   previousSecretExpiresAt?: string | null;
   /** The registered icon (`logo_uri`), or null when the app uses its site's icon or a monogram. */

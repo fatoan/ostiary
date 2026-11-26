@@ -28,6 +28,7 @@ export type BrandingInput = {
   logoUrl?: string | null;
   panelText?: string | null;
   /** null or absent: every enabled provider. */
+  smsSignIn?: boolean;
   socialProviders?: string[] | null;
 };
 
@@ -39,6 +40,7 @@ export type BrandingValues = {
   logoUrl: string | null;
   panelText: string | null;
   socialProviders: string[] | null;
+  smsSignIn: boolean;
 };
 
 /**
@@ -115,6 +117,7 @@ export function validateBrandingInput(
       logoUrl,
       panelText: panelText.value,
       socialProviders,
+      smsSignIn: input.smsSignIn !== false,
     },
   };
 }

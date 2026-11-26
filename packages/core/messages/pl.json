@@ -42,7 +42,9 @@
         "invalidEmail": "Wpisz prawidłowy adres e-mail.",
         "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie za minutę."
       },
-      "addAccountDescription": "Konta zalogowane już w tej przeglądarce pozostaną zalogowane."
+      "addAccountDescription": "Konta zalogowane już w tej przeglądarce pozostaną zalogowane.",
+      "smsCode": "Weryfikacja SMS China Telecom",
+      "otherMethods": "Inne metody logowania"
     },
     "emailCode": {
       "title": "Zaloguj się kodem",
@@ -163,7 +165,8 @@
         "usernameTaken": "Ta nazwa użytkownika jest już zajęta. Wybierz inną."
       },
       "passwordSignUpOff": "Rejestracja z hasłem jest wyłączona. Załóż konto za pomocą jednego z tych kont:",
-      "signUpClosed": "Nie można tu tworzyć nowych kont. Poproś administratora o konto."
+      "signUpClosed": "Nie można tu tworzyć nowych kont. Poproś administratora o konto.",
+      "smsSignUp": "Zarejestruj się przez SMS"
     },
     "screen": {
       "headline": "Jedno konto dla <accent>wszystkich Twoich aplikacji</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Przejdź do <app>{name}</app>",
       "unverified": "Niezweryfikowana aplikacja.",
       "unverifiedHint": "{name} jej nie sprawdził: kontynuuj tylko, jeśli jej ufasz."
+    },
+    "smsCode": {
+      "title": "Weryfikacja SMS China Telecom",
+      "description": "Podaj swój numer telefonu komórkowego z Chin kontynentalnych, aby otrzymać kod logowania.",
+      "phone": "Numer telefonu komórkowego",
+      "code": "Kod logowania",
+      "send": "Wyślij kod",
+      "resend": "Wyślij kod ponownie",
+      "resendIn": "Wyślij ponownie za {seconds} s",
+      "verify": "Zaloguj się",
+      "invalidPhone": "Podaj numer telefonu komórkowego z Chin kontynentalnych.",
+      "sendFailed": "Nie udało się wysłać SMS-a weryfikacyjnego.",
+      "verifyFailed": "Nie udało się zalogować za pomocą tego kodu."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Zaloguj się",
             "submit": "Zaloguj się",
             "noAccount": "Nie masz konta? <link>Utwórz je</link>"
-          }
+          },
+          "smsSignIn": "Weryfikacja SMS China Telecom",
+          "smsSignInHint": "Pokazuje logowanie przez SMS w tej aplikacji, gdy jest ono globalnie włączone."
         },
         "claims": {
           "title": "Claimy tokenów",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Gdy sesja użytkownika się kończy, Ostiary wysyła podpisany token wylogowania na ten adres https, aby aplikacja też mogła go wylogować.",
           "backchannelSessionLabel": "Aplikacja potrzebuje identyfikatora sesji (sid)",
           "backchannelSessionHint": "Ostiary dołącza sid do tokenu wylogowania: aplikacja używa go, by znaleźć sesję do zakończenia.",
-          "successPrivateKey": "Nie jest wydawany żaden sekret: aplikacja uwierzytelnia się asercją klienta podpisaną jednym z zarejestrowanych kluczy."
+          "successPrivateKey": "Nie jest wydawany żaden sekret: aplikacja uwierzytelnia się asercją klienta podpisaną jednym z zarejestrowanych kluczy.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Wymagaj PKCE",
+          "requirePkceHint": "Wymaga wyzwania i weryfikatora kodu w przepływie z kodem autoryzacyjnym.",
+          "requirePkcePublic": "Klienci publiczni zawsze wymagają PKCE.",
+          "rotatedMethodSecret": "Skopiuj teraz nowy sekret. Jest wyświetlany tylko raz."
         },
         "rowActions": {
           "menuLabel": "Działania dla {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Wbudowane metody logowania",
+          "builtInDescription": "Pozostaw włączoną co najmniej jedną globalną metodę logowania. Administratorzy platformy zawsze mogą zalogować się do konsoli hasłem lub kluczem dostępu.",
+          "password": "Adres e-mail lub nazwa użytkownika i hasło",
+          "passkey": "Zaloguj się kluczem dostępu",
+          "emailOtp": "Wyślij mi kod logowania e-mailem",
+          "smsTitle": "Weryfikacja SMS China Telecom",
+          "smsDescription": "Skonfiguruj bramkę FFCS Sendsms firmy China Telecom do logowania przez SMS.",
+          "smsEnabled": "Włącz logowanie SMS",
+          "smsAllowSignUp": "Twórz konta dla nowych numerów telefonu",
+          "url": "Adres URL bramki",
+          "custCode": "Kod klienta (cust_code)",
+          "spCode": "Kod usługi (sp_code)",
+          "addSerial": "Numer wewnętrzny (addSerial, opcjonalnie)",
+          "signatureId": "Identyfikator podpisu (signature_id, opcjonalnie)",
+          "gatewayPassword": "Hasło bramki",
+          "keepPassword": "Pozostaw to pole puste, aby zachować zapisane hasło.",
+          "template": "Szablon SMS-a",
+          "templateHint": "Użyj {code} jako kodu i {minutes} jako okresu ważności w minutach.",
+          "testPhone": "Testowy numer telefonu komórkowego",
+          "sendTest": "Wyślij SMS testowy",
+          "testHint": "Używa zapisanych ustawień. Kodu testowego nie można użyć do logowania.",
+          "testSent": "Bramka zaakceptowała testowego SMS-a.",
+          "testFailed": "Nie udało się wysłać testowego SMS-a. Sprawdź ustawienia bramki.",
+          "saved": "Zapisano ustawienia logowania.",
+          "saveFailed": "Nie udało się zapisać ustawień logowania.",
+          "noGlobalSignIn": "Pozostaw włączoną co najmniej jedną metodę logowania.",
+          "missingSmsFields": "Podaj adres URL bramki, kod klienta, kod usługi i hasło.",
+          "invalidSmsUrl": "Podaj adres HTTP lub HTTPS bramki bez danych uwierzytelniających i fragmentu.",
+          "invalidSmsTemplate": "Szablon musi zawierać symbol zastępczy kodu weryfikacyjnego.",
+          "invalidPhone": "Podaj numer telefonu komórkowego z Chin kontynentalnych."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Tego konta nie można jeszcze usunąć. Zamknij to okno, aby zobaczyć dlaczego.",
         "impersonating": "Nie można usunąć konta, gdy przegląda je administrator.",
         "failed": "Nie udało się rozpocząć usuwania. Spróbuj ponownie."
-      }
+      },
+      "phoneOnlyDeletion": "Aby usunąć konto zarejestrowane przy użyciu numeru telefonu, skontaktuj się z administratorem."
     },
     "impersonation": {
       "viewingAs": "Przeglądasz to konto jako <strong>{email}</strong>.",

@@ -1,3 +1,4 @@
+import { displayEmail } from "@ostiary/core/lib/phone";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { DashboardSessionProvider, type DashboardSession } from "@/components/dashboard/dashboard-session";
 import { isPlatformAdmin } from "@ostiary/core/lib/admin/user-has-admin-role";
@@ -39,7 +40,7 @@ export default async function DashboardLayout({
     user: {
       id: sessionUser.id,
       name: sessionUser.name ?? "",
-      email: sessionUser.email,
+      email: displayEmail(sessionUser.email),
       emailVerified: Boolean(sessionUser.emailVerified),
       username: fields.username ?? null,
       displayUsername: fields.displayUsername ?? null,
@@ -58,7 +59,7 @@ export default async function DashboardLayout({
       user={{
         id: sessionUser.id,
         name: sessionUser.name ?? "",
-        email: sessionUser.email,
+        email: displayEmail(sessionUser.email),
       }}
       isAdmin={isAdmin}
       showOrganizations={hasOrganizations}

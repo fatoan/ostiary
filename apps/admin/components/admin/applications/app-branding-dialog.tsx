@@ -31,6 +31,7 @@ import {
   AccentField,
   LogoField,
   SocialProvidersField,
+  SmsSignInField,
   type BrandingFormState,
 } from "@/components/admin/applications/app-branding-fields";
 import { BrandingPreview } from "@/components/admin/applications/app-branding-preview";
@@ -64,6 +65,7 @@ function toForm(settings: AppBrandingSettings): BrandingFormState {
     logoSource: settings.logoSource,
     logoUrl: settings.logoUrl ?? "",
     panelText: settings.panelText ?? "",
+    smsSignIn: settings.smsSignIn,
     socialMode: settings.socialProviders ? "some" : "all",
     socialProviders: settings.socialProviders ?? [],
   };
@@ -82,6 +84,7 @@ function toFormData(
   body.set("logoUrl", form.logoUrl);
   body.set("panelText", form.panelText);
   body.set("socialMode", form.socialMode);
+  body.set("smsSignIn", form.smsSignIn ? "1" : "0");
   for (const id of form.socialProviders) body.append("socialProviders", id);
   if (files.logoFile && form.logoSource === "upload") body.set("logo", files.logoFile);
   if (files.panelFile) body.set("panelImage", files.panelFile);
@@ -292,6 +295,7 @@ export function AppBrandingDialog({
               </Field>
 
               <SocialProvidersField form={form} update={update} providers={data.socialProviders} />
+              <SmsSignInField form={form} update={update} />
             </FieldGroup>
 
             <div className="space-y-3 md:sticky md:top-0 md:self-start">

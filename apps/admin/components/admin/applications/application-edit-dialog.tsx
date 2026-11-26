@@ -15,8 +15,12 @@ import {
 } from "@ostiary/core/components/ui/dialog";
 import { Field, FieldGroup, FieldLabel } from "@ostiary/core/components/ui/field";
 import { Input } from "@ostiary/core/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ostiary/core/components/ui/select";
+import { IssuedValue } from "@/components/admin/applications/admin-register-oauth-client-dialog";
 import { Textarea } from "@ostiary/core/components/ui/textarea";
 import {
+  CONFIDENTIAL_AUTH_METHODS,
+  type ConfidentialAuthMethod,
   DEVICE_CODE_GRANT_TYPE,
   isMachineClient,
 } from "@ostiary/core/lib/admin/oauth-clients/oauth-client-admin.types";
@@ -29,7 +33,7 @@ import {
 } from "@/components/admin/applications/scope-picker";
 import { CheckboxField } from "@/components/admin/common/choice-field";
 import { ExternalLink } from "@/components/admin/common/external-link";
-import { parseRedirectUris, routeError } from "@/lib/oauth-client-payload";
+import { asRecord, parseRedirectUris, routeError } from "@/lib/oauth-client-payload";
 
 /**
  * Edits an admin-registered client's name, redirect URIs, icon, scopes, device grant, sign-out,
@@ -74,7 +78,11 @@ export function ApplicationEditDialog({
   const [tosUri, setTosUri] = React.useState(row.tosUri ?? "");
   const [backchannelUri, setBackchannelUri] = React.useState(row.backchannelLogoutUri ?? "");
   const [backchannelSession, setBackchannelSession] = React.useState(row.backchannelLogoutSessionRequired ?? false);
-  const keyAuth = row.tokenEndpointAuthMethod === "private_key_jwt";
+  const publicClient = row.tokenEndpointAuthMethod === "none";
+  const [authMethod, setAuthMethod] = React.useState(row.tokenEndpointAuthMethod);
+  const [requirePkce, setRequirePkce] = React.useState(row.requirePkce);
+  const [issuedSecret, setIssuedSecret] = React.useState<string | null>(null);
+  const keyAuth = authMethod === "private_key_jwt";
   const [jwksRaw, setJwksRaw] = React.useState(row.jwks ?? "");
   const tr = useTranslations("admin.pages.applications.register");
   const [error, setError] = React.useState<string | null>(null);
@@ -107,7 +115,7 @@ export function ApplicationEditDialog({
       return;
     }
     let jwksUpdate: { jwks?: unknown } = {};
-    if (keyAuth && jwksRaw.trim() !== (row.jwks ?? "")) {
+    if (keyAuth && (row.tokenEndpointAuthMethod !== authMethod || jwksRaw.trim() !== (row.jwks ?? ""))) {
       try {
         jwksUpdate = { jwks: JSON.parse(jwksRaw) };
       } catch {
@@ -135,6 +143,8 @@ export function ApplicationEditDialog({
           credentials: "include",
           body: JSON.stringify({
             client_name: name,
+            ...(!publicClient && authMethod !== row.tokenEndpointAuthMethod ? { token_endpoint_auth_method: authMethod } : {}),
+            ...(!machine ? { require_pkce: publicClient || requirePkce } : {}),
             ...(machine
               ? {}
               : {
@@ -172,6 +182,11 @@ export function ApplicationEditDialog({
         return;
       }
       toast.success(t("editDialog.updated"));
+      const secret = asRecord(asRecord(json)?.data)?.client_secret;
+      if (typeof secret === "string") {
+        setIssuedSecret(secret);
+        return;
+      }
       onOpenChange(false);
       onChanged();
     } finally {
@@ -184,11 +199,22 @@ export function ApplicationEditDialog({
       open={open}
       onOpenChange={(o) => {
         onOpenChange(o);
-        if (!o) setError(null);
+        if (!o) {
+          setError(null);
+          if (issuedSecret) onChanged();
+        }
       }}
     >
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
-        <form onSubmit={(ev) => void submit(ev)}>
+        {issuedSecret ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>{tr("clientSecret")}</DialogTitle>
+              <DialogDescription>{tr("rotatedMethodSecret")}</DialogDescription>
+            </DialogHeader>
+            <IssuedValue label={tr("clientSecret")} copyLabel={tr("copyClientSecret")} value={issuedSecret} />
+          </>
+        ) : <form onSubmit={(ev) => void submit(ev)}>
           <DialogHeader>
             <DialogTitle>{t("editDialog.title")}</DialogTitle>
             <DialogDescription>
@@ -216,6 +242,20 @@ export function ApplicationEditDialog({
                 placeholder={t("editDialog.namePlaceholder")}
               />
             </Field>
+            {!publicClient && (
+              <Field>
+                <FieldLabel htmlFor="oauth-edit-auth-method">{tr("authMethodLabel")}</FieldLabel>
+                <Select value={authMethod} onValueChange={(value) => setAuthMethod(value as ConfidentialAuthMethod)}>
+                  <SelectTrigger id="oauth-edit-auth-method"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {CONFIDENTIAL_AUTH_METHODS.map((method) => <SelectItem key={method} value={method}>{tr(`tokenMethods.${method}`)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </Field>
+            )}
+            {!machine && <CheckboxField id="oauth-edit-pkce" checked={publicClient || requirePkce}
+              onChange={setRequirePkce} disabled={publicClient || pending} label={tr("requirePkce")}
+              hint={tr(publicClient ? "requirePkcePublic" : "requirePkceHint")} />}
             {machine ? (
               <p className="text-muted-foreground rounded-md border border-border/80 bg-muted/30 p-3 text-xs">
                 {t.rich("editDialog.machineHint", { grant: "client_credentials", code: (c) => <code>{c}</code> })}
@@ -417,7 +457,7 @@ export function ApplicationEditDialog({
               {pending ? tc("saving") : tc("saveChanges")}
             </Button>
           </DialogFooter>
-        </form>
+        </form>}
       </DialogContent>
     </Dialog>
   );

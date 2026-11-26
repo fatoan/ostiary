@@ -44,11 +44,13 @@ export function SignupForm({
   oneTap = null,
   appLink = null,
   passwordSignUp = true,
+  smsSignUp = false,
   minPasswordLength = 8,
   ...props
 }: React.ComponentProps<typeof Card> & {
   /** Sign-up with an email and a password is on (admin console, Security). Off: social only. */
   passwordSignUp?: boolean
+  smsSignUp?: boolean
   minPasswordLength?: number
   socialProviders?: SocialProviderOption[]
   captcha?: CaptchaConfig | null
@@ -261,7 +263,7 @@ export function SignupForm({
               </>
             ) : (
               <FieldDescription>
-                {socialProviders.length > 0 ? t("passwordSignUpOff") : t("signUpClosed")}
+                {socialProviders.length > 0 || smsSignUp ? t("passwordSignUpOff") : t("signUpClosed")}
               </FieldDescription>
             )}
             <Field>
@@ -270,6 +272,11 @@ export function SignupForm({
                   {isSubmitting ? t("submitting") : t("submit")}
                 </Button>
               ) : null}
+              {smsSignUp && (
+                <Button asChild variant="outline">
+                  <Link href={withAppContext("/login", appLink, { method: "sms" })}>{t("smsSignUp")}</Link>
+                </Button>
+              )}
               <SocialSignInButtons
                 providers={socialProviders}
                 callbackURL={socialCallbackURL}

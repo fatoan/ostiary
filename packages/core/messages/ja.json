@@ -42,7 +42,9 @@
         "invalidEmail": "有効なメールアドレスを入力してください。",
         "error": "メールを送信できませんでした。しばらくしてからもう一度お試しください。"
       },
-      "addAccountDescription": "このブラウザでサインイン済みのアカウントはそのまま維持されます。"
+      "addAccountDescription": "このブラウザでサインイン済みのアカウントはそのまま維持されます。",
+      "smsCode": "中国電信のSMS認証",
+      "otherMethods": "その他のサインイン方法"
     },
     "emailCode": {
       "title": "コードでサインイン",
@@ -163,7 +165,8 @@
         "usernameTaken": "このユーザー名はすでに使用されています。別のユーザー名をお試しください。"
       },
       "passwordSignUpOff": "パスワードでの登録はオフです。次のいずれかでアカウントを作成してください：",
-      "signUpClosed": "ここでは新しいアカウントを作成できません。管理者にアカウントを依頼してください。"
+      "signUpClosed": "ここでは新しいアカウントを作成できません。管理者にアカウントを依頼してください。",
+      "smsSignUp": "SMSで登録"
     },
     "screen": {
       "headline": "<accent>すべてのアプリ</accent>をひとつのアカウントで。",
@@ -188,6 +191,19 @@
       "continue": "<app>{name}</app> に進む",
       "unverified": "未確認のアプリです。",
       "unverifiedHint": "{name} はこのアプリを審査していません。信頼できる場合のみ続行してください。"
+    },
+    "smsCode": {
+      "title": "中国電信のSMS認証",
+      "description": "ログインコードを受け取るには、中国本土の携帯電話番号を入力してください。",
+      "phone": "携帯電話番号",
+      "code": "サインインコード",
+      "send": "コードを送信",
+      "resend": "コードを再送信",
+      "resendIn": "{seconds} 秒後に再送信できます",
+      "verify": "ログイン",
+      "invalidPhone": "中国本土の携帯電話番号を入力してください。",
+      "sendFailed": "認証 SMS を送信できませんでした。",
+      "verifyFailed": "このコードではログインできませんでした。"
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "サインイン",
             "submit": "サインイン",
             "noAccount": "アカウントをお持ちでない場合は<link>作成</link>"
-          }
+          },
+          "smsSignIn": "中国電信のSMS認証",
+          "smsSignInHint": "SMS ログインがグローバルで有効な場合、このアプリで表示します。"
         },
         "claims": {
           "title": "トークンのクレーム",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "ユーザーのセッションが終了すると、Ostiary はこの https URL に署名付きログアウトトークンを送信し、アプリ側でもサインアウトできるようにします。",
           "backchannelSessionLabel": "アプリにセッション ID（sid）が必要",
           "backchannelSessionHint": "ログアウトトークンに sid を含めます。アプリはこれで終了するセッションを特定します。",
-          "successPrivateKey": "シークレットは発行されません。アプリは登録済みの鍵で署名したクライアントアサーションで認証します。"
+          "successPrivateKey": "シークレットは発行されません。アプリは登録済みの鍵で署名したクライアントアサーションで認証します。",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "PKCEを必須にする",
+          "requirePkceHint": "認可コードフローでコードチャレンジとコードベリファイアを必須にします。",
+          "requirePkcePublic": "公開クライアントでは常に PKCE が必須です。",
+          "rotatedMethodSecret": "新しいシークレットを今すぐコピーしてください。表示は一度限りです。"
         },
         "rowActions": {
           "menuLabel": "{name} の操作",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "組み込みのサインイン方法",
+          "builtInDescription": "グローバルのログイン方法を少なくとも 1 つ有効にしてください。プラットフォーム管理者は、管理コンソールにパスワードまたはパスキーでいつでもログインできます。",
+          "password": "メールアドレスまたはユーザー名とパスワード",
+          "passkey": "パスキーでサインイン",
+          "emailOtp": "サインインコードをメールで受け取る",
+          "smsTitle": "中国電信のSMS認証",
+          "smsDescription": "SMS ログイン用に中国電信の FFCS Sendsms ゲートウェイを設定します。",
+          "smsEnabled": "SMSサインインを有効にする",
+          "smsAllowSignUp": "新しい電話番号でアカウントを作成する",
+          "url": "ゲートウェイの URL",
+          "custCode": "顧客コード（cust_code）",
+          "spCode": "サービスコード（sp_code）",
+          "addSerial": "内線番号（addSerial、任意）",
+          "signatureId": "署名 ID（signature_id、任意）",
+          "gatewayPassword": "ゲートウェイのパスワード",
+          "keepPassword": "保存済みのパスワードを使う場合は空欄にしてください。",
+          "template": "SMS テンプレート",
+          "templateHint": "コードには {code}、有効期間（分）には {minutes} を使用してください。",
+          "testPhone": "テスト用の携帯電話番号",
+          "sendTest": "テストSMSを送信",
+          "testHint": "保存済みの設定を使用します。テストコードではログインできません。",
+          "testSent": "ゲートウェイがテスト SMS を受け付けました。",
+          "testFailed": "テスト SMS を送信できませんでした。ゲートウェイ設定を確認してください。",
+          "saved": "ログイン設定を保存しました。",
+          "saveFailed": "ログイン設定を保存できませんでした。",
+          "noGlobalSignIn": "ログイン方法を少なくとも 1 つ有効にしてください。",
+          "missingSmsFields": "ゲートウェイ URL、顧客コード、サービスコード、パスワードを入力してください。",
+          "invalidSmsUrl": "認証情報やフラグメントを含まない HTTP または HTTPS のゲートウェイ URL を入力してください。",
+          "invalidSmsTemplate": "テンプレートに認証コードのプレースホルダーを含めてください。",
+          "invalidPhone": "中国本土の携帯電話番号を入力してください。"
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "このアカウントはまだ削除できません。このウィンドウを閉じると理由を確認できます。",
         "impersonating": "管理者が表示している間は、アカウントを削除できません。",
         "failed": "削除を開始できませんでした。もう一度お試しください。"
-      }
+      },
+      "phoneOnlyDeletion": "電話番号で登録したアカウントを削除するには、管理者にお問い合わせください。"
     },
     "impersonation": {
       "viewingAs": "<strong>{email}</strong> としてこのアカウントを表示しています。",

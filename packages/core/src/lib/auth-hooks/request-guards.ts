@@ -25,6 +25,8 @@ import { findReusablePublicClient, registrationResponse } from "@ostiary/core/li
 import { ACCOUNT_DELETION_BLOCKED, accountDeletionBlockers } from "@ostiary/core/lib/account-data/blockers";
 import type { Bag } from "@ostiary/core/lib/auth-hooks/values";
 import { OPENAPI_SCHEMA_PATH } from "@ostiary/core/lib/openapi";
+import { guardSignInMethods } from "@ostiary/core/lib/auth-hooks/sign-in-methods";
+import { isPlaceholderEmail } from "@ostiary/core/lib/phone";
 import { syncAuthPolicy, type PolicyContext } from "@ostiary/core/lib/auth-policy";
 
 type Ctx = Parameters<Parameters<typeof createAuthMiddleware>[0]>[0];
@@ -189,6 +191,12 @@ async function guardAccountDeletion(ctx: Ctx) {
             code: "IMPERSONATING",
         });
     }
+    if (isPlaceholderEmail(current.user.email)) {
+        throw new APIError("FORBIDDEN", {
+            message: "Contact an administrator to delete an account registered with a phone number.",
+            code: "ACCOUNT_EMAIL_REQUIRED",
+        });
+    }
     const body = (ctx.body ?? {}) as Bag;
     // Blockers are checked again on step 2 (beforeDelete), as things may change in between.
     if (typeof body.token === "string" && body.token) return;
@@ -227,6 +235,9 @@ async function guardEmailChange(ctx: Ctx) {
     // EMAIL_DEDUP: an alias of another account's address answers as Better Auth does for a
     // taken address (success, nothing sent), so the change cannot test which addresses exist.
     const newEmail = (ctx.body as { newEmail?: unknown } | undefined)?.newEmail;
+    if (typeof newEmail === "string" && isPlaceholderEmail(newEmail)) {
+        throw new APIError("BAD_REQUEST", { message: "Use an email address that can receive mail.", code: "INVALID_EMAIL" });
+    }
     if (current && typeof newEmail === "string" && (await emailAliasTaken(db, newEmail, env.EMAIL_DEDUP, current.user.id))) {
         return ctx.json({ status: true });
     }
@@ -265,6 +276,7 @@ export function guardRequests({
         // The OpenAPI schema reads no setting (and is generated without a database, see
         // scripts/generate-openapi.mts).
         if (ctx.path === OPENAPI_SCHEMA_PATH) return;
+        await guardSignInMethods(ctx);
         // APIs registered from the admin console add scopes without a redeploy.
         await syncProviderScopes(provider.options);
         // Signing key rotation interval and grace period, from the admin console.

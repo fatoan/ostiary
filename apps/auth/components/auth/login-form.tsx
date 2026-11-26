@@ -28,6 +28,8 @@ import { GoogleOneTap } from "@/components/auth/google-one-tap"
 import type { GoogleOneTapConfig } from "@ostiary/core/lib/social-provider-meta"
 import { authClient } from "@/lib/auth-client"
 import { ResendVerification } from "@/components/auth/resend-verification"
+import { SmsCodeSignIn } from "@/components/auth/sms-code-sign-in"
+import { ADMIN_CALLBACK_HEADER, type SignInMethods } from "@ostiary/core/lib/sign-in-method-options"
 import { EmailCodeSignIn } from "@/components/auth/email-code-sign-in"
 import { useCaptcha } from "@/components/auth/captcha"
 import type { CaptchaConfig } from "@ostiary/core/lib/captcha-providers"
@@ -45,9 +47,11 @@ function needsTwoFactor(data: unknown): boolean {
  * After a sign-in that needs a second factor. Same query string: it carries the callbackURL
  * and, for an app's sign-in, the signed OAuth request that resumes once the code is verified.
  */
-function continueToTwoFactor(locale: string) {
+function continueToTwoFactor(locale: string, resumePath?: string) {
+  const query = new URLSearchParams(window.location.search)
+  if (resumePath) query.set("callbackURL", resumePath)
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full load: the sign-in set a two-factor cookie
-  window.location.assign(`/${locale}/two-factor${window.location.search}`)
+  window.location.assign(`/${locale}/two-factor?${query}`)
 }
 
 /** Marks the sign-in method this browser used last. */
@@ -80,6 +84,9 @@ export function LoginForm({
   captcha: captchaConfig = null,
   oneTap = null,
   appLink = null,
+  methods,
+  smsEnabled,
+  admin,
   ...props
 }: React.ComponentProps<"div"> & {
   socialProviders?: SocialProviderOption[]
@@ -87,6 +94,9 @@ export function LoginForm({
   oneTap?: GoogleOneTapConfig | null
   /** Set during an app's sign-in: sign-up and password reset keep the app (see lib/app-links). */
   appLink?: AppLink
+  methods: SignInMethods
+  smsEnabled: boolean
+  admin: boolean
 }) {
   const t = useTranslations("auth.login")
   const errorMessage = useAuthErrorMessage()
@@ -106,29 +116,31 @@ export function LoginForm({
   const [passkeySubmitting, setPasskeySubmitting] = useState(false);
   const { lastUsedMethod, lastUsedHint } = useLastUsedMethod(socialProviders);
   const [needsVerification, setNeedsVerification] = useState(false);
-  // "Email me a sign-in code" replaces the card until the user goes back to their password.
-  const [mode, setMode] = useState<"password" | "code">("password");
+  const [mode, setMode] = useState<"choices" | "code" | "sms">(
+    smsEnabled && searchParams.get("method") === "sms" ? "sms" : methods.password ? "choices" : smsEnabled ? "sms" : methods.emailOtp ? "code" : "choices",
+  );
   const captcha = useCaptcha(captchaConfig);
 
   useEffect(() => {
+    if (!methods.passkey || !methods.password || mode !== "choices") return;
     void (async () => {
       const available = await window.PublicKeyCredential?.isConditionalMediationAvailable?.().catch(() => false);
       if (!available) return;
       // Passkey autofill: errors (including a dismissed prompt) are silent.
-      const res = await authClient.signIn.passkey({ autoFill: true });
+      const res = await authClient.signIn.passkey({ autoFill: true, fetchOptions: admin ? { headers: { [ADMIN_CALLBACK_HEADER]: callbackURL } } : undefined });
       if (res.error) return;
       if (res.data) {
         window.location.assign(callbackURL);
       }
     })();
-  }, [callbackURL]);
+  }, [admin, callbackURL, methods.passkey, methods.password, mode]);
 
   function handleSignInError(ctx: {
     error: { status?: number; code?: string; message?: string };
   }) {
     const { status, code } = ctx.error;
     if (
-      (status === 403 && code !== "BANNED_USER") ||
+      (status === 403 && !code) ||
       code === "EMAIL_NOT_VERIFIED" ||
       (typeof code === "string" && code.includes("NOT_VERIFIED"))
     ) {
@@ -177,7 +189,7 @@ export function LoginForm({
     setPasskeySubmitting(true);
     let leaving = false;
     try {
-      const res = await authClient.signIn.passkey({});
+      const res = await authClient.signIn.passkey({ fetchOptions: admin ? { headers: { [ADMIN_CALLBACK_HEADER]: callbackURL } } : undefined });
       if (res.error) {
         const code = "code" in res.error ? (res.error as { code?: string }).code : undefined;
         if (code === "AUTH_CANCELLED") return;
@@ -195,23 +207,24 @@ export function LoginForm({
 
   const typedEmail = loginIdentifier.includes("@") ? loginIdentifier.trim() : undefined;
 
-  if (mode === "code") {
+  if (mode === "code" && methods.emailOtp || mode === "sms" && smsEnabled) {
     return (
       <div className={cn("flex flex-col gap-6", className)} {...props}>
-        <EmailCodeSignIn
-          defaultEmail={typedEmail}
-          callbackURL={callbackURL}
-          captcha={captchaConfig}
-          onUsePassword={() => setMode("password")}
-          onTwoFactor={() => continueToTwoFactor(locale)}
-        />
+        {mode === "sms" ? (
+          <SmsCodeSignIn callbackURL={appLink?.resumePath ?? callbackURL} captcha={captchaConfig}
+            appContext={appLink?.token} onTwoFactor={() => continueToTwoFactor(locale, appLink?.resumePath)} />
+        ) : (
+          <EmailCodeSignIn defaultEmail={typedEmail} callbackURL={callbackURL} captcha={captchaConfig}
+            onTwoFactor={() => continueToTwoFactor(locale)} />
+        )}
+        <Button type="button" variant="ghost" onClick={() => setMode("choices")}>{t("otherMethods")}</Button>
       </div>
     );
   }
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      {showPostRegisterHint && !needsVerification ? (
+      {methods.password && showPostRegisterHint && !needsVerification ? (
         <div
           role="status"
           className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground"
@@ -219,7 +232,7 @@ export function LoginForm({
           {t("verifyEmailAfterSignup")}
         </div>
       ) : null}
-      {showPostRegisterHint || needsVerification ? (
+      {methods.password && (showPostRegisterHint || needsVerification) ? (
         <ResendVerification
           defaultEmail={typedEmail}
           callbackURL={callbackURL}
@@ -238,6 +251,7 @@ export function LoginForm({
         <CardContent>
           <form onSubmit={handleSubmit}>
             <FieldGroup>
+              {methods.password && <>
               <Field>
                 <div className="flex flex-wrap items-center gap-2">
                   <FieldLabel htmlFor="login-identifier">
@@ -249,7 +263,7 @@ export function LoginForm({
                   id="login-identifier"
                   type="text"
                   placeholder={t("identifierPlaceholder")}
-                  autoComplete="username webauthn"
+                  autoComplete={methods.passkey ? "username webauthn" : "username"}
                   required
                   value={loginIdentifier}
                   disabled={isSubmitting}
@@ -271,7 +285,7 @@ export function LoginForm({
                 <Input
                   id="password"
                   type="password"
-                  autoComplete="current-password webauthn"
+                  autoComplete={methods.passkey ? "current-password webauthn" : "current-password"}
                   required
                   value={password}
                   disabled={isSubmitting}
@@ -279,11 +293,12 @@ export function LoginForm({
                 />
               </Field>
               {captcha.widget}
+              </>}
               <Field>
-                <Button type="submit" loading={isSubmitting} disabled={passkeySubmitting} className="w-full sm:w-auto">
+                {methods.password && <Button type="submit" loading={isSubmitting} disabled={passkeySubmitting} className="w-full sm:w-auto">
                   {isSubmitting ? t("submitting") : t("submit")}
-                </Button>
-                <Button
+                </Button>}
+                {methods.passkey && <Button
                   type="button"
                   variant={
                     lastUsedMethod === "passkey" ? "default" : "outline"
@@ -295,8 +310,8 @@ export function LoginForm({
                 >
                   {passkeySubmitting ? t("passkeySubmitting") : t("passkey")}
                   {lastUsedMethod === "passkey" && !passkeySubmitting ? <LastUsedBadge spaced /> : null}
-                </Button>
-                <Button
+                </Button>}
+                {methods.emailOtp && <Button
                   type="button"
                   variant={lastUsedMethod === "email-otp" ? "default" : "outline"}
                   className="mt-2 w-full sm:w-auto"
@@ -305,7 +320,9 @@ export function LoginForm({
                 >
                   {t("emailCode")}
                   {lastUsedMethod === "email-otp" ? <LastUsedBadge spaced /> : null}
-                </Button>
+                </Button>}
+                {smsEnabled && <Button type="button" variant="outline" className="mt-2 w-full sm:w-auto"
+                  disabled={isSubmitting || passkeySubmitting} onClick={() => setMode("sms")}>{t("smsCode")}</Button>}
                 <SocialSignInButtons
                   providers={socialProviders}
                   callbackURL={callbackURL}
@@ -320,12 +337,12 @@ export function LoginForm({
                     {tSocial(socialErrorKey(socialError), { name: brand.name })}
                   </FieldDescription>
                 ) : null}
-                <FieldDescription className="text-center">
+                {methods.password && !admin && <FieldDescription className="text-center">
                   {t("noAccount")}{" "}
                   <Link href={withAppContext("/signup", appLink)} className="underline-offset-4 hover:underline">
                     {t("signUpLink")}
                   </Link>
-                </FieldDescription>
+                </FieldDescription>}
               </Field>
             </FieldGroup>
           </form>

@@ -42,7 +42,9 @@
         "invalidEmail": "Digite um endereço de e-mail válido.",
         "error": "Não foi possível enviar o e-mail. Tente novamente em um minuto."
       },
-      "addAccountDescription": "As contas com sessão iniciada neste navegador continuam com sessão iniciada."
+      "addAccountDescription": "As contas com sessão iniciada neste navegador continuam com sessão iniciada.",
+      "smsCode": "Verificação por SMS da China Telecom",
+      "otherMethods": "Outras formas de iniciar sessão"
     },
     "emailCode": {
       "title": "Entrar com um código",
@@ -163,7 +165,8 @@
         "usernameTaken": "Esse nome de usuário já está em uso. Tente outro."
       },
       "passwordSignUpOff": "O registo com palavra-passe está desativado. Crie a sua conta com uma destas:",
-      "signUpClosed": "Não é possível criar contas aqui. Peça uma conta a um administrador."
+      "signUpClosed": "Não é possível criar contas aqui. Peça uma conta a um administrador.",
+      "smsSignUp": "Registar por SMS"
     },
     "screen": {
       "headline": "Uma conta para <accent>todos os seus apps</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Continuar para <app>{name}</app>",
       "unverified": "Aplicação não verificada.",
       "unverifiedHint": "{name} não a analisou: continue apenas se confiar nela."
+    },
+    "smsCode": {
+      "title": "Verificação por SMS da China Telecom",
+      "description": "Introduza o seu número de telemóvel da China continental para receber um código de início de sessão.",
+      "phone": "Número de telemóvel",
+      "code": "Código de acesso",
+      "send": "Enviar código",
+      "resend": "Reenviar código",
+      "resendIn": "Reenviar em {seconds} s",
+      "verify": "Entrar",
+      "invalidPhone": "Introduza um número de telemóvel da China continental.",
+      "sendFailed": "Não foi possível enviar o SMS de verificação.",
+      "verifyFailed": "Não foi possível iniciar sessão com este código."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Entrar",
             "submit": "Entrar",
             "noAccount": "Não tem conta? <link>Crie uma</link>"
-          }
+          },
+          "smsSignIn": "Verificação por SMS da China Telecom",
+          "smsSignInHint": "Mostra o início de sessão por SMS para esta aplicação quando estiver ativo globalmente."
         },
         "claims": {
           "title": "Claims dos tokens",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Quando a sessão de um utilizador termina, o Ostiary envia um token de logout assinado para este URL https, para que a aplicação também termine a sessão.",
           "backchannelSessionLabel": "A aplicação precisa do ID da sessão (sid)",
           "backchannelSessionHint": "Pede ao Ostiary que inclua sid no token de logout: a aplicação usa-o para encontrar a sessão a terminar.",
-          "successPrivateKey": "Não é emitido nenhum segredo: a aplicação autentica-se com uma asserção de cliente assinada por uma das suas chaves registadas."
+          "successPrivateKey": "Não é emitido nenhum segredo: a aplicação autentica-se com uma asserção de cliente assinada por uma das suas chaves registadas.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Exigir PKCE",
+          "requirePkceHint": "Exige um desafio e um verificador de código no fluxo com código de autorização.",
+          "requirePkcePublic": "Os clientes públicos exigem sempre PKCE.",
+          "rotatedMethodSecret": "Copie agora o novo segredo. É apresentado apenas uma vez."
         },
         "rowActions": {
           "menuLabel": "Ações para {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Métodos de início de sessão integrados",
+          "builtInDescription": "Mantenha pelo menos um método de início de sessão global ativo. Os administradores da plataforma podem sempre aceder à consola com uma palavra-passe ou uma chave de acesso.",
+          "password": "E-mail ou nome de utilizador e palavra-passe",
+          "passkey": "Entrar com chave de acesso",
+          "emailOtp": "Enviar-me um código de acesso por e-mail",
+          "smsTitle": "Verificação por SMS da China Telecom",
+          "smsDescription": "Configure o gateway FFCS Sendsms da China Telecom para o início de sessão por SMS.",
+          "smsEnabled": "Ativar o início de sessão por SMS",
+          "smsAllowSignUp": "Criar contas para novos números de telefone",
+          "url": "URL do gateway",
+          "custCode": "Código de cliente (cust_code)",
+          "spCode": "Código de serviço (sp_code)",
+          "addSerial": "Extensão (addSerial, opcional)",
+          "signatureId": "ID da assinatura (signature_id, opcional)",
+          "gatewayPassword": "Palavra-passe do gateway",
+          "keepPassword": "Deixe em branco para manter a palavra-passe guardada.",
+          "template": "Modelo de SMS",
+          "templateHint": "Use {code} para o código e {minutes} para o período de validade em minutos.",
+          "testPhone": "Número de telemóvel de teste",
+          "sendTest": "Enviar SMS de teste",
+          "testHint": "Usa as definições guardadas. O código de teste não permite iniciar sessão.",
+          "testSent": "O gateway aceitou o SMS de teste.",
+          "testFailed": "Não foi possível enviar o SMS de teste. Verifique as definições do gateway.",
+          "saved": "Definições de início de sessão guardadas.",
+          "saveFailed": "Não foi possível guardar as definições de início de sessão.",
+          "noGlobalSignIn": "Mantenha pelo menos um método de início de sessão ativo.",
+          "missingSmsFields": "Introduza o URL do gateway, o código de cliente, o código de serviço e a palavra-passe.",
+          "invalidSmsUrl": "Introduza um URL HTTP ou HTTPS do gateway sem credenciais nem fragmento.",
+          "invalidSmsTemplate": "O modelo tem de incluir o marcador do código de verificação.",
+          "invalidPhone": "Introduza um número de telemóvel da China continental."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Esta conta ainda não pode ser excluída. Feche esta janela para ver o motivo.",
         "impersonating": "Não é possível excluir uma conta enquanto um administrador a está visualizando.",
         "failed": "Não foi possível iniciar a exclusão. Tente novamente."
-      }
+      },
+      "phoneOnlyDeletion": "Contacte um administrador para eliminar uma conta registada com um número de telefone."
     },
     "impersonation": {
       "viewingAs": "Você está vendo esta conta como <strong>{email}</strong>.",

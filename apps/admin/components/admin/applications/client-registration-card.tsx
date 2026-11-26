@@ -44,7 +44,7 @@ import { useAdminAction } from "@/components/admin/common/use-admin-action";
 const DYNAMIC_MODES: DynamicRegistrationMode[] = ["off", "signed_in", "open"];
 
 /** OIDC scopes are listed first; anything else is an API scope. */
-const OIDC = new Set(["openid", "profile", "email", "offline_access"]);
+const OIDC = new Set(["openid", "profile", "email", "phone", "offline_access"]);
 
 /**
  * Settings for clients that register themselves (MCP clients, AI agents): Dynamic Client

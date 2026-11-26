@@ -1,6 +1,10 @@
 import { AuthFormFallback } from "@/components/auth/auth-form-fallback";
 import { AuthScreen } from "@/components/auth/auth-screen";
 import { captchaConfig } from "@ostiary/core/lib/captcha";
+import { env } from "@ostiary/core/lib/env";
+import { isAdminCallback } from "@ostiary/core/lib/sign-in-method-options";
+import { currentSignInMethods } from "@ostiary/core/lib/sign-in-methods";
+import { currentSmsProvider } from "@ostiary/core/lib/sms-provider";
 import { Suspense } from "react";
 
 import { LoginForm } from "@/components/auth/login-form";
@@ -19,7 +23,9 @@ export default async function Page({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const [app, providers] = await Promise.all([authScreenApp(await searchParams), enabledSocialProviders()]);
+  const query = await searchParams;
+  const [app, providers, methods, sms] = await Promise.all([authScreenApp(query), enabledSocialProviders(), currentSignInMethods(), currentSmsProvider()]);
+  const admin = !app && isAdminCallback(query.callbackURL, env.ADMIN_APP_URL);
   // An app whose branding hides Google also gets no One Tap prompt.
   const oneTap = appShowsProvider(app, "google") ? await googleOneTap() : null;
 
@@ -31,6 +37,9 @@ export default async function Page({
           captcha={captchaConfig()}
           oneTap={oneTap}
           appLink={appLinkOf(app)}
+          methods={admin ? { ...methods, password: true, passkey: true } : methods}
+          smsEnabled={!admin && Boolean(sms) && app?.smsSignIn !== false}
+          admin={admin}
         />
       </Suspense>
     </AuthScreen>

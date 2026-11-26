@@ -42,7 +42,9 @@
         "invalidEmail": "Saisissez une adresse email valide.",
         "error": "Impossible d'envoyer l'email. Réessayez dans une minute."
       },
-      "addAccountDescription": "Les comptes déjà connectés sur ce navigateur restent connectés."
+      "addAccountDescription": "Les comptes déjà connectés sur ce navigateur restent connectés.",
+      "smsCode": "Vérification par SMS de China Telecom",
+      "otherMethods": "Autres méthodes de connexion"
     },
     "emailCode": {
       "title": "Se connecter avec un code",
@@ -163,7 +165,8 @@
         "usernameTaken": "Ce nom d’utilisateur est déjà pris. Essayez un autre."
       },
       "passwordSignUpOff": "L'inscription par mot de passe est désactivée. Créez votre compte avec l'un de ces comptes :",
-      "signUpClosed": "Impossible de créer un compte ici. Demandez un compte à un administrateur."
+      "signUpClosed": "Impossible de créer un compte ici. Demandez un compte à un administrateur.",
+      "smsSignUp": "S’inscrire par SMS"
     },
     "screen": {
       "headline": "Un seul compte pour <accent>toutes vos applications</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Continuer vers <app>{name}</app>",
       "unverified": "Application non vérifiée.",
       "unverifiedHint": "{name} ne l’a pas examinée : ne continuez que si vous lui faites confiance."
+    },
+    "smsCode": {
+      "title": "Vérification par SMS de China Telecom",
+      "description": "Saisissez votre numéro de mobile de Chine continentale pour recevoir un code de connexion.",
+      "phone": "Numéro de mobile",
+      "code": "Code de connexion",
+      "send": "Envoyer le code",
+      "resend": "Renvoyer le code",
+      "resendIn": "Renvoyer dans {seconds} s",
+      "verify": "Connexion",
+      "invalidPhone": "Saisissez un numéro de mobile de Chine continentale.",
+      "sendFailed": "Impossible d’envoyer le SMS de vérification.",
+      "verifyFailed": "Impossible de se connecter avec ce code."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Se connecter",
             "submit": "Se connecter",
             "noAccount": "Pas de compte ? <link>Créez-en un</link>"
-          }
+          },
+          "smsSignIn": "Vérification par SMS de China Telecom",
+          "smsSignInHint": "Affiche la connexion par SMS pour cette application si elle est activée à l’échelle de la plateforme."
         },
         "claims": {
           "title": "Claims des jetons",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Quand la session d'un utilisateur se termine, Ostiary envoie un jeton de déconnexion signé à cette URL https pour que l'application le déconnecte aussi.",
           "backchannelSessionLabel": "L'application a besoin de l'ID de session (sid)",
           "backchannelSessionHint": "Demande à Ostiary d'inclure sid dans le jeton de déconnexion : l'application s'en sert pour trouver la session à fermer.",
-          "successPrivateKey": "Aucun secret n'est émis : l'application s'authentifie avec une assertion client signée par l'une de ses clés enregistrées."
+          "successPrivateKey": "Aucun secret n'est émis : l'application s'authentifie avec une assertion client signée par l'une de ses clés enregistrées.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Exiger PKCE",
+          "requirePkceHint": "Exige un défi et un vérificateur pour le flux de code d’autorisation.",
+          "requirePkcePublic": "Les clients publics doivent toujours utiliser PKCE.",
+          "rotatedMethodSecret": "Copiez le nouveau secret maintenant. Il ne sera affiché qu’une fois."
         },
         "rowActions": {
           "menuLabel": "Actions pour {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Méthodes de connexion intégrées",
+          "builtInDescription": "Gardez au moins une méthode de connexion activée à l’échelle de la plateforme. Les administrateurs peuvent toujours accéder à la console avec un mot de passe ou une clé d’accès.",
+          "password": "Adresse e-mail ou nom d’utilisateur et mot de passe",
+          "passkey": "Se connecter avec une clé d’accès",
+          "emailOtp": "Recevoir un code de connexion par e-mail",
+          "smsTitle": "Vérification par SMS de China Telecom",
+          "smsDescription": "Configurez la passerelle FFCS Sendsms de China Telecom pour la connexion par SMS.",
+          "smsEnabled": "Activer la connexion par SMS",
+          "smsAllowSignUp": "Créer un compte pour les nouveaux numéros de téléphone",
+          "url": "URL de la passerelle",
+          "custCode": "Code client (cust_code)",
+          "spCode": "Code de service (sp_code)",
+          "addSerial": "Extension (addSerial, facultative)",
+          "signatureId": "Identifiant de signature (signature_id, facultatif)",
+          "gatewayPassword": "Mot de passe de la passerelle",
+          "keepPassword": "Laissez ce champ vide pour conserver le mot de passe enregistré.",
+          "template": "Modèle de SMS",
+          "templateHint": "Utilisez {code} pour le code et {minutes} pour la durée de validité en minutes.",
+          "testPhone": "Numéro de mobile de test",
+          "sendTest": "Envoyer un SMS de test",
+          "testHint": "Utilise les paramètres enregistrés. Le code de test ne permet pas de se connecter.",
+          "testSent": "La passerelle a accepté le SMS de test.",
+          "testFailed": "Impossible d’envoyer le SMS de test. Vérifiez les paramètres de la passerelle.",
+          "saved": "Les paramètres de connexion ont été enregistrés.",
+          "saveFailed": "Impossible d’enregistrer les paramètres de connexion.",
+          "noGlobalSignIn": "Gardez au moins une méthode de connexion activée.",
+          "missingSmsFields": "Saisissez l’URL de la passerelle, le code client, le code de service et le mot de passe.",
+          "invalidSmsUrl": "Saisissez une URL HTTP ou HTTPS de la passerelle sans identifiants ni fragment.",
+          "invalidSmsTemplate": "Le modèle doit contenir le marqueur du code de vérification.",
+          "invalidPhone": "Saisissez un numéro de mobile de Chine continentale."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Ce compte ne peut pas encore être supprimé. Fermez cette fenêtre pour savoir pourquoi.",
         "impersonating": "Un compte ne peut pas être supprimé pendant qu’un administrateur le consulte.",
         "failed": "Impossible de lancer la suppression. Réessayez."
-      }
+      },
+      "phoneOnlyDeletion": "Contactez un administrateur pour supprimer un compte créé avec un numéro de téléphone."
     },
     "impersonation": {
       "viewingAs": "Vous consultez ce compte en tant que <strong>{email}</strong>.",

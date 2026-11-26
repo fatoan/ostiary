@@ -42,7 +42,9 @@
         "invalidEmail": "Geçerli bir e-posta adresi girin.",
         "error": "E-posta gönderilemedi. Bir dakika sonra tekrar deneyin."
       },
-      "addAccountDescription": "Bu tarayıcıda oturumu açık olan hesaplar açık kalır."
+      "addAccountDescription": "Bu tarayıcıda oturumu açık olan hesaplar açık kalır.",
+      "smsCode": "China Telecom SMS doğrulaması",
+      "otherMethods": "Diğer oturum açma yöntemleri"
     },
     "emailCode": {
       "title": "Kodla giriş yap",
@@ -163,7 +165,8 @@
         "usernameTaken": "Bu kullanıcı adı zaten alınmış. Başka bir tane deneyin."
       },
       "passwordSignUpOff": "Parolayla kayıt kapalı. Hesabınızı bunlardan biriyle oluşturun:",
-      "signUpClosed": "Burada yeni hesap oluşturulamaz. Bir yöneticiden hesap isteyin."
+      "signUpClosed": "Burada yeni hesap oluşturulamaz. Bir yöneticiden hesap isteyin.",
+      "smsSignUp": "SMS ile kaydol"
     },
     "screen": {
       "headline": "<accent>Tüm uygulamalarınız</accent> için tek hesap.",
@@ -188,6 +191,19 @@
       "continue": "<app>{name}</app> uygulamasına devam edin",
       "unverified": "Doğrulanmamış uygulama.",
       "unverifiedHint": "{name} bu uygulamayı incelemedi: yalnızca güveniyorsanız devam edin."
+    },
+    "smsCode": {
+      "title": "China Telecom SMS doğrulaması",
+      "description": "Oturum açma kodunu almak için Çin ana karasına ait cep telefonu numaranızı girin.",
+      "phone": "Cep telefonu numarası",
+      "code": "Giriş kodu",
+      "send": "Kod gönder",
+      "resend": "Kodu tekrar gönder",
+      "resendIn": "{seconds} sn sonra tekrar gönder",
+      "verify": "Giriş yap",
+      "invalidPhone": "Çin ana karasına ait bir cep telefonu numarası girin.",
+      "sendFailed": "Doğrulama SMS’i gönderilemedi.",
+      "verifyFailed": "Bu kodla oturum açılamadı."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Giriş yap",
             "submit": "Giriş yap",
             "noAccount": "Hesabınız yok mu? <link>Hesap oluşturun</link>"
-          }
+          },
+          "smsSignIn": "China Telecom SMS doğrulaması",
+          "smsSignInHint": "SMS ile oturum açma genel olarak etkinse bu uygulamada gösterilir."
         },
         "claims": {
           "title": "Token claim'leri",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Bir kullanıcının oturumu bittiğinde Ostiary bu https adresine imzalı bir oturum kapatma belirteci gönderir; böylece uygulama da kullanıcının oturumunu kapatabilir.",
           "backchannelSessionLabel": "Uygulamanın oturum kimliğine (sid) ihtiyacı var",
           "backchannelSessionHint": "Ostiary oturum kapatma belirtecine sid ekler: uygulama kapatılacak oturumu bununla bulur.",
-          "successPrivateKey": "Gizli anahtar verilmez: uygulama, kayıtlı anahtarlarından biriyle imzalanmış bir istemci onaylamasıyla kimliğini doğrular."
+          "successPrivateKey": "Gizli anahtar verilmez: uygulama, kayıtlı anahtarlarından biriyle imzalanmış bir istemci onaylamasıyla kimliğini doğrular.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "PKCE gerektir",
+          "requirePkceHint": "Yetkilendirme kodu akışında kod sorgulaması ve kod doğrulayıcısı gerektirir.",
+          "requirePkcePublic": "Genel istemciler için PKCE her zaman zorunludur.",
+          "rotatedMethodSecret": "Yeni gizli anahtarı şimdi kopyalayın. Yalnızca bir kez gösterilir."
         },
         "rowActions": {
           "menuLabel": "{name} için işlemler",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Yerleşik oturum açma yöntemleri",
+          "builtInDescription": "En az bir genel oturum açma yöntemini etkin bırakın. Platform yöneticileri yönetim konsoluna her zaman parola veya geçiş anahtarıyla giriş yapabilir.",
+          "password": "E-posta veya kullanıcı adı ve parola",
+          "passkey": "Geçiş anahtarıyla giriş yap",
+          "emailOtp": "Bana e-postayla giriş kodu gönder",
+          "smsTitle": "China Telecom SMS doğrulaması",
+          "smsDescription": "SMS ile oturum açmak için China Telecom FFCS Sendsms ağ geçidini yapılandırın.",
+          "smsEnabled": "SMS ile oturum açmayı etkinleştir",
+          "smsAllowSignUp": "Yeni telefon numaraları için hesap oluştur",
+          "url": "Ağ geçidi URL’si",
+          "custCode": "Müşteri kodu (cust_code)",
+          "spCode": "Hizmet kodu (sp_code)",
+          "addSerial": "Dahili numara (addSerial, isteğe bağlı)",
+          "signatureId": "İmza kimliği (signature_id, isteğe bağlı)",
+          "gatewayPassword": "Ağ geçidi parolası",
+          "keepPassword": "Kayıtlı parolayı korumak için boş bırakın.",
+          "template": "SMS şablonu",
+          "templateHint": "Kod için {code}, dakika cinsinden geçerlilik süresi için {minutes} kullanın.",
+          "testPhone": "Test cep telefonu numarası",
+          "sendTest": "Test SMS’i gönder",
+          "testHint": "Kayıtlı ayarları kullanır. Test koduyla oturum açılamaz.",
+          "testSent": "Ağ geçidi test SMS’ini kabul etti.",
+          "testFailed": "Test SMS’i gönderilemedi. Ağ geçidi ayarlarını kontrol edin.",
+          "saved": "Oturum açma ayarları kaydedildi.",
+          "saveFailed": "Oturum açma ayarları kaydedilemedi.",
+          "noGlobalSignIn": "En az bir oturum açma yöntemini etkin bırakın.",
+          "missingSmsFields": "Ağ geçidi URL’sini, müşteri kodunu, hizmet kodunu ve parolayı girin.",
+          "invalidSmsUrl": "Kimlik bilgisi veya parça tanımlayıcısı içermeyen bir HTTP veya HTTPS ağ geçidi URL’si girin.",
+          "invalidSmsTemplate": "Şablon, doğrulama kodu için yer tutucu içermelidir.",
+          "invalidPhone": "Çin ana karasına ait bir cep telefonu numarası girin."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Bu hesap henüz silinemez. Nedenini görmek için bu pencereyi kapatın.",
         "impersonating": "Bir yönetici görüntülerken hesap silinemez.",
         "failed": "Silme işlemi başlatılamadı. Tekrar deneyin."
-      }
+      },
+      "phoneOnlyDeletion": "Telefon numarasıyla kaydedilen bir hesabı silmek için yöneticiyle iletişime geçin."
     },
     "impersonation": {
       "viewingAs": "Bu hesabı <strong>{email}</strong> olarak görüntülüyorsunuz.",

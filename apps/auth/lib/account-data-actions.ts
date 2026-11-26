@@ -6,6 +6,7 @@ import { db } from "@ostiary/core/db/index";
 import { account, auditLog } from "@ostiary/core/db/schema";
 import { accountDeletionBlockers, type DeletionBlocker } from "@ostiary/core/lib/account-data/blockers";
 import { accountExportFileName, buildAccountExport } from "@ostiary/core/lib/account-data/export";
+import { displayEmail } from "@ostiary/core/lib/phone";
 import { env } from "@ostiary/core/lib/env";
 import { recentSignInSecondsLeft } from "@ostiary/core/lib/recent-sign-in";
 import { getBaseURL } from "@ostiary/core/lib/url";
@@ -78,7 +79,7 @@ export async function getDeletionStatus(): Promise<DeletionStatus | null> {
       .where(and(eq(account.userId, session.user.id), eq(account.providerId, "credential"), isNotNull(account.password))),
   ]);
   return {
-    email: session.user.email,
+    email: displayEmail(session.user.email),
     blockers,
     hasPassword: passwords.length > 0,
     recentSignInSecondsLeft: recentSignInSecondsLeft(session.session.createdAt),

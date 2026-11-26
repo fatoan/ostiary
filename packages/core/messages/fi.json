@@ -42,7 +42,9 @@
         "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
         "error": "Sähköpostia ei voitu lähettää. Yritä uudelleen hetken kuluttua."
       },
-      "addAccountDescription": "Tässä selaimessa jo kirjautuneet tilit pysyvät kirjautuneina."
+      "addAccountDescription": "Tässä selaimessa jo kirjautuneet tilit pysyvät kirjautuneina.",
+      "smsCode": "China Telecomin SMS-vahvistus",
+      "otherMethods": "Muut kirjautumistavat"
     },
     "emailCode": {
       "title": "Kirjaudu koodilla",
@@ -163,7 +165,8 @@
         "usernameTaken": "Käyttäjänimi on jo varattu. Kokeile toista."
       },
       "passwordSignUpOff": "Rekisteröinti salasanalla on poistettu käytöstä. Luo tilisi jollakin näistä:",
-      "signUpClosed": "Uusia tilejä ei voi luoda täällä. Pyydä tiliä ylläpitäjältä."
+      "signUpClosed": "Uusia tilejä ei voi luoda täällä. Pyydä tiliä ylläpitäjältä.",
+      "smsSignUp": "Rekisteröidy tekstiviestillä"
     },
     "screen": {
       "headline": "Yksi tili <accent>kaikkiin sovelluksiisi</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Jatka palveluun <app>{name}</app>",
       "unverified": "Vahvistamaton sovellus.",
       "unverifiedHint": "{name} ei ole tarkistanut sitä: jatka vain, jos luotat siihen."
+    },
+    "smsCode": {
+      "title": "China Telecomin SMS-vahvistus",
+      "description": "Anna Manner-Kiinan matkapuhelinnumerosi saadaksesi kirjautumiskoodin.",
+      "phone": "Matkapuhelinnumero",
+      "code": "Kirjautumiskoodi",
+      "send": "Lähetä koodi",
+      "resend": "Lähetä koodi uudelleen",
+      "resendIn": "Lähetä uudelleen {seconds} s kuluttua",
+      "verify": "Kirjaudu",
+      "invalidPhone": "Anna Manner-Kiinan matkapuhelinnumero.",
+      "sendFailed": "Vahvistusviestin lähettäminen epäonnistui.",
+      "verifyFailed": "Kirjautuminen tällä koodilla epäonnistui."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Kirjaudu",
             "submit": "Kirjaudu",
             "noAccount": "Eikö sinulla ole tiliä? <link>Luo tili</link>"
-          }
+          },
+          "smsSignIn": "China Telecomin SMS-vahvistus",
+          "smsSignInHint": "Näytä sovelluksessa tekstiviestikirjautuminen, kun se on yleisesti käytössä."
         },
         "claims": {
           "title": "Tokenien claimit",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "Kun käyttäjän istunto päättyy, Ostiary lähettää allekirjoitetun uloskirjautumistunnuksen tähän https-osoitteeseen, jotta sovellus voi kirjata käyttäjän myös ulos.",
           "backchannelSessionLabel": "Sovellus tarvitsee istuntotunnuksen (sid)",
           "backchannelSessionHint": "Pyytää Ostiarya lisäämään sid-arvon uloskirjautumistunnukseen: sovellus löytää sen avulla päätettävän istunnon.",
-          "successPrivateKey": "Salaisuutta ei anneta: sovellus todentaa itsensä asiakasväitteellä, joka on allekirjoitettu jollakin sen rekisteröidyistä avaimista."
+          "successPrivateKey": "Salaisuutta ei anneta: sovellus todentaa itsensä asiakasväitteellä, joka on allekirjoitettu jollakin sen rekisteröidyistä avaimista.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Vaadi PKCE",
+          "requirePkceHint": "Vaadi koodihaaste ja koodin vahvistaja valtuutuskoodinkulussa.",
+          "requirePkcePublic": "Julkiset asiakkaat vaativat aina PKCE:n.",
+          "rotatedMethodSecret": "Kopioi uusi salaisuus nyt. Se näytetään vain kerran."
         },
         "rowActions": {
           "menuLabel": "Toiminnot: {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Sisäänrakennetut kirjautumistavat",
+          "builtInDescription": "Pidä vähintään yksi yleinen kirjautumistapa käytössä. Alustan ylläpitäjät voivat aina kirjautua hallintakonsoliin salasanalla tai pääsyavaimella.",
+          "password": "Sähköpostiosoite tai käyttäjätunnus ja salasana",
+          "passkey": "Kirjaudu pääsyavaimella",
+          "emailOtp": "Lähetä minulle kirjautumiskoodi sähköpostiin",
+          "smsTitle": "China Telecomin SMS-vahvistus",
+          "smsDescription": "Määritä China Telecomin FFCS Sendsms -yhdyskäytävä tekstiviestikirjautumista varten.",
+          "smsEnabled": "Ota tekstiviestikirjautuminen käyttöön",
+          "smsAllowSignUp": "Luo tili uusille puhelinnumeroille",
+          "url": "Yhdyskäytävän URL-osoite",
+          "custCode": "Asiakaskoodi (cust_code)",
+          "spCode": "Palvelukoodi (sp_code)",
+          "addSerial": "Alanumero (addSerial, valinnainen)",
+          "signatureId": "Allekirjoituksen tunnus (signature_id, valinnainen)",
+          "gatewayPassword": "Yhdyskäytävän salasana",
+          "keepPassword": "Jätä kenttä tyhjäksi, jos haluat säilyttää tallennetun salasanan.",
+          "template": "Tekstiviestipohja",
+          "templateHint": "Käytä koodille merkintää {code} ja voimassaoloajalle minuutteina merkintää {minutes}.",
+          "testPhone": "Testin matkapuhelinnumero",
+          "sendTest": "Lähetä testiviesti",
+          "testHint": "Käyttää tallennettuja asetuksia. Testikoodilla ei voi kirjautua.",
+          "testSent": "Yhdyskäytävä hyväksyi testiviestin.",
+          "testFailed": "Testiviestin lähettäminen epäonnistui. Tarkista yhdyskäytävän asetukset.",
+          "saved": "Kirjautumisasetukset tallennettiin.",
+          "saveFailed": "Kirjautumisasetusten tallentaminen epäonnistui.",
+          "noGlobalSignIn": "Pidä vähintään yksi kirjautumistapa käytössä.",
+          "missingSmsFields": "Anna yhdyskäytävän URL-osoite, asiakaskoodi, palvelukoodi ja salasana.",
+          "invalidSmsUrl": "Anna yhdyskäytävän HTTP- tai HTTPS-osoite ilman tunnistetietoja tai fragmenttia.",
+          "invalidSmsTemplate": "Viestipohjassa on oltava vahvistuskoodin paikkamerkki.",
+          "invalidPhone": "Anna Manner-Kiinan matkapuhelinnumero."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "Tätä tiliä ei voi vielä poistaa. Sulje tämä ikkuna nähdäksesi syyn.",
         "impersonating": "Tiliä ei voi poistaa, kun ylläpitäjä tarkastelee sitä.",
         "failed": "Poistoa ei voitu aloittaa. Yritä uudelleen."
-      }
+      },
+      "phoneOnlyDeletion": "Pyydä ylläpitäjää poistamaan puhelinnumerolla rekisteröity tili."
     },
     "impersonation": {
       "viewingAs": "Tarkastelet tätä tiliä käyttäjänä <strong>{email}</strong>.",

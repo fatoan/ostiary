@@ -42,7 +42,9 @@
         "invalidEmail": "Enter a valid email address.",
         "error": "Could not send the email. Try again in a minute."
       },
-      "addAccountDescription": "Accounts already signed in on this browser stay signed in."
+      "addAccountDescription": "Accounts already signed in on this browser stay signed in.",
+      "smsCode": "China Telecom SMS verification",
+      "otherMethods": "Other sign-in methods"
     },
     "emailCode": {
       "title": "Sign in with a code",
@@ -163,7 +165,8 @@
         "usernameTaken": "That username is already taken. Try another."
       },
       "passwordSignUpOff": "Sign-up with a password is off. Create your account with one of these:",
-      "signUpClosed": "New accounts cannot be created here. Ask an administrator for an account."
+      "signUpClosed": "New accounts cannot be created here. Ask an administrator for an account.",
+      "smsSignUp": "Register with SMS"
     },
     "screen": {
       "headline": "One account for <accent>all your apps</accent>.",
@@ -188,6 +191,19 @@
       "continue": "Continue to <app>{name}</app>",
       "unverified": "Unverified app.",
       "unverifiedHint": "{name} has not reviewed it: only continue if you trust it."
+    },
+    "smsCode": {
+      "title": "China Telecom SMS verification",
+      "description": "Enter your mainland China mobile number to receive a sign-in code.",
+      "phone": "Mobile number",
+      "code": "Sign-in code",
+      "send": "Send code",
+      "resend": "Resend code",
+      "resendIn": "Resend in {seconds}s",
+      "verify": "Login",
+      "invalidPhone": "Enter a mainland China mobile number.",
+      "sendFailed": "Could not send a verification SMS.",
+      "verifyFailed": "Could not sign in with this code."
     }
   },
   "consent": {
@@ -481,7 +497,9 @@
             "title": "Sign in",
             "submit": "Sign in",
             "noAccount": "No account? <link>Create one</link>"
-          }
+          },
+          "smsSignIn": "China Telecom SMS verification",
+          "smsSignInHint": "Show SMS sign-in for this app when it is enabled globally."
         },
         "claims": {
           "title": "Token claims",
@@ -614,7 +632,16 @@
           "backchannelUriHint": "When a user's session ends, Ostiary posts a signed logout token to this https URL so the app can sign them out too.",
           "backchannelSessionLabel": "The app needs the session ID (sid)",
           "backchannelSessionHint": "Ask Ostiary to put sid in the logout token: the app uses it to find the session to end.",
-          "successPrivateKey": "No secret is issued: the app authenticates with a client assertion signed by one of its registered keys."
+          "successPrivateKey": "No secret is issued: the app authenticates with a client assertion signed by one of its registered keys.",
+          "tokenMethods": {
+            "client_secret_basic": "client_secret_basic",
+            "client_secret_post": "client_secret_post",
+            "private_key_jwt": "private_key_jwt"
+          },
+          "requirePkce": "Require PKCE",
+          "requirePkceHint": "Require a code challenge and verifier for authorization code sign-in.",
+          "requirePkcePublic": "Public clients always require PKCE.",
+          "rotatedMethodSecret": "Copy the new secret now. It is shown only once."
         },
         "rowActions": {
           "menuLabel": "Actions for {name}",
@@ -1337,6 +1364,38 @@
               }
             }
           }
+        },
+        "settings": {
+          "builtInTitle": "Built-in sign-in methods",
+          "builtInDescription": "Keep at least one global sign-in method enabled. Platform admins can always sign in to the admin console with a password or passkey.",
+          "password": "Email or username and password",
+          "passkey": "Sign in with passkey",
+          "emailOtp": "Email me a sign-in code",
+          "smsTitle": "China Telecom SMS verification",
+          "smsDescription": "Configure the China Telecom FFCS Sendsms gateway for SMS sign-in.",
+          "smsEnabled": "Enable SMS sign-in",
+          "smsAllowSignUp": "Create accounts for new phone numbers",
+          "url": "Gateway URL",
+          "custCode": "Customer code (cust_code)",
+          "spCode": "Service code (sp_code)",
+          "addSerial": "Extension (addSerial, optional)",
+          "signatureId": "Signature ID (signature_id, optional)",
+          "gatewayPassword": "Gateway password",
+          "keepPassword": "Leave blank to keep the saved password.",
+          "template": "SMS template",
+          "templateHint": "Use {code} for the code and {minutes} for the validity period in minutes.",
+          "testPhone": "Test mobile number",
+          "sendTest": "Send test SMS",
+          "testHint": "Uses the saved settings. The test code cannot be used to sign in.",
+          "testSent": "Test SMS accepted by the gateway.",
+          "testFailed": "Could not send the test SMS. Check the gateway settings.",
+          "saved": "Sign-in settings saved.",
+          "saveFailed": "Could not save sign-in settings.",
+          "noGlobalSignIn": "Keep at least one sign-in method enabled.",
+          "missingSmsFields": "Enter the gateway URL, customer code, service code and password.",
+          "invalidSmsUrl": "Enter an HTTP or HTTPS gateway URL without credentials or a fragment.",
+          "invalidSmsTemplate": "The template must include the verification code placeholder.",
+          "invalidPhone": "Enter a mainland China mobile number."
         }
       },
       "apiKeys": {
@@ -2611,7 +2670,8 @@
         "blocked": "This account cannot be deleted yet. Close this window to see why.",
         "impersonating": "An account cannot be deleted while an administrator is viewing it.",
         "failed": "Could not start the deletion. Try again."
-      }
+      },
+      "phoneOnlyDeletion": "Contact an administrator to delete an account registered with a phone number."
     },
     "impersonation": {
       "viewingAs": "You are viewing this account as <strong>{email}</strong>.",
