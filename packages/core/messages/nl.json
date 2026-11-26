@@ -1372,6 +1372,7 @@
           "passkey": "Inloggen met passkey",
           "emailOtp": "Stuur mij een inlogcode per e-mail",
           "smsTitle": "Sms-verificatie van China Telecom",
+          "smsName": "China Telecom-sms-verificatie",
           "smsDescription": "Configureer de FFCS Sendsms-gateway van China Telecom voor aanmelden via sms.",
           "smsEnabled": "Aanmelden via sms inschakelen",
           "smsAllowSignUp": "Accounts maken voor nieuwe telefoonnummers",

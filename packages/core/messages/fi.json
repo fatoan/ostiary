@@ -1372,6 +1372,7 @@
           "passkey": "Kirjaudu pääsyavaimella",
           "emailOtp": "Lähetä minulle kirjautumiskoodi sähköpostiin",
           "smsTitle": "China Telecomin SMS-vahvistus",
+          "smsName": "China Telecomin SMS-vahvistus",
           "smsDescription": "Määritä China Telecomin FFCS Sendsms -yhdyskäytävä tekstiviestikirjautumista varten.",
           "smsEnabled": "Ota tekstiviestikirjautuminen käyttöön",
           "smsAllowSignUp": "Luo tili uusille puhelinnumeroille",

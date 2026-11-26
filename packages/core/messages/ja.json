@@ -1372,6 +1372,7 @@
           "passkey": "パスキーでサインイン",
           "emailOtp": "サインインコードをメールで受け取る",
           "smsTitle": "中国電信のSMS認証",
+          "smsName": "China Telecom SMS認証",
           "smsDescription": "SMS ログイン用に中国電信の FFCS Sendsms ゲートウェイを設定します。",
           "smsEnabled": "SMSサインインを有効にする",
           "smsAllowSignUp": "新しい電話番号でアカウントを作成する",

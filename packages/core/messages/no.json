@@ -1372,6 +1372,7 @@
           "passkey": "Logg inn med passkey",
           "emailOtp": "Send meg en innloggingskode på e-post",
           "smsTitle": "SMS-verifisering fra China Telecom",
+          "smsName": "SMS-verifisering fra China Telecom",
           "smsDescription": "Konfigurer China Telecoms FFCS Sendsms-gateway for innlogging med SMS.",
           "smsEnabled": "Aktiver pålogging med SMS",
           "smsAllowSignUp": "Opprett kontoer for nye telefonnumre",

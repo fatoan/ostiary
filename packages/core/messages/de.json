@@ -1372,6 +1372,7 @@
           "passkey": "Mit Passkey anmelden",
           "emailOtp": "Anmeldecode per E-Mail senden",
           "smsTitle": "SMS-Verifizierung von China Telecom",
+          "smsName": "China-Telecom-SMS-Verifizierung",
           "smsDescription": "Konfigurieren Sie das FFCS-Sendsms-Gateway von China Telecom für die SMS-Anmeldung.",
           "smsEnabled": "Anmeldung per SMS aktivieren",
           "smsAllowSignUp": "Konten für neue Mobilfunknummern erstellen",

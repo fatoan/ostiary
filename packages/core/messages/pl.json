@@ -1372,6 +1372,7 @@
           "passkey": "Zaloguj się kluczem dostępu",
           "emailOtp": "Wyślij mi kod logowania e-mailem",
           "smsTitle": "Weryfikacja SMS China Telecom",
+          "smsName": "Weryfikacja SMS China Telecom",
           "smsDescription": "Skonfiguruj bramkę FFCS Sendsms firmy China Telecom do logowania przez SMS.",
           "smsEnabled": "Włącz logowanie SMS",
           "smsAllowSignUp": "Twórz konta dla nowych numerów telefonu",

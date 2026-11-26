@@ -1372,6 +1372,7 @@
           "passkey": "Přihlásit se přístupovým klíčem",
           "emailOtp": "Poslat přihlašovací kód e-mailem",
           "smsTitle": "Ověření SMS od China Telecom",
+          "smsName": "SMS ověření China Telecom",
           "smsDescription": "Nastavte bránu FFCS Sendsms společnosti China Telecom pro přihlášení přes SMS.",
           "smsEnabled": "Povolit přihlášení přes SMS",
           "smsAllowSignUp": "Vytvářet účty pro nová telefonní čísla",

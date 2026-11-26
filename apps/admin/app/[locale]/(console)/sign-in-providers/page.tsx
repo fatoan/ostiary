@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/admin/common/page-header";
 import { AdminSignInProvidersPanel } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
-import { BuiltInSignInCard, SmsProviderCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { BuiltInSignInCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
 import { loadSignInMethods } from "@ostiary/core/lib/sign-in-methods";
 import { loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
 import { db } from "@ostiary/core/db/index";
@@ -44,8 +44,8 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description", { name: brand.name })} />
       <BuiltInSignInCard initial={methods} />
-      <SmsProviderCard initial={sms} />
       <AdminSignInProvidersPanel
+        sms={sms}
         authAppUrl={env.AUTH_APP_URL ?? ""}
         providers={providers.map((p) => ({
           ...p,

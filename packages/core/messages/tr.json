@@ -1372,6 +1372,7 @@
           "passkey": "Geçiş anahtarıyla giriş yap",
           "emailOtp": "Bana e-postayla giriş kodu gönder",
           "smsTitle": "China Telecom SMS doğrulaması",
+          "smsName": "China Telecom SMS doğrulaması",
           "smsDescription": "SMS ile oturum açmak için China Telecom FFCS Sendsms ağ geçidini yapılandırın.",
           "smsEnabled": "SMS ile oturum açmayı etkinleştir",
           "smsAllowSignUp": "Yeni telefon numaraları için hesap oluştur",

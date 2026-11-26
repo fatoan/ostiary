@@ -1372,6 +1372,7 @@
           "passkey": "Se connecter avec une clé d’accès",
           "emailOtp": "Recevoir un code de connexion par e-mail",
           "smsTitle": "Vérification par SMS de China Telecom",
+          "smsName": "Vérification par SMS de China Telecom",
           "smsDescription": "Configurez la passerelle FFCS Sendsms de China Telecom pour la connexion par SMS.",
           "smsEnabled": "Activer la connexion par SMS",
           "smsAllowSignUp": "Créer un compte pour les nouveaux numéros de téléphone",

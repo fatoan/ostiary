@@ -1372,6 +1372,7 @@
           "passkey": "Sign in with passkey",
           "emailOtp": "Email me a sign-in code",
           "smsTitle": "China Telecom SMS verification",
+          "smsName": "China Telecom SMS verification",
           "smsDescription": "Configure the China Telecom FFCS Sendsms gateway for SMS sign-in.",
           "smsEnabled": "Enable SMS sign-in",
           "smsAllowSignUp": "Create accounts for new phone numbers",

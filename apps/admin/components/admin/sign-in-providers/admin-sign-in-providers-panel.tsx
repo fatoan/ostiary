@@ -5,13 +5,16 @@ import { ArrowDown, ArrowUp, Search, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { SocialProviderIcon } from "@ostiary/core/components/brand/social-provider-icon";
+import { Badge } from "@ostiary/core/components/ui/badge";
 import { Button } from "@ostiary/core/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ostiary/core/components/ui/card";
 import { Input } from "@ostiary/core/components/ui/input";
+import type { SmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
 import { SOCIAL_PROVIDER_META, type SocialProvider } from "@ostiary/core/lib/social-provider-meta";
 import { reorderProviders } from "@/app/[locale]/(console)/sign-in-providers/actions";
 import { useAdminAction } from "@/components/admin/common/use-admin-action";
 import { ProviderDialog, StatusBadge } from "@/components/admin/sign-in-providers/provider-dialog";
+import { SmsProviderDialog } from "@/components/admin/sign-in-providers/sms-provider-dialog";
 
 export type SignInProviderRow = {
   id: SocialProvider;
@@ -32,24 +35,32 @@ export type SignInProviderRow = {
 /** Social sign-in providers: which ones the sign-in page offers, in which order, with which credentials. */
 export function AdminSignInProvidersPanel({
   providers,
+  sms,
   authAppUrl,
 }: {
   providers: SignInProviderRow[];
+  sms: SmsProviderAdminView;
   authAppUrl: string;
 }) {
   const t = useTranslations("admin.pages.signInProviders.panel");
+  const ts = useTranslations("admin.pages.signInProviders.settings");
+  const tc = useTranslations("admin.common");
   const [query, setQuery] = React.useState("");
   const [editing, setEditing] = React.useState<SocialProvider | null>(null);
+  const [editingSms, setEditingSms] = React.useState(false);
   const { busy, run } = useAdminAction();
 
+  const smsName = ts("smsTitle");
   const active = providers
     .filter((p) => p.enabled)
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
   const needle = query.trim().toLowerCase();
+  const smsListed = !needle || smsName.toLowerCase().includes(needle) || "sms".includes(needle) || "ffcs".includes(needle);
   const listed = providers.filter(
     (p) => !needle || p.id.includes(needle) || SOCIAL_PROVIDER_META[p.id].name.toLowerCase().includes(needle),
   );
   const current = editing ? providers.find((p) => p.id === editing) ?? null : null;
+  const noneActive = active.length === 0 && !sms.enabled;
 
   function move(index: number, delta: number) {
     const ids = active.map((p) => p.id);
@@ -66,12 +77,34 @@ export function AdminSignInProvidersPanel({
           <CardDescription>{t("activeDescription")}</CardDescription>
         </CardHeader>
         <CardContent>
-          {active.length === 0 ? (
+          {noneActive ? (
             <p className="rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">
               {t("noneActive")}
             </p>
           ) : (
             <ol className="divide-y divide-border rounded-md border border-border">
+              {sms.enabled ? (
+                <li className="flex items-center gap-3 px-3 py-2">
+                  <SocialProviderIcon provider="sms" name={smsName} className="size-5" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{smsName}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {sms.allowSignUp ? null : t("existingAccountsOnly")}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-8"
+                      aria-label={t("edit", { name: smsName })}
+                      onClick={() => setEditingSms(true)}
+                    >
+                      <Settings2 />
+                    </Button>
+                  </div>
+                </li>
+              ) : null}
               {active.map((row, index) => (
                 <li key={row.id} className="flex items-center gap-3 px-3 py-2">
                   <SocialProviderIcon provider={row.id} name={SOCIAL_PROVIDER_META[row.id].name} className="size-5" />
@@ -141,6 +174,19 @@ export function AdminSignInProvidersPanel({
             />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2 2xl:grid-cols-3">
+            {smsListed ? (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setEditingSms(true)}
+                  className="flex w-full items-center gap-3 rounded-md border border-border/80 px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <SocialProviderIcon provider="sms" name={smsName} className="size-5" />
+                  <span className="min-w-0 flex-1 truncate font-medium">{smsName}</span>
+                  {sms.enabled ? <Badge>{tc("on")}</Badge> : <Badge variant="outline" className="font-normal">{tc("off")}</Badge>}
+                </button>
+              </li>
+            ) : null}
             {listed.map((row) => (
               <li key={row.id}>
                 <button
@@ -155,7 +201,7 @@ export function AdminSignInProvidersPanel({
               </li>
             ))}
           </ul>
-          {listed.length === 0 ? <p className="text-sm text-muted-foreground">{t("noMatch")}</p> : null}
+          {listed.length === 0 && !smsListed ? <p className="text-sm text-muted-foreground">{t("noMatch")}</p> : null}
         </CardContent>
       </Card>
 
@@ -164,6 +210,12 @@ export function AdminSignInProvidersPanel({
         row={current}
         authAppUrl={authAppUrl}
         onClose={() => setEditing(null)}
+      />
+      <SmsProviderDialog
+        key={editingSms ? "sms" : "sms-closed"}
+        open={editingSms}
+        initial={sms}
+        onClose={() => setEditingSms(false)}
       />
     </div>
   );

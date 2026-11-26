@@ -1372,6 +1372,7 @@
           "passkey": "تسجيل الدخول باستخدام مفتاح المرور",
           "emailOtp": "أرسل لي رمز تسجيل الدخول بالبريد الإلكتروني",
           "smsTitle": "التحقق برسائل China Telecom",
+          "smsName": "التحقق برسائل نصية من China Telecom",
           "smsDescription": "اضبط بوابة FFCS Sendsms من China Telecom لتسجيل الدخول عبر الرسائل النصية.",
           "smsEnabled": "تفعيل تسجيل الدخول بالرسائل النصية",
           "smsAllowSignUp": "إنشاء حسابات لأرقام الهاتف الجديدة",

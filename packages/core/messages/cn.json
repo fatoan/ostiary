@@ -1372,6 +1372,7 @@
           "passkey": "使用通行密钥登录",
           "emailOtp": "通过邮件发送登录验证码",
           "smsTitle": "电信短信验证码",
+          "smsName": "电信短信验证码",
           "smsDescription": "配置中国电信 FFCS Sendsms 网关，用于短信验证码登录。",
           "smsEnabled": "启用短信登录",
           "smsAllowSignUp": "允许新手机号自动注册",

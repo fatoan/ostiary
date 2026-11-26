@@ -1372,6 +1372,7 @@
           "passkey": "Войти с ключом доступа",
           "emailOtp": "Прислать код для входа на почту",
           "smsTitle": "СМС-проверка China Telecom",
+          "smsName": "СМС-проверка China Telecom",
           "smsDescription": "Настройте шлюз FFCS Sendsms компании China Telecom для входа по SMS.",
           "smsEnabled": "Включить вход по СМС",
           "smsAllowSignUp": "Создавать аккаунты для новых номеров телефона",

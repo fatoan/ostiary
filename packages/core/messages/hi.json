@@ -1372,6 +1372,7 @@
           "passkey": "पासकी से साइन इन करें",
           "emailOtp": "मुझे ईमेल पर साइन-इन कोड भेजें",
           "smsTitle": "China Telecom SMS सत्यापन",
+          "smsName": "चाइना टेलीकॉम एसएमएस सत्यापन",
           "smsDescription": "SMS से साइन इन करने के लिए China Telecom के FFCS Sendsms गेटवे को कॉन्फ़िगर करें।",
           "smsEnabled": "SMS साइन-इन चालू करें",
           "smsAllowSignUp": "नए फ़ोन नंबरों के लिए खाते बनाएँ",

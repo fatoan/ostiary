@@ -1372,6 +1372,7 @@
           "passkey": "패스키로 로그인",
           "emailOtp": "이메일로 로그인 코드 받기",
           "smsTitle": "차이나텔레콤 SMS 인증",
+          "smsName": "China Telecom SMS 인증",
           "smsDescription": "SMS 로그인에 사용할 China Telecom FFCS Sendsms 게이트웨이를 설정합니다.",
           "smsEnabled": "SMS 로그인 사용",
           "smsAllowSignUp": "새 전화번호에 계정 만들기",

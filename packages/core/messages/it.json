@@ -1372,6 +1372,7 @@
           "passkey": "Accedi con una passkey",
           "emailOtp": "Inviami un codice di accesso via email",
           "smsTitle": "Verifica SMS di China Telecom",
+          "smsName": "Verifica SMS di China Telecom",
           "smsDescription": "Configura il gateway FFCS Sendsms di China Telecom per l’accesso tramite SMS.",
           "smsEnabled": "Abilita l’accesso via SMS",
           "smsAllowSignUp": "Crea account per i nuovi numeri di telefono",
