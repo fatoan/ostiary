@@ -10,7 +10,7 @@ import { type Bag, str } from "@ostiary/core/lib/auth-hooks/values";
 export const PASSWORD_SIGN_IN_PATHS = new Set(["/sign-in/email", "/sign-in/username"]);
 
 /** Sign-ins that may stop for two-factor authentication: passwords and emailed codes. */
-export const TWO_STEP_SIGN_IN_PATHS = new Set([...PASSWORD_SIGN_IN_PATHS, "/sign-in/email-otp", "/phone-number/verify"]);
+export const TWO_STEP_SIGN_IN_PATHS = new Set([...PASSWORD_SIGN_IN_PATHS, "/sign-in/email-otp", "/phone-number/verify", "/wechat-phone/complete"]);
 
 type TwoFactorPlugin = ReturnType<typeof twoFactor>;
 
@@ -73,7 +73,7 @@ export function signInCodeTwoFactor(twoFactorPlugin: TwoFactorPlugin) {
         hooks: {
             after: twoFactorPlugin.hooks.after.map((hook) => ({
                 ...hook,
-                matcher: (ctx: { path?: string }) => ctx.path === "/sign-in/email-otp" || ctx.path === "/phone-number/verify",
+                matcher: (ctx: { path?: string }) => ctx.path === "/sign-in/email-otp" || ctx.path === "/phone-number/verify" || ctx.path === "/wechat-phone/complete",
             })),
         },
     } satisfies BetterAuthPlugin;

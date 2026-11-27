@@ -192,6 +192,18 @@
       "unverified": "Overifierad app.",
       "unverifiedHint": "{name} har inte granskat den: fortsätt bara om du litar på den."
     },
+    "wechatPhone": {
+      "name": "WeChat QR och telefon",
+      "title": "Koppla ditt telefonnummer",
+      "description": "Verifiera ditt mobilnummer för att slutföra din första inloggning med WeChat.",
+      "callbackFailed": "Inloggningen med WeChat misslyckades. Skanna QR-koden igen.",
+      "expired": "Begäran om koppling har gått ut. Skanna QR-koden igen.",
+      "retry": "Tillbaka till inloggning",
+      "complete": "Koppla telefon och logga in",
+      "signUpDisabled": "Registrering är avstängd. Använd ett nummer som redan har ett konto.",
+      "bindingChanged": "WeChat-kopplingen har ändrats. Skanna QR-koden igen.",
+      "resendTooSoon": "Vänta innan du begär en ny kod."
+    },
     "smsCode": {
       "title": "SMS-verifiering från China Telecom",
       "description": "Ange ditt mobilnummer från Fastlandskina för att få en inloggningskod.",
@@ -499,6 +511,7 @@
             "noAccount": "Inget konto? <link>Skapa ett</link>"
           },
           "smsSignIn": "SMS-verifiering från China Telecom",
+          "wechatPhoneSignInHint": "Visa WeChat QR och telefon för appen när metoden är aktiverad globalt.",
           "smsSignInHint": "Visa inloggning via sms för den här appen när metoden är aktiverad globalt."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "E-postadress eller användarnamn och lösenord",
           "passkey": "Logga in med passkey",
           "emailOtp": "Mejla mig en inloggningskod",
+          "wechatPhoneDescription": "Använd en webbapp på WeChat Open Platform för QR-inloggning.",
+          "wechatPhoneEnabled": "Aktivera WeChat QR och telefon",
+          "wechatPhoneNeedsSms": "Aktivera och konfigurera först SMS-verifiering via China Telecom.",
+          "missingWechatPhoneFields": "Ange AppID och AppSecret för att aktivera inloggning med WeChat.",
+          "keepWechatPhoneSecret": "Lämna tomt för att behålla sparad AppSecret.",
           "smsTitle": "SMS-verifiering från China Telecom",
           "smsName": "SMS-verifiering från China Telecom",
           "smsDescription": "Konfigurera China Telecoms FFCS Sendsms-gateway för inloggning via sms.",

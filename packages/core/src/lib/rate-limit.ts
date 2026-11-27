@@ -30,6 +30,10 @@ export const RATE_LIMIT_RULES = {
     "/send-verification-email": { window: 600, max: 5 },
     "/phone-number/send-otp": { window: 60, max: 3 },
     "/phone-number/verify": { window: 60, max: 5 },
+    "/wechat-phone/start": { window: 60, max: 30 },
+    "/wechat-phone/callback": { window: 60, max: 30 },
+    "/wechat-phone/send-code": { window: 60, max: 3 },
+    "/wechat-phone/complete": { window: 60, max: 5 },
     // Account deletion: checks a password, then emails a confirmation link.
     "/delete-user": { window: 600, max: 5 },
     // Second step of a sign-in. Six-digit codes and backup codes; the account itself also

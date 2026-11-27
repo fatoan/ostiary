@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDown, ArrowUp, Search, Settings2 } from "lucide-react";
+import { ArrowDown, ArrowUp, QrCode, Search, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { SocialProviderIcon } from "@ostiary/core/components/brand/social-provider-icon";
@@ -9,12 +9,15 @@ import { Badge } from "@ostiary/core/components/ui/badge";
 import { Button } from "@ostiary/core/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ostiary/core/components/ui/card";
 import { Input } from "@ostiary/core/components/ui/input";
+import type { WechatPhoneProviderAdminView } from "@ostiary/core/lib/wechat-phone-provider";
 import type { SmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
 import { SOCIAL_PROVIDER_META, type SocialProvider } from "@ostiary/core/lib/social-provider-meta";
 import { reorderProviders } from "@/app/[locale]/(console)/sign-in-providers/actions";
 import { useAdminAction } from "@/components/admin/common/use-admin-action";
 import { ProviderDialog, StatusBadge } from "@/components/admin/sign-in-providers/provider-dialog";
 import { SmsProviderDialog } from "@/components/admin/sign-in-providers/sms-provider-dialog";
+
+import { WechatPhoneProviderDialog } from "@/components/admin/sign-in-providers/wechat-phone-provider-dialog";
 
 export type SignInProviderRow = {
   id: SocialProvider;
@@ -36,10 +39,16 @@ export type SignInProviderRow = {
 export function AdminSignInProvidersPanel({
   providers,
   sms,
+  smsAvailable,
+  wechatPhone,
+  wechatPhoneCallbackURL,
   authAppUrl,
 }: {
   providers: SignInProviderRow[];
   sms: SmsProviderAdminView;
+  smsAvailable: boolean;
+  wechatPhone: WechatPhoneProviderAdminView;
+  wechatPhoneCallbackURL: string;
   authAppUrl: string;
 }) {
   const t = useTranslations("admin.pages.signInProviders.panel");
@@ -48,6 +57,9 @@ export function AdminSignInProvidersPanel({
   const [query, setQuery] = React.useState("");
   const [editing, setEditing] = React.useState<SocialProvider | null>(null);
   const [editingSms, setEditingSms] = React.useState(false);
+  const [editingWechatPhone, setEditingWechatPhone] = React.useState(false);
+  const wechatPhoneName = useTranslations("auth.wechatPhone")("name");
+  const wechatActive = wechatPhone.enabled && wechatPhone.hasAppSecret && Boolean(wechatPhone.config.appId) && smsAvailable;
   const { busy, run } = useAdminAction();
 
   const smsName = ts("smsTitle");
@@ -56,11 +68,12 @@ export function AdminSignInProvidersPanel({
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
   const needle = query.trim().toLowerCase();
   const smsListed = !needle || smsName.toLowerCase().includes(needle) || "sms".includes(needle) || "ffcs".includes(needle);
+  const wechatListed = [wechatPhoneName, "wechat-phone", "微信", "手机"].some((name) => name.toLowerCase().includes(needle));
   const listed = providers.filter(
     (p) => !needle || p.id.includes(needle) || SOCIAL_PROVIDER_META[p.id].name.toLowerCase().includes(needle),
   );
   const current = editing ? providers.find((p) => p.id === editing) ?? null : null;
-  const noneActive = active.length === 0 && !sms.enabled;
+  const noneActive = active.length === 0 && !sms.enabled && !wechatActive;
 
   function move(index: number, delta: number) {
     const ids = active.map((p) => p.id);
@@ -105,6 +118,18 @@ export function AdminSignInProvidersPanel({
                   </div>
                 </li>
               ) : null}
+              {wechatActive && (
+                <li className="flex items-center gap-3 px-3 py-2">
+                  <QrCode className="size-5 shrink-0" aria-hidden />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{wechatPhoneName}</p>
+                    {!wechatPhone.allowSignUp && <p className="text-xs text-muted-foreground">{t("existingAccountsOnly")}</p>}
+                  </div>
+                  <Button variant="ghost" size="icon" className="size-8" aria-label={t("edit", { name: wechatPhoneName })} onClick={() => setEditingWechatPhone(true)}>
+                    <Settings2 />
+                  </Button>
+                </li>
+              )}
               {active.map((row, index) => (
                 <li key={row.id} className="flex items-center gap-3 px-3 py-2">
                   <SocialProviderIcon provider={row.id} name={SOCIAL_PROVIDER_META[row.id].name} className="size-5" />
@@ -187,6 +212,16 @@ export function AdminSignInProvidersPanel({
                 </button>
               </li>
             ) : null}
+            {wechatListed && (
+              <li>
+                <button type="button" onClick={() => setEditingWechatPhone(true)}
+                  className="flex w-full items-center gap-3 rounded-md border border-border/80 px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                  <QrCode className="size-5 shrink-0" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate font-medium">{wechatPhoneName}</span>
+                  <Badge variant={wechatActive ? "default" : "outline"}>{tc(wechatActive ? "on" : "off")}</Badge>
+                </button>
+              </li>
+            )}
             {listed.map((row) => (
               <li key={row.id}>
                 <button
@@ -201,7 +236,7 @@ export function AdminSignInProvidersPanel({
               </li>
             ))}
           </ul>
-          {listed.length === 0 && !smsListed ? <p className="text-sm text-muted-foreground">{t("noMatch")}</p> : null}
+          {listed.length === 0 && !smsListed && !wechatListed ? <p className="text-sm text-muted-foreground">{t("noMatch")}</p> : null}
         </CardContent>
       </Card>
 
@@ -210,6 +245,14 @@ export function AdminSignInProvidersPanel({
         row={current}
         authAppUrl={authAppUrl}
         onClose={() => setEditing(null)}
+      />
+      <WechatPhoneProviderDialog
+        key={editingWechatPhone ? "wechat-phone" : "wechat-phone-closed"}
+        open={editingWechatPhone}
+        initial={wechatPhone}
+        smsAvailable={smsAvailable}
+        callbackURL={wechatPhoneCallbackURL}
+        onClose={() => setEditingWechatPhone(false)}
       />
       <SmsProviderDialog
         key={editingSms ? "sms" : "sms-closed"}

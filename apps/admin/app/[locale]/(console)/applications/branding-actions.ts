@@ -84,7 +84,7 @@ async function upload(form: FormData, key: string): Promise<Uint8Array | null> {
 /** Fields that differ, for the audit log (images as "changed"/"removed", never their bytes). */
 function changes(before: AppBrandingSettings, after: BrandingValues, images: BrandingImages): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const key of ["displayName", "tagline", "accentColor", "logoSource", "logoUrl", "panelText", "socialProviders", "smsSignIn"] as const) {
+  for (const key of ["displayName", "tagline", "accentColor", "logoSource", "logoUrl", "panelText", "socialProviders", "smsSignIn", "wechatPhoneSignIn"] as const) {
     if (JSON.stringify(before[key] ?? null) !== JSON.stringify(after[key] ?? null)) out[key] = after[key];
   }
   if (images.logo) out.logoUpload = images.logo === "remove" ? "removed" : "changed";
@@ -111,6 +111,7 @@ async function saveAppBrandingActionRun(
 
   const providers = (await enabledSocialProviders()).map((p) => p.id);
   const socialMode = text(form, "socialMode");
+  const wechatPhone = text(form, "wechatPhoneSignIn");
   const parsed = validateBrandingInput(
     {
       displayName: text(form, "displayName"),
@@ -120,6 +121,7 @@ async function saveAppBrandingActionRun(
       logoUrl: text(form, "logoUrl"),
       panelText: text(form, "panelText"),
       smsSignIn: text(form, "smsSignIn") !== "0",
+      wechatPhoneSignIn: wechatPhone === null ? client.settings.wechatPhoneSignIn : wechatPhone === "1",
       socialProviders: socialMode === "some" ? form.getAll("socialProviders").filter((v): v is string => typeof v === "string") : null,
     },
     providers,

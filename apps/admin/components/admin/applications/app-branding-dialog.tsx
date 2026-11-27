@@ -32,6 +32,7 @@ import {
   LogoField,
   SocialProvidersField,
   SmsSignInField,
+  WechatPhoneSignInField,
   type BrandingFormState,
 } from "@/components/admin/applications/app-branding-fields";
 import { BrandingPreview } from "@/components/admin/applications/app-branding-preview";
@@ -66,6 +67,7 @@ function toForm(settings: AppBrandingSettings): BrandingFormState {
     logoUrl: settings.logoUrl ?? "",
     panelText: settings.panelText ?? "",
     smsSignIn: settings.smsSignIn,
+    wechatPhoneSignIn: settings.wechatPhoneSignIn,
     socialMode: settings.socialProviders ? "some" : "all",
     socialProviders: settings.socialProviders ?? [],
   };
@@ -85,6 +87,7 @@ function toFormData(
   body.set("panelText", form.panelText);
   body.set("socialMode", form.socialMode);
   body.set("smsSignIn", form.smsSignIn ? "1" : "0");
+  if (form.wechatPhoneSignIn !== null) body.set("wechatPhoneSignIn", form.wechatPhoneSignIn ? "1" : "0");
   for (const id of form.socialProviders) body.append("socialProviders", id);
   if (files.logoFile && form.logoSource === "upload") body.set("logo", files.logoFile);
   if (files.panelFile) body.set("panelImage", files.panelFile);
@@ -296,6 +299,7 @@ export function AppBrandingDialog({
 
               <SocialProvidersField form={form} update={update} providers={data.socialProviders} />
               <SmsSignInField form={form} update={update} />
+              <WechatPhoneSignInField form={form} update={update} />
             </FieldGroup>
 
             <div className="space-y-3 md:sticky md:top-0 md:self-start">

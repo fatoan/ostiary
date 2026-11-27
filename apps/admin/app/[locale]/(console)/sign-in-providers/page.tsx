@@ -6,7 +6,9 @@ import { PageHeader } from "@/components/admin/common/page-header";
 import { AdminSignInProvidersPanel } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
 import { BuiltInSignInCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
 import { loadSignInMethods } from "@ostiary/core/lib/sign-in-methods";
-import { loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
+import { loadSmsProvider, loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
+import { loadWechatPhoneProviderAdminView } from "@ostiary/core/lib/wechat-phone-provider";
+import { wechatPhoneCallbackURL } from "@ostiary/core/lib/wechat-phone-auth";
 import { db } from "@ostiary/core/db/index";
 import { account } from "@ostiary/core/db/schema";
 import { brand } from "@ostiary/core/lib/brand";
@@ -30,9 +32,11 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
   await requireAdminSession();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "admin.pages.signInProviders" });
-  const [methods, sms, providers, linked] = await Promise.all([
+  const [methods, sms, smsRuntime, wechatPhone, providers, linked] = await Promise.all([
     loadSignInMethods(),
     loadSmsProviderAdminView(),
+    loadSmsProvider(),
+    loadWechatPhoneProviderAdminView(),
     listSocialProviderSettings(),
     db
       .select({ providerId: account.providerId, count: sql<number>`count(*)::int` })
@@ -46,6 +50,9 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
       <BuiltInSignInCard initial={methods} />
       <AdminSignInProvidersPanel
         sms={sms}
+        smsAvailable={Boolean(smsRuntime)}
+        wechatPhone={wechatPhone}
+        wechatPhoneCallbackURL={env.AUTH_APP_URL ? wechatPhoneCallbackURL(env.AUTH_APP_URL) : ""}
         authAppUrl={env.AUTH_APP_URL ?? ""}
         providers={providers.map((p) => ({
           ...p,

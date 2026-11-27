@@ -29,6 +29,7 @@ export type BrandingInput = {
   panelText?: string | null;
   /** null or absent: every enabled provider. */
   smsSignIn?: boolean;
+  wechatPhoneSignIn?: boolean | null;
   socialProviders?: string[] | null;
 };
 
@@ -41,6 +42,7 @@ export type BrandingValues = {
   panelText: string | null;
   socialProviders: string[] | null;
   smsSignIn: boolean;
+  wechatPhoneSignIn: boolean | null;
 };
 
 /**
@@ -118,6 +120,7 @@ export function validateBrandingInput(
       panelText: panelText.value,
       socialProviders,
       smsSignIn: input.smsSignIn !== false,
+      wechatPhoneSignIn: input.wechatPhoneSignIn ?? null,
     },
   };
 }

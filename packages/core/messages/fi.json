@@ -192,6 +192,18 @@
       "unverified": "Vahvistamaton sovellus.",
       "unverifiedHint": "{name} ei ole tarkistanut sitä: jatka vain, jos luotat siihen."
     },
+    "wechatPhone": {
+      "name": "WeChat-QR ja puhelin",
+      "title": "Liitä puhelinnumerosi",
+      "description": "Vahvista matkapuhelinnumerosi ensimmäisellä WeChat-kirjautumiskerralla.",
+      "callbackFailed": "WeChat-kirjautuminen epäonnistui. Skannaa QR-koodi uudelleen.",
+      "expired": "Liittämispyyntö on vanhentunut. Skannaa QR-koodi uudelleen.",
+      "retry": "Takaisin kirjautumiseen",
+      "complete": "Liitä puhelin ja kirjaudu",
+      "signUpDisabled": "Rekisteröinti on poissa käytöstä. Käytä numeroa, jolla on jo tili.",
+      "bindingChanged": "WeChat-liitos on muuttunut. Skannaa QR-koodi uudelleen.",
+      "resendTooSoon": "Odota ennen uuden koodin pyytämistä."
+    },
     "smsCode": {
       "title": "China Telecomin SMS-vahvistus",
       "description": "Anna Manner-Kiinan matkapuhelinnumerosi saadaksesi kirjautumiskoodin.",
@@ -499,6 +511,7 @@
             "noAccount": "Eikö sinulla ole tiliä? <link>Luo tili</link>"
           },
           "smsSignIn": "China Telecomin SMS-vahvistus",
+          "wechatPhoneSignInHint": "Näytä WeChat-QR ja puhelin sovelluksessa, kun kirjautumistapa on käytössä yleisesti.",
           "smsSignInHint": "Näytä sovelluksessa tekstiviestikirjautuminen, kun se on yleisesti käytössä."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Sähköpostiosoite tai käyttäjätunnus ja salasana",
           "passkey": "Kirjaudu pääsyavaimella",
           "emailOtp": "Lähetä minulle kirjautumiskoodi sähköpostiin",
+          "wechatPhoneDescription": "Käytä QR-kirjautumiseen WeChat Open Platformin verkkosovellusta.",
+          "wechatPhoneEnabled": "Ota WeChat-QR ja puhelin käyttöön",
+          "wechatPhoneNeedsSms": "Ota ensin China Telecomin tekstiviestivahvistus käyttöön ja määritä se.",
+          "missingWechatPhoneFields": "Anna AppID ja AppSecret ottaaksesi WeChat-kirjautumisen käyttöön.",
+          "keepWechatPhoneSecret": "Säilytä tallennettu AppSecret jättämällä kenttä tyhjäksi.",
           "smsTitle": "China Telecomin SMS-vahvistus",
           "smsName": "China Telecomin SMS-vahvistus",
           "smsDescription": "Määritä China Telecomin FFCS Sendsms -yhdyskäytävä tekstiviestikirjautumista varten.",

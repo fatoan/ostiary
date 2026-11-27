@@ -192,6 +192,18 @@
       "unverified": "Unverified app.",
       "unverifiedHint": "{name} has not reviewed it: only continue if you trust it."
     },
+    "wechatPhone": {
+      "name": "WeChat QR + Phone",
+      "title": "Bind your phone number",
+      "description": "Verify your mobile number to finish your first WeChat sign-in.",
+      "callbackFailed": "WeChat sign-in could not be completed. Scan the QR code again.",
+      "expired": "This binding request has expired. Scan the QR code again.",
+      "retry": "Return to sign-in",
+      "complete": "Bind phone and sign in",
+      "signUpDisabled": "Registration is disabled. Use a number that already has an account.",
+      "bindingChanged": "This WeChat binding changed. Scan the QR code again.",
+      "resendTooSoon": "Wait before requesting another code."
+    },
     "smsCode": {
       "title": "China Telecom SMS verification",
       "description": "Enter your mainland China mobile number to receive a sign-in code.",
@@ -499,6 +511,7 @@
             "noAccount": "No account? <link>Create one</link>"
           },
           "smsSignIn": "China Telecom SMS verification",
+          "wechatPhoneSignInHint": "Show WeChat QR + Phone for this app when it is enabled globally.",
           "smsSignInHint": "Show SMS sign-in for this app when it is enabled globally."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Email or username and password",
           "passkey": "Sign in with passkey",
           "emailOtp": "Email me a sign-in code",
+          "wechatPhoneDescription": "Use a WeChat Open Platform website app for QR sign-in.",
+          "wechatPhoneEnabled": "Enable WeChat QR + Phone",
+          "wechatPhoneNeedsSms": "Enable and configure China Telecom SMS verification first.",
+          "missingWechatPhoneFields": "Enter the AppID and AppSecret to enable WeChat sign-in.",
+          "keepWechatPhoneSecret": "Leave blank to keep the saved AppSecret.",
           "smsTitle": "China Telecom SMS verification",
           "smsName": "China Telecom SMS verification",
           "smsDescription": "Configure the China Telecom FFCS Sendsms gateway for SMS sign-in.",

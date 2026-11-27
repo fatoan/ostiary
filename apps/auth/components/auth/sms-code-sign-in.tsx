@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { Button } from "@ostiary/core/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ostiary/core/components/ui/card"
@@ -13,15 +13,27 @@ import { ADMIN_CALLBACK_HEADER, SMS_APP_CONTEXT_HEADER } from "@ostiary/core/lib
 import { SIGN_IN_CODE_LENGTH } from "@ostiary/core/lib/sign-in-code"
 import { useCaptcha } from "@/components/auth/captcha"
 import { authClient } from "@/lib/auth-client"
-import { useAuthErrorMessage } from "@/lib/auth-error-message"
+import { useAuthErrorMessage, type AuthClientError } from "@/lib/auth-error-message"
 
-export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appContext }: {
-  callbackURL: string
-  captcha: CaptchaConfig | null
-  onTwoFactor: () => void
-  appContext?: string
-}) {
+type Binding = { ticket: string; nickname?: string; avatar?: string; retry: string }
+type SignInProps = { callbackURL: string; onTwoFactor: () => void; appContext?: string; binding?: never }
+type BindingProps = { binding: Binding; callbackURL?: never; onTwoFactor?: never; appContext?: never }
+
+async function bindingRequest(endpoint: "send-code" | "complete", body: Record<string, string>, headers?: HeadersInit) {
+  const requestHeaders = new Headers(headers)
+  requestHeaders.set("Content-Type", "application/json")
+  const response = await fetch(`/api/auth/wechat-phone/${endpoint}`, { method: "POST", headers: requestHeaders, body: JSON.stringify(body) })
+  const data = await response.json()
+  const error: AuthClientError = response.ok ? null : { ...data, status: response.status }
+  return { response, data, error }
+}
+
+export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appContext, binding }:
+  { captcha: CaptchaConfig | null } & (SignInProps | BindingProps)
+) {
   const t = useTranslations("auth.smsCode")
+  const tw = useTranslations("auth.wechatPhone")
+  const locale = useLocale()
   const errorMessage = useAuthErrorMessage()
   const captcha = useCaptcha(config)
   const [phone, setPhone] = useState("")
@@ -30,8 +42,9 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
   const [busy, setBusy] = useState<"send" | "verify" | null>(null)
   const [resendAt, setResendAt] = useState(0)
   const [remaining, setRemaining] = useState(0)
+  const [expired, setExpired] = useState(false)
   const contextHeaders = {
-    [ADMIN_CALLBACK_HEADER]: callbackURL,
+    ...(callbackURL ? { [ADMIN_CALLBACK_HEADER]: callbackURL } : {}),
     ...(appContext ? { [SMS_APP_CONTEXT_HEADER]: appContext } : {}),
   }
 
@@ -45,6 +58,17 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
     return () => window.clearInterval(timer)
   }, [resendAt])
 
+  function bindingError(error: AuthClientError, fallback: string) {
+    if (error?.code === "WECHAT_PHONE_INVALID_TICKET" || error?.code === "WECHAT_PHONE_UNAVAILABLE") setExpired(true)
+    toast.error(captcha.errorMessage(error?.code) ?? errorMessage(error, fallback, {
+      WECHAT_PHONE_INVALID_TICKET: tw("expired"),
+      WECHAT_PHONE_INVALID_CODE: t("verifyFailed"),
+      WECHAT_PHONE_SIGN_UP_DISABLED: tw("signUpDisabled"),
+      WECHAT_PHONE_BINDING_CONFLICT: tw("bindingChanged"),
+      WECHAT_PHONE_RESEND_TOO_SOON: tw("resendTooSoon"),
+    }))
+  }
+
   async function send() {
     if (busy || remaining > 0) return
     const phoneNumber = normalizeChinaPhone(phone)
@@ -53,11 +77,12 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
     if (!headers) return
     setBusy("send")
     try {
-      const { error } = await authClient.phoneNumber.sendOtp({ phoneNumber }, {
-        headers: { ...headers, ...contextHeaders },
-      })
+      const { error } = binding
+        ? await bindingRequest("send-code", { ticket: binding.ticket, phoneNumber }, headers)
+        : await authClient.phoneNumber.sendOtp({ phoneNumber }, { headers: { ...headers, ...contextHeaders } })
       if (error) {
-        toast.error(captcha.errorMessage(error.code) ?? errorMessage(error, t("sendFailed")))
+        if (binding) bindingError(error, t("sendFailed"))
+        else toast.error(captcha.errorMessage(error.code) ?? errorMessage(error, t("sendFailed")))
         return
       }
       setSentTo(phoneNumber)
@@ -77,14 +102,30 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
     setBusy("verify")
     let leaving = false
     try {
+      if (binding) {
+        const { data, error, response } = await bindingRequest("complete", { ticket: binding.ticket, phoneNumber: sentTo, code })
+        if (error) return bindingError(error, t("verifyFailed"))
+        if (data.twoFactorRedirect) {
+          const twoFactor = new URL(`/${locale}/two-factor`, window.location.origin)
+          const resume = response.headers.get("x-ostiary-wechat-resume")
+          if (resume) twoFactor.searchParams.set("callbackURL", resume)
+          window.location.assign(twoFactor.href)
+        } else if (typeof data.redirectTo === "string") {
+          window.location.assign(data.redirectTo)
+        } else {
+          return bindingError(null, t("verifyFailed"))
+        }
+        leaving = true
+        return
+      }
       const { data, error } = await authClient.phoneNumber.verify({ phoneNumber: sentTo, code }, { headers: contextHeaders })
       if (error || !data) {
         toast.error(errorMessage(error, t("verifyFailed")))
         return
       }
       leaving = true
-      if ("twoFactorRedirect" in data) onTwoFactor()
-      else if (!("redirect" in data && data.redirect)) window.location.assign(callbackURL)
+      if ("twoFactorRedirect" in data) onTwoFactor?.()
+      else if (callbackURL && !("redirect" in data && data.redirect)) window.location.assign(callbackURL)
     } catch {
       toast.error(t("verifyFailed"))
     } finally {
@@ -95,11 +136,19 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
+        <CardTitle>{binding ? tw("title") : t("title")}</CardTitle>
+        <CardDescription>{binding ? tw("description") : t("description")}</CardDescription>
+        {binding && (binding.avatar || binding.nickname) && (
+          <div className="flex items-center gap-3 pt-2 text-sm font-medium">
+            {/* eslint-disable-next-line @next/next/no-img-element -- WeChat hosts verified avatar URLs. */}
+            {binding.avatar && <img src={binding.avatar} alt="" className="size-10 rounded-full" referrerPolicy="no-referrer" />}
+            {binding.nickname && <bdi>{binding.nickname}</bdi>}
+          </div>
+        )}
       </CardHeader>
       <CardContent>
-        <form onSubmit={(event) => {
+        {expired && <p role="alert" className="text-sm text-destructive">{tw("expired")}</p>}
+        {!expired && <form onSubmit={(event) => {
           event.preventDefault()
           void (sentTo ? verify() : send())
         }}>
@@ -125,10 +174,11 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
                 onClick={sentTo ? () => void send() : undefined}>
                 {remaining > 0 ? t("resendIn", { seconds: remaining }) : t(sentTo ? "resend" : "send")}
               </Button>
-              {sentTo && <Button type="submit" disabled={busy !== null || code.length !== SIGN_IN_CODE_LENGTH} loading={busy === "verify"}>{t("verify")}</Button>}
+              {sentTo && <Button type="submit" disabled={busy !== null || code.length !== SIGN_IN_CODE_LENGTH} loading={busy === "verify"}>{binding ? tw("complete") : t("verify")}</Button>}
             </Field>
           </FieldGroup>
-        </form>
+        </form>}
+        {binding && <Button asChild variant="ghost" className="mt-3"><a href={binding.retry}>{tw("retry")}</a></Button>}
       </CardContent>
     </Card>
   )

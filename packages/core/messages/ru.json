@@ -192,6 +192,18 @@
       "unverified": "Непроверенное приложение.",
       "unverifiedHint": "{name} его не проверял: продолжайте, только если доверяете ему."
     },
+    "wechatPhone": {
+      "name": "QR WeChat и телефон",
+      "title": "Привяжите номер телефона",
+      "description": "Подтвердите номер мобильного телефона для первого входа через WeChat.",
+      "callbackFailed": "Не удалось войти через WeChat. Отсканируйте QR-код ещё раз.",
+      "expired": "Срок действия запроса на привязку истёк. Отсканируйте QR-код ещё раз.",
+      "retry": "Вернуться ко входу",
+      "complete": "Привязать телефон и войти",
+      "signUpDisabled": "Регистрация отключена. Используйте номер, уже связанный с аккаунтом.",
+      "bindingChanged": "Привязка к WeChat изменилась. Отсканируйте QR-код ещё раз.",
+      "resendTooSoon": "Подождите, прежде чем запрашивать новый код."
+    },
     "smsCode": {
       "title": "СМС-проверка China Telecom",
       "description": "Введите свой мобильный номер материкового Китая, чтобы получить код для входа.",
@@ -499,6 +511,7 @@
             "noAccount": "Нет аккаунта? <link>Создайте его</link>"
           },
           "smsSignIn": "СМС-проверка China Telecom",
+          "wechatPhoneSignInHint": "Показывать QR WeChat и телефон в этом приложении, если способ включён глобально.",
           "smsSignInHint": "Показывает вход по SMS для этого приложения, если он включён на уровне платформы."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Электронная почта или имя пользователя и пароль",
           "passkey": "Войти с ключом доступа",
           "emailOtp": "Прислать код для входа на почту",
+          "wechatPhoneDescription": "Для входа по QR-коду используйте веб-приложение WeChat Open Platform.",
+          "wechatPhoneEnabled": "Включить QR WeChat и телефон",
+          "wechatPhoneNeedsSms": "Сначала включите и настройте проверку по СМС от China Telecom.",
+          "missingWechatPhoneFields": "Введите AppID и AppSecret, чтобы включить вход через WeChat.",
+          "keepWechatPhoneSecret": "Оставьте поле пустым, чтобы сохранить текущий AppSecret.",
           "smsTitle": "СМС-проверка China Telecom",
           "smsName": "СМС-проверка China Telecom",
           "smsDescription": "Настройте шлюз FFCS Sendsms компании China Telecom для входа по SMS.",

@@ -25,7 +25,7 @@ export function buildFfcsForm(config: FfcsConfig & { password: string }, phone: 
     destMobiles: number.slice(3),
     content,
     timestamp,
-    addSerial: config.addSerial ?? "",
+    ...(config.addSerial ? { addSerial: config.addSerial } : {}),
     ...(config.signatureId ? { signature_id: config.signatureId } : {}),
   };
   // Java TreeMap orders the ASCII field names by code point. Only nonempty values are signed.

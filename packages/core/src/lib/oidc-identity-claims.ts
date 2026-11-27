@@ -20,7 +20,7 @@ export function phoneClaims(user: ClaimUser, scopes: readonly string[]) {
   return {
     phone_number: phone,
     phone_number_verified: true,
-    ...(username || isPlaceholderEmail(user.email) ? { preferred_username: username || phone } : {}),
+    preferred_username: username || phone,
   };
 }
 

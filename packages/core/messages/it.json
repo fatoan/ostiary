@@ -192,6 +192,18 @@
       "unverified": "App non verificata.",
       "unverifiedHint": "{name} non l’ha verificata: continua solo se ti fidi."
     },
+    "wechatPhone": {
+      "name": "QR WeChat e telefono",
+      "title": "Collega il tuo numero di telefono",
+      "description": "Verifica il numero di cellulare per completare il primo accesso con WeChat.",
+      "callbackFailed": "Accesso con WeChat non riuscito. Scansiona di nuovo il codice QR.",
+      "expired": "La richiesta di collegamento è scaduta. Scansiona di nuovo il codice QR.",
+      "retry": "Torna all’accesso",
+      "complete": "Collega il telefono e accedi",
+      "signUpDisabled": "La registrazione è disattivata. Usa un numero già associato a un account.",
+      "bindingChanged": "Il collegamento con WeChat è cambiato. Scansiona di nuovo il codice QR.",
+      "resendTooSoon": "Attendi prima di richiedere un altro codice."
+    },
     "smsCode": {
       "title": "Verifica SMS di China Telecom",
       "description": "Inserisci il tuo numero di cellulare della Cina continentale per ricevere un codice di accesso.",
@@ -499,6 +511,7 @@
             "noAccount": "Non hai un account? <link>Creane uno</link>"
           },
           "smsSignIn": "Verifica SMS di China Telecom",
+          "wechatPhoneSignInHint": "Mostra QR WeChat e telefono per questa app quando il metodo è attivo a livello globale.",
           "smsSignInHint": "Mostra l’accesso tramite SMS per questa app se è abilitato a livello globale."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Email o nome utente e password",
           "passkey": "Accedi con una passkey",
           "emailOtp": "Inviami un codice di accesso via email",
+          "wechatPhoneDescription": "Usa un’app web della WeChat Open Platform per accedere tramite QR.",
+          "wechatPhoneEnabled": "Attiva QR WeChat e telefono",
+          "wechatPhoneNeedsSms": "Attiva e configura prima la verifica SMS di China Telecom.",
+          "missingWechatPhoneFields": "Inserisci AppID e AppSecret per attivare l’accesso con WeChat.",
+          "keepWechatPhoneSecret": "Lascia vuoto per conservare l’AppSecret salvato.",
           "smsTitle": "Verifica SMS di China Telecom",
           "smsName": "Verifica SMS di China Telecom",
           "smsDescription": "Configura il gateway FFCS Sendsms di China Telecom per l’accesso tramite SMS.",

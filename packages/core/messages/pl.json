@@ -192,6 +192,18 @@
       "unverified": "Niezweryfikowana aplikacja.",
       "unverifiedHint": "{name} jej nie sprawdził: kontynuuj tylko, jeśli jej ufasz."
     },
+    "wechatPhone": {
+      "name": "Kod QR WeChat i telefon",
+      "title": "Powiąż numer telefonu",
+      "description": "Zweryfikuj numer telefonu, aby ukończyć pierwsze logowanie przez WeChat.",
+      "callbackFailed": "Logowanie przez WeChat nie powiodło się. Zeskanuj kod QR ponownie.",
+      "expired": "Żądanie powiązania wygasło. Zeskanuj kod QR ponownie.",
+      "retry": "Wróć do logowania",
+      "complete": "Powiąż telefon i zaloguj się",
+      "signUpDisabled": "Rejestracja jest wyłączona. Użyj numeru przypisanego do istniejącego konta.",
+      "bindingChanged": "Powiązanie z WeChat uległo zmianie. Zeskanuj kod QR ponownie.",
+      "resendTooSoon": "Poczekaj przed zamówieniem kolejnego kodu."
+    },
     "smsCode": {
       "title": "Weryfikacja SMS China Telecom",
       "description": "Podaj swój numer telefonu komórkowego z Chin kontynentalnych, aby otrzymać kod logowania.",
@@ -499,6 +511,7 @@
             "noAccount": "Nie masz konta? <link>Utwórz je</link>"
           },
           "smsSignIn": "Weryfikacja SMS China Telecom",
+          "wechatPhoneSignInHint": "Wyświetl tę metodę dla tej aplikacji, jeśli jest włączona globalnie.",
           "smsSignInHint": "Pokazuje logowanie przez SMS w tej aplikacji, gdy jest ono globalnie włączone."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Adres e-mail lub nazwa użytkownika i hasło",
           "passkey": "Zaloguj się kluczem dostępu",
           "emailOtp": "Wyślij mi kod logowania e-mailem",
+          "wechatPhoneDescription": "Do logowania kodem QR użyj aplikacji internetowej WeChat Open Platform.",
+          "wechatPhoneEnabled": "Włącz kod QR WeChat i telefon",
+          "wechatPhoneNeedsSms": "Najpierw włącz i skonfiguruj weryfikację SMS China Telecom.",
+          "missingWechatPhoneFields": "Podaj AppID i AppSecret, aby włączyć logowanie przez WeChat.",
+          "keepWechatPhoneSecret": "Pozostaw puste, aby zachować zapisany AppSecret.",
           "smsTitle": "Weryfikacja SMS China Telecom",
           "smsName": "Weryfikacja SMS China Telecom",
           "smsDescription": "Skonfiguruj bramkę FFCS Sendsms firmy China Telecom do logowania przez SMS.",

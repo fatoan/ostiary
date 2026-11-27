@@ -192,6 +192,18 @@
       "unverified": "未经验证的应用。",
       "unverifiedHint": "{name} 未审核此应用：仅在您信任它时继续。"
     },
+    "wechatPhone": {
+      "name": "微信扫码绑定手机",
+      "title": "绑定手机号",
+      "description": "首次使用微信登录，请验证并绑定手机号。",
+      "callbackFailed": "微信登录失败，请重新扫码。",
+      "expired": "绑定请求已过期，请重新扫码。",
+      "retry": "返回登录",
+      "complete": "绑定手机并登录",
+      "signUpDisabled": "注册已关闭，请使用已有账号的手机号。",
+      "bindingChanged": "微信绑定已变更，请重新扫码。",
+      "resendTooSoon": "请稍候再获取验证码。"
+    },
     "smsCode": {
       "title": "电信短信验证码",
       "description": "输入中国大陆手机号，获取登录验证码。",
@@ -499,6 +511,7 @@
             "noAccount": "没有账户？<link>立即创建</link>"
           },
           "smsSignIn": "电信短信验证码",
+          "wechatPhoneSignInHint": "全局启用微信扫码绑定手机后，在此应用显示该入口。",
           "smsSignInHint": "全局启用短信登录后，在此应用显示短信登录入口。"
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "邮箱或用户名与密码",
           "passkey": "使用通行密钥登录",
           "emailOtp": "通过邮件发送登录验证码",
+          "wechatPhoneDescription": "使用微信开放平台的网站应用进行扫码登录。",
+          "wechatPhoneEnabled": "启用微信扫码绑定手机",
+          "wechatPhoneNeedsSms": "请先启用并完整配置电信短信验证码。",
+          "missingWechatPhoneFields": "请填写 AppID 和 AppSecret 后再启用微信登录。",
+          "keepWechatPhoneSecret": "留空可保留已保存的 AppSecret。",
           "smsTitle": "电信短信验证码",
           "smsName": "电信短信验证码",
           "smsDescription": "配置中国电信 FFCS Sendsms 网关，用于短信验证码登录。",

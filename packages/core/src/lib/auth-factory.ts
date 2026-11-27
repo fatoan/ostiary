@@ -117,6 +117,8 @@ import {
     passwordSignInEvents,
 } from "@ostiary/core/lib/auth-hooks/sign-in-plugins";
 
+import { wechatPhoneEndpoints } from "@ostiary/core/lib/auth-hooks/wechat-phone-endpoints";
+
 export { RECENT_SIGN_IN_SECONDS };
 
 /**
@@ -308,6 +310,7 @@ export type AuthFactoryOptions = {
     trustedOrigins: string[];
     /** Parent domain shared by every app, e.g. `.example.com`. Enables cross-app session cookies. */
     cookieDomain?: string;
+    enableWechatPhone?: boolean;
 };
 
 /**
@@ -315,7 +318,7 @@ export type AuthFactoryOptions = {
  * calls this with its own origin; they all read and write the same database and
  * use the same secret, so a session created by the auth app is valid in the admin app.
  */
-export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactoryOptions) {
+export function createAuth({ baseURL, trustedOrigins, cookieDomain, enableWechatPhone }: AuthFactoryOptions) {
     const passkeyWebAuthn = getPasskeyWebAuthnOptions(baseURL);
     const captchaOptions = captchaPluginOptions(baseURL);
     const twoFactorPlugin = twoFactor({
@@ -581,6 +584,7 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
                     if (ctx.path.includes("sign-in/username")) return "username";
                     // A One Tap sign-in is a Google sign-in (the "last used" hint and button).
                     if (ctx.path === "/one-tap/callback") return "google";
+                    if (ctx.path === "/wechat-phone/callback" || ctx.path === "/wechat-phone/complete") return "wechat-phone";
                     return null;
                 },
             }),
@@ -652,6 +656,7 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain }: AuthFactor
             },
             // Optional: off unless CAPTCHA_PROVIDER, CAPTCHA_SITE_KEY and CAPTCHA_SECRET_KEY are set.
             ...(captchaOptions ? [captcha(captchaOptions)] : []),
+            ...(enableWechatPhone ? [wechatPhoneEndpoints(baseURL)] : []),
             // Google One Tap on the sign-in and sign-up pages, off unless turned on for Google in the
             // admin console (see request-guards.ts). No options here: the endpoint reads Google's
             // client ID, `hd` and sign-up setting from `socialProviders.google` on each request,

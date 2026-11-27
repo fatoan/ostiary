@@ -35,7 +35,7 @@ const quiet = { log: console.log, info: console.info, warn: console.warn, error:
 console.log = console.info = console.warn = console.error = () => {};
 
 const { createAuth } = await import("@ostiary/core/lib/auth-factory");
-const auth = createAuth({ baseURL: BASE_URL, trustedOrigins: [BASE_URL] });
+const auth = createAuth({ baseURL: BASE_URL, trustedOrigins: [BASE_URL], enableWechatPhone: true });
 const generated = await auth.api.generateOpenAPISchema();
 Object.assign(console, quiet);
 const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
@@ -44,6 +44,8 @@ const TAGS: [string, string, string][] = [
     ["Default", "Core", "Email and password sign-up and sign-in, sessions, the user's profile and linked accounts."],
     ["Username", "Username", "Sign-in with a username instead of an email address."],
     ["Email-otp", "Email codes", "Sign-in with a 6-digit code sent by email."],
+    ["Phone-number", "SMS codes", "Sign-in with a code sent by SMS."],
+    ["Ostiary-wechat-phone", "WeChat QR + Phone", "WeChat QR sign-in and phone number verification."],
     ["Passkey", "Passkeys", "WebAuthn passkeys: registration, sign-in and management."],
     ["Two-factor", "Two-factor", "Authenticator app (TOTP), email codes and backup codes as a second step."],
     ["One-tap", "Google One Tap", "Sign-in with Google One Tap, when it is on in the admin console."],

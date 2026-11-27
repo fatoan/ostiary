@@ -192,6 +192,18 @@
       "unverified": "Doğrulanmamış uygulama.",
       "unverifiedHint": "{name} bu uygulamayı incelemedi: yalnızca güveniyorsanız devam edin."
     },
+    "wechatPhone": {
+      "name": "WeChat QR ve telefon",
+      "title": "Telefon numaranızı bağlayın",
+      "description": "WeChat ile ilk kez giriş yapmak için cep telefonu numaranızı doğrulayın.",
+      "callbackFailed": "WeChat ile giriş yapılamadı. QR kodunu tekrar tarayın.",
+      "expired": "Bağlama isteğinin süresi doldu. QR kodunu tekrar tarayın.",
+      "retry": "Girişe dön",
+      "complete": "Telefonu bağla ve giriş yap",
+      "signUpDisabled": "Kayıt kapalı. Mevcut bir hesaba ait numara kullanın.",
+      "bindingChanged": "WeChat bağlantısı değişti. QR kodunu tekrar tarayın.",
+      "resendTooSoon": "Yeni bir kod istemeden önce bekleyin."
+    },
     "smsCode": {
       "title": "China Telecom SMS doğrulaması",
       "description": "Oturum açma kodunu almak için Çin ana karasına ait cep telefonu numaranızı girin.",
@@ -499,6 +511,7 @@
             "noAccount": "Hesabınız yok mu? <link>Hesap oluşturun</link>"
           },
           "smsSignIn": "China Telecom SMS doğrulaması",
+          "wechatPhoneSignInHint": "Bu yöntem genel olarak etkinse bu uygulamada WeChat QR ve telefonu gösterin.",
           "smsSignInHint": "SMS ile oturum açma genel olarak etkinse bu uygulamada gösterilir."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "E-posta veya kullanıcı adı ve parola",
           "passkey": "Geçiş anahtarıyla giriş yap",
           "emailOtp": "Bana e-postayla giriş kodu gönder",
+          "wechatPhoneDescription": "QR ile giriş için WeChat Open Platform üzerinden bir web uygulaması kullanın.",
+          "wechatPhoneEnabled": "WeChat QR ve telefonu etkinleştir",
+          "wechatPhoneNeedsSms": "Önce China Telecom SMS doğrulamasını etkinleştirin ve yapılandırın.",
+          "missingWechatPhoneFields": "WeChat ile girişi etkinleştirmek için AppID ve AppSecret değerlerini girin.",
+          "keepWechatPhoneSecret": "Kaydedilmiş AppSecret değerini korumak için boş bırakın.",
           "smsTitle": "China Telecom SMS doğrulaması",
           "smsName": "China Telecom SMS doğrulaması",
           "smsDescription": "SMS ile oturum açmak için China Telecom FFCS Sendsms ağ geçidini yapılandırın.",

@@ -1,4 +1,5 @@
 "use client"
+import { QrCode } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { useEffect, useState } from "react"
@@ -86,6 +87,7 @@ export function LoginForm({
   appLink = null,
   methods,
   smsEnabled,
+  wechatPhoneEnabled,
   admin,
   ...props
 }: React.ComponentProps<"div"> & {
@@ -96,9 +98,11 @@ export function LoginForm({
   appLink?: AppLink
   methods: SignInMethods
   smsEnabled: boolean
+  wechatPhoneEnabled: boolean
   admin: boolean
 }) {
   const t = useTranslations("auth.login")
+  const tw = useTranslations("auth.wechatPhone")
   const errorMessage = useAuthErrorMessage()
   const tSso = useTranslations("sso");
   const locale = useLocale()
@@ -207,6 +211,20 @@ export function LoginForm({
 
   const typedEmail = loginIdentifier.includes("@") ? loginIdentifier.trim() : undefined;
 
+  const wechatQuery = new URLSearchParams({ locale, callbackURL: appLink?.resumePath ?? callbackURL });
+  if (appLink) wechatQuery.set("app", appLink.token);
+  if (addingAccount) wechatQuery.set("addAccount", "1");
+  const wechatPhone = <>
+    {wechatPhoneEnabled && (
+      <Button asChild variant="outline" className="w-full">
+        <a href={`/api/auth/wechat-phone/start?${wechatQuery}`}><QrCode aria-hidden />{tw("name")}</a>
+      </Button>
+    )}
+    {searchParams.get("wechatPhoneError") === "callback_failed" && (
+      <FieldDescription className="text-center text-destructive" role="alert">{tw("callbackFailed")}</FieldDescription>
+    )}
+  </>;
+
   if (mode === "code" && methods.emailOtp || mode === "sms" && smsEnabled) {
     return (
       <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -217,6 +235,7 @@ export function LoginForm({
           <EmailCodeSignIn defaultEmail={typedEmail} callbackURL={callbackURL} captcha={captchaConfig}
             onTwoFactor={() => continueToTwoFactor(locale)} />
         )}
+        {wechatPhone}
         <Button type="button" variant="ghost" onClick={() => setMode("choices")}>{t("otherMethods")}</Button>
       </div>
     );
@@ -323,6 +342,7 @@ export function LoginForm({
                 </Button>}
                 {smsEnabled && <Button type="button" variant="outline" className="mt-2 w-full sm:w-auto"
                   disabled={isSubmitting || passkeySubmitting} onClick={() => setMode("sms")}>{t("smsCode")}</Button>}
+                {wechatPhone}
                 <SocialSignInButtons
                   providers={socialProviders}
                   callbackURL={callbackURL}

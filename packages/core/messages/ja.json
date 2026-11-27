@@ -192,6 +192,18 @@
       "unverified": "未確認のアプリです。",
       "unverifiedHint": "{name} はこのアプリを審査していません。信頼できる場合のみ続行してください。"
     },
+    "wechatPhone": {
+      "name": "WeChat QR＋携帯番号",
+      "title": "携帯番号を連携",
+      "description": "初めて WeChat でログインするには、携帯番号を確認してください。",
+      "callbackFailed": "WeChat でログインできませんでした。QR コードを再度読み取ってください。",
+      "expired": "連携リクエストの有効期限が切れました。QR コードを再度読み取ってください。",
+      "retry": "ログインに戻る",
+      "complete": "携帯番号を連携してログイン",
+      "signUpDisabled": "新規登録は無効です。既存のアカウントの番号を使ってください。",
+      "bindingChanged": "WeChat の連携が変更されました。QR コードを再度読み取ってください。",
+      "resendTooSoon": "次のコードを要求するまでしばらくお待ちください。"
+    },
     "smsCode": {
       "title": "中国電信のSMS認証",
       "description": "ログインコードを受け取るには、中国本土の携帯電話番号を入力してください。",
@@ -499,6 +511,7 @@
             "noAccount": "アカウントをお持ちでない場合は<link>作成</link>"
           },
           "smsSignIn": "中国電信のSMS認証",
+          "wechatPhoneSignInHint": "全体で有効な場合、このアプリに WeChat QR＋携帯番号を表示します。",
           "smsSignInHint": "SMS ログインがグローバルで有効な場合、このアプリで表示します。"
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "メールアドレスまたはユーザー名とパスワード",
           "passkey": "パスキーでサインイン",
           "emailOtp": "サインインコードをメールで受け取る",
+          "wechatPhoneDescription": "QR ログインには WeChat Open Platform のウェブアプリを使用します。",
+          "wechatPhoneEnabled": "WeChat QR＋携帯番号を有効にする",
+          "wechatPhoneNeedsSms": "先に China Telecom の SMS 認証を有効にして設定してください。",
+          "missingWechatPhoneFields": "WeChat ログインを有効にするには AppID と AppSecret を入力してください。",
+          "keepWechatPhoneSecret": "空欄にすると保存済みの AppSecret が使われます。",
           "smsTitle": "中国電信のSMS認証",
           "smsName": "China Telecom SMS認証",
           "smsDescription": "SMS ログイン用に中国電信の FFCS Sendsms ゲートウェイを設定します。",

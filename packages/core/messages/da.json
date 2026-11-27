@@ -192,6 +192,18 @@
       "unverified": "Ikke-verificeret app.",
       "unverifiedHint": "{name} har ikke gennemgået den: fortsæt kun, hvis du stoler på den."
     },
+    "wechatPhone": {
+      "name": "WeChat QR og telefon",
+      "title": "Tilknyt dit telefonnummer",
+      "description": "Bekræft dit mobilnummer for at afslutte dit første login med WeChat.",
+      "callbackFailed": "WeChat-login mislykkedes. Scan QR-koden igen.",
+      "expired": "Anmodningen er udløbet. Scan QR-koden igen.",
+      "retry": "Tilbage til login",
+      "complete": "Tilknyt telefon og log ind",
+      "signUpDisabled": "Registrering er slået fra. Brug et nummer med en eksisterende konto.",
+      "bindingChanged": "WeChat-tilknytningen er ændret. Scan QR-koden igen.",
+      "resendTooSoon": "Vent, før du anmoder om en ny kode."
+    },
     "smsCode": {
       "title": "SMS-bekræftelse fra China Telecom",
       "description": "Angiv dit mobilnummer fra det kinesiske fastland for at modtage en loginkode.",
@@ -499,6 +511,7 @@
             "noAccount": "Ingen konto? <link>Opret en</link>"
           },
           "smsSignIn": "SMS-bekræftelse fra China Telecom",
+          "wechatPhoneSignInHint": "Vis WeChat QR og telefon for denne app, når metoden er aktiveret globalt.",
           "smsSignInHint": "Vis login med sms for denne app, når funktionen er aktiveret globalt."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "E-mail eller brugernavn og adgangskode",
           "passkey": "Log ind med passkey",
           "emailOtp": "Send mig en loginkode på e-mail",
+          "wechatPhoneDescription": "Brug en webapp på WeChat Open Platform til QR-login.",
+          "wechatPhoneEnabled": "Aktivér WeChat QR og telefon",
+          "wechatPhoneNeedsSms": "Aktivér og konfigurér først SMS-bekræftelse via China Telecom.",
+          "missingWechatPhoneFields": "Indtast AppID og AppSecret for at aktivere WeChat-login.",
+          "keepWechatPhoneSecret": "Lad feltet stå tomt for at beholde den gemte AppSecret.",
           "smsTitle": "SMS-bekræftelse fra China Telecom",
           "smsName": "SMS-verificering fra China Telecom",
           "smsDescription": "Konfigurer China Telecoms FFCS Sendsms-gateway til login med sms.",

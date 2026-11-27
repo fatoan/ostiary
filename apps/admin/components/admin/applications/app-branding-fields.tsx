@@ -20,6 +20,7 @@ export type BrandingFormState = {
   logoUrl: string;
   panelText: string;
   smsSignIn: boolean;
+  wechatPhoneSignIn: boolean | null;
   socialMode: "all" | "some";
   socialProviders: string[];
 };
@@ -211,6 +212,20 @@ export function SocialProvidersField({
           </p>
         </>
       )}
+    </Field>
+  );
+}
+
+export function WechatPhoneSignInField({ form, update }: { form: BrandingFormState; update: UpdateBrandingForm }) {
+  const t = useTranslations("admin.pages.applications.branding");
+  const label = useTranslations("auth.wechatPhone")("name");
+  return (
+    <Field>
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" checked={form.wechatPhoneSignIn !== false} onChange={(event) => update("wechatPhoneSignIn", event.target.checked)} />
+        {label}
+      </label>
+      <p className="text-muted-foreground text-xs">{t("wechatPhoneSignInHint")}</p>
     </Field>
   );
 }

@@ -192,6 +192,18 @@
       "unverified": "Neověřená aplikace.",
       "unverifiedHint": "{name} ji nezkontroloval: pokračujte, jen pokud jí důvěřujete."
     },
+    "wechatPhone": {
+      "name": "WeChat QR a telefon",
+      "title": "Připojte telefonní číslo",
+      "description": "Ověřte číslo mobilu a dokončete první přihlášení přes WeChat.",
+      "callbackFailed": "Přihlášení přes WeChat se nezdařilo. Naskenujte QR kód znovu.",
+      "expired": "Platnost žádosti o propojení vypršela. Naskenujte QR kód znovu.",
+      "retry": "Zpět k přihlášení",
+      "complete": "Připojit telefon a přihlásit se",
+      "signUpDisabled": "Registrace je vypnutá. Použijte číslo s existujícím účtem.",
+      "bindingChanged": "Propojení s WeChat se změnilo. Naskenujte QR kód znovu.",
+      "resendTooSoon": "Před vyžádáním dalšího kódu chvíli počkejte."
+    },
     "smsCode": {
       "title": "Ověření SMS od China Telecom",
       "description": "Zadejte své mobilní číslo z pevninské Číny a obdržíte přihlašovací kód.",
@@ -499,6 +511,7 @@
             "noAccount": "Nemáte účet? <link>Vytvořte si ho</link>"
           },
           "smsSignIn": "Ověření SMS od China Telecom",
+          "wechatPhoneSignInHint": "Při globálním povolení zobrazit WeChat QR a telefon i v této aplikaci.",
           "smsSignInHint": "Zobrazí přihlášení přes SMS pro tuto aplikaci, pokud je globálně zapnuté."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "E-mail nebo uživatelské jméno a heslo",
           "passkey": "Přihlásit se přístupovým klíčem",
           "emailOtp": "Poslat přihlašovací kód e-mailem",
+          "wechatPhoneDescription": "K přihlášení QR kódem použijte webovou aplikaci platformy WeChat Open Platform.",
+          "wechatPhoneEnabled": "Povolit WeChat QR a telefon",
+          "wechatPhoneNeedsSms": "Nejprve zapněte a nastavte ověřování SMS od China Telecom.",
+          "missingWechatPhoneFields": "Pro povolení přihlášení přes WeChat zadejte AppID a AppSecret.",
+          "keepWechatPhoneSecret": "Uloženou hodnotu AppSecret zachováte ponecháním prázdného pole.",
           "smsTitle": "Ověření SMS od China Telecom",
           "smsName": "SMS ověření China Telecom",
           "smsDescription": "Nastavte bránu FFCS Sendsms společnosti China Telecom pro přihlášení přes SMS.",

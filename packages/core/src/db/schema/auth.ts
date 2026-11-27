@@ -139,7 +139,11 @@ export const account = pgTable(
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
   },
-  (table) => [index("account_userId_idx").on(table.userId)],
+  (table) => [
+    index("account_userId_idx").on(table.userId),
+    uniqueIndex("account_wechat_phone_openid_uidx").on(table.accountId).where(sql`provider_id = 'wechat-phone'`),
+    uniqueIndex("account_wechat_phone_user_uidx").on(table.userId).where(sql`provider_id = 'wechat-phone'`),
+  ],
 );
 
 export const verification = pgTable(

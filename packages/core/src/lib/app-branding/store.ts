@@ -26,6 +26,7 @@ export type AppBrandingSettings = {
   hasPanelImage: boolean;
   socialProviders: string[] | null;
   smsSignIn: boolean;
+  wechatPhoneSignIn: boolean | null;
   updatedAt: string | null;
 };
 
@@ -40,6 +41,7 @@ const EMPTY_BRANDING: AppBrandingSettings = {
   hasPanelImage: false,
   socialProviders: null,
   smsSignIn: true,
+  wechatPhoneSignIn: null,
   updatedAt: null,
 };
 
@@ -64,6 +66,7 @@ export type AuthScreenApp = {
   /** Token for links to screens the signed request does not reach (sign-up, reset). */
   token: string;
   smsSignIn: boolean;
+  wechatPhoneSignIn: boolean | null;
   /** Path that restarts the authorization request after sign-up or a password reset. */
   resumePath: string;
 };
@@ -105,6 +108,7 @@ function toSettings(row: BrandingRow | null): AppBrandingSettings {
     hasPanelImage: Boolean(row.panelImageData && row.panelImageContentType),
     socialProviders: row.socialProviders ?? null,
     smsSignIn: row.smsSignIn,
+    wechatPhoneSignIn: row.wechatPhoneSignIn,
     updatedAt: row.updatedAt.toISOString(),
   };
 }
@@ -180,6 +184,7 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
       panelImageUrl: null,
       socialProviders: null,
       smsSignIn: true,
+      wechatPhoneSignIn: null,
     };
   }
 
@@ -202,6 +207,7 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
     panelImageUrl: settings.hasPanelImage ? appBrandingAssetPath(row.client.clientId, "panel", version) : null,
     socialProviders: settings.socialProviders,
     smsSignIn: settings.smsSignIn,
+    wechatPhoneSignIn: settings.wechatPhoneSignIn,
   };
 }
 

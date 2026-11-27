@@ -192,6 +192,18 @@
       "unverified": "Niet-geverifieerde app.",
       "unverifiedHint": "{name} heeft deze niet beoordeeld: ga alleen door als je de app vertrouwt."
     },
+    "wechatPhone": {
+      "name": "WeChat-QR en telefoon",
+      "title": "Koppel je telefoonnummer",
+      "description": "Verifieer je mobiele nummer om je eerste aanmelding met WeChat af te ronden.",
+      "callbackFailed": "Aanmelden met WeChat is mislukt. Scan de QR-code opnieuw.",
+      "expired": "Het koppelverzoek is verlopen. Scan de QR-code opnieuw.",
+      "retry": "Terug naar aanmelden",
+      "complete": "Telefoon koppelen en aanmelden",
+      "signUpDisabled": "Registratie is uitgeschakeld. Gebruik een nummer met een bestaand account.",
+      "bindingChanged": "De WeChat-koppeling is gewijzigd. Scan de QR-code opnieuw.",
+      "resendTooSoon": "Wacht voordat je een nieuwe code aanvraagt."
+    },
     "smsCode": {
       "title": "Sms-verificatie van China Telecom",
       "description": "Voer je mobiele nummer van het Chinese vasteland in om een aanmeldcode te ontvangen.",
@@ -499,6 +511,7 @@
             "noAccount": "Geen account? <link>Maak er een aan</link>"
           },
           "smsSignIn": "Sms-verificatie van China Telecom",
+          "wechatPhoneSignInHint": "Toon WeChat-QR en telefoon voor deze app als de methode globaal is ingeschakeld.",
           "smsSignInHint": "Toont aanmelden via sms voor deze app als die methode algemeen is ingeschakeld."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "E-mailadres of gebruikersnaam en wachtwoord",
           "passkey": "Inloggen met passkey",
           "emailOtp": "Stuur mij een inlogcode per e-mail",
+          "wechatPhoneDescription": "Gebruik een webapp van WeChat Open Platform voor aanmelden met een QR-code.",
+          "wechatPhoneEnabled": "WeChat-QR en telefoon inschakelen",
+          "wechatPhoneNeedsSms": "Schakel eerst sms-verificatie via China Telecom in en stel die in.",
+          "missingWechatPhoneFields": "Voer AppID en AppSecret in om aanmelden met WeChat in te schakelen.",
+          "keepWechatPhoneSecret": "Laat leeg om de opgeslagen AppSecret te behouden.",
           "smsTitle": "Sms-verificatie van China Telecom",
           "smsName": "China Telecom-sms-verificatie",
           "smsDescription": "Configureer de FFCS Sendsms-gateway van China Telecom voor aanmelden via sms.",

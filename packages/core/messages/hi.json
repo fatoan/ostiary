@@ -192,6 +192,18 @@
       "unverified": "असत्यापित ऐप।",
       "unverifiedHint": "{name} ने इसकी समीक्षा नहीं की है: केवल तभी जारी रखें जब आपको इस पर भरोसा हो।"
     },
+    "wechatPhone": {
+      "name": "WeChat QR और फ़ोन",
+      "title": "अपना फ़ोन नंबर जोड़ें",
+      "description": "पहली बार WeChat से साइन इन करने के लिए अपना मोबाइल नंबर सत्यापित करें।",
+      "callbackFailed": "WeChat से साइन इन नहीं हो सका। QR कोड फिर से स्कैन करें।",
+      "expired": "फ़ोन जोड़ने का अनुरोध समाप्त हो गया है। QR कोड फिर से स्कैन करें।",
+      "retry": "साइन इन पर वापस जाएँ",
+      "complete": "फ़ोन जोड़ें और साइन इन करें",
+      "signUpDisabled": "पंजीकरण बंद है। ऐसा नंबर इस्तेमाल करें जिसका खाता पहले से है।",
+      "bindingChanged": "WeChat का जुड़ाव बदल गया है। QR कोड फिर से स्कैन करें।",
+      "resendTooSoon": "दूसरा कोड माँगने से पहले प्रतीक्षा करें।"
+    },
     "smsCode": {
       "title": "China Telecom SMS सत्यापन",
       "description": "साइन-इन कोड पाने के लिए मुख्यभूमि चीन का अपना मोबाइल नंबर डालें।",
@@ -499,6 +511,7 @@
             "noAccount": "खाता नहीं है? <link>खाता बनाएँ</link>"
           },
           "smsSignIn": "China Telecom SMS सत्यापन",
+          "wechatPhoneSignInHint": "सभी ऐप के लिए चालू होने पर इस ऐप में WeChat QR और फ़ोन दिखाएँ।",
           "smsSignInHint": "वैश्विक रूप से चालू होने पर इस ऐप में SMS से साइन इन करने का विकल्प दिखाएँ।"
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "ईमेल या उपयोगकर्ता नाम और पासवर्ड",
           "passkey": "पासकी से साइन इन करें",
           "emailOtp": "मुझे ईमेल पर साइन-इन कोड भेजें",
+          "wechatPhoneDescription": "QR से साइन इन के लिए WeChat Open Platform का वेब ऐप इस्तेमाल करें।",
+          "wechatPhoneEnabled": "WeChat QR और फ़ोन चालू करें",
+          "wechatPhoneNeedsSms": "पहले China Telecom SMS सत्यापन चालू और कॉन्फ़िगर करें।",
+          "missingWechatPhoneFields": "WeChat से साइन इन चालू करने के लिए AppID और AppSecret दर्ज करें।",
+          "keepWechatPhoneSecret": "सहेजा गया AppSecret रखने के लिए खाली छोड़ें।",
           "smsTitle": "China Telecom SMS सत्यापन",
           "smsName": "चाइना टेलीकॉम एसएमएस सत्यापन",
           "smsDescription": "SMS से साइन इन करने के लिए China Telecom के FFCS Sendsms गेटवे को कॉन्फ़िगर करें।",

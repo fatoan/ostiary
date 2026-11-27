@@ -26,6 +26,7 @@ export const CAPTCHA_PROTECTED_PATHS = [
   "/request-password-reset",
   "/email-otp/send-verification-otp",
   "/phone-number/send-otp",
+  "/wechat-phone/send-code",
 ];
 
 /** Header Better Auth's captcha plugin reads the widget's token from. */

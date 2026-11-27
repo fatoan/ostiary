@@ -18,6 +18,8 @@ import { NO_GLOBAL_SIGN_IN, saveSignInMethods, saveSmsProvider, withAvailableSig
 import type { SignInMethods } from "@ostiary/core/lib/sign-in-method-options";
 import { sendTestSms, smsProviderInputSchema, type SmsProviderInput } from "@ostiary/core/lib/sms-provider";
 import { normalizeChinaPhone } from "@ostiary/core/lib/phone";
+import { saveWechatPhoneProvider as persistWechatPhoneProvider } from "@ostiary/core/lib/sign-in-methods";
+import { wechatPhoneProviderInputSchema, type WechatPhoneProviderInput } from "@ostiary/core/lib/wechat-phone-provider";
 import type { ActionResult } from "@/lib/action-result";
 
 /*
@@ -159,6 +161,15 @@ export async function saveSmsSettings(settings: SmsProviderInput): Promise<Actio
     const error = await saveSmsProvider(value, session.user.id);
     if (error) return settingsError(error);
     await audit({ action: "sms_provider.update", metadata: { enabled: value.enabled, allowSignUp: value.allowSignUp } });
+    return { ok: true };
+  });
+}
+
+export async function saveWechatPhoneProvider(settings: WechatPhoneProviderInput): Promise<ActionResult> {
+  return adminAction(wechatPhoneProviderInputSchema, settings, async (value, { session, audit }) => {
+    const error = await persistWechatPhoneProvider(value, session.user.id);
+    if (error) return settingsError(error);
+    await audit({ action: "wechat_phone_provider.update", metadata: { enabled: value.enabled, allowSignUp: value.allowSignUp } });
     return { ok: true };
   });
 }

@@ -29,7 +29,7 @@ import { CheckboxField } from "@/components/admin/common/choice-field";
 import { useAdminAction } from "@/components/admin/common/use-admin-action";
 import type { SignInProviderRow } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
 
-function CopyField({ id, value }: { id: string; value: string }) {
+export function CopyField({ id, value }: { id: string; value: string }) {
   const t = useTranslations("admin.pages.signInProviders.panel");
   const [copied, setCopied] = React.useState(false);
   return (

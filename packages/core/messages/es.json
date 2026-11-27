@@ -192,6 +192,18 @@
       "unverified": "Aplicación no verificada.",
       "unverifiedHint": "{name} no la ha revisado: continúa solo si confías en ella."
     },
+    "wechatPhone": {
+      "name": "QR de WeChat y móvil",
+      "title": "Vincula tu número de móvil",
+      "description": "Verifica tu número para completar el primer inicio de sesión con WeChat.",
+      "callbackFailed": "No se pudo iniciar sesión con WeChat. Escanea el código QR de nuevo.",
+      "expired": "La solicitud de vinculación ha caducado. Escanea el código QR de nuevo.",
+      "retry": "Volver al inicio de sesión",
+      "complete": "Vincular móvil e iniciar sesión",
+      "signUpDisabled": "El registro está desactivado. Usa un número que ya tenga cuenta.",
+      "bindingChanged": "La vinculación de WeChat ha cambiado. Escanea el código QR de nuevo.",
+      "resendTooSoon": "Espera antes de solicitar otro código."
+    },
     "smsCode": {
       "title": "Verificación por SMS de China Telecom",
       "description": "Introduce tu número de móvil de China continental para recibir un código de inicio de sesión.",
@@ -499,6 +511,7 @@
             "noAccount": "¿No tienes cuenta? <link>Crea una</link>"
           },
           "smsSignIn": "Verificación por SMS de China Telecom",
+          "wechatPhoneSignInHint": "Muestra QR de WeChat y móvil en esta aplicación si se activa globalmente.",
           "smsSignInHint": "Muestra el inicio de sesión por SMS para esta aplicación si está habilitado globalmente."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "Correo electrónico o nombre de usuario y contraseña",
           "passkey": "Iniciar sesión con una llave de acceso",
           "emailOtp": "Enviarme un código de acceso por correo",
+          "wechatPhoneDescription": "Usa una aplicación web de WeChat Open Platform para iniciar sesión con QR.",
+          "wechatPhoneEnabled": "Activar QR de WeChat y móvil",
+          "wechatPhoneNeedsSms": "Activa y configura primero la verificación por SMS de China Telecom.",
+          "missingWechatPhoneFields": "Introduce AppID y AppSecret para activar el inicio de sesión con WeChat.",
+          "keepWechatPhoneSecret": "Déjalo en blanco para conservar el AppSecret guardado.",
           "smsTitle": "Verificación por SMS de China Telecom",
           "smsName": "Verificación por SMS de China Telecom",
           "smsDescription": "Configura la pasarela FFCS Sendsms de China Telecom para iniciar sesión por SMS.",

@@ -74,6 +74,11 @@ async function route(request: NextRequest): Promise<NextResponse> {
   }
 
   const { locale, restPath } = splitLocalePath(request.nextUrl.pathname);
+  if (restPath === "/bind-phone") {
+    intlResponse.headers.set("Referrer-Policy", "no-referrer");
+    intlResponse.headers.set("Cache-Control", "no-store");
+    return intlResponse;
+  }
   const getSession = () => auth.api.getSession({ headers: request.headers });
 
   if (restPath === "/") {

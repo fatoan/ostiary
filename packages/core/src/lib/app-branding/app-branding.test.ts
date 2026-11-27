@@ -219,6 +219,7 @@ describe("branding input", () => {
         panelText: null,
         socialProviders: ["github"],
         smsSignIn: true,
+        wechatPhoneSignIn: null,
       },
     });
   });

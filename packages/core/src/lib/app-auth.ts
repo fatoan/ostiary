@@ -9,10 +9,11 @@ import { getTrustedOrigins } from "@ostiary/core/lib/url";
  * verification links point there. Rebuilt when its start fails (database unreachable), see
  * recoverableAuth.
  */
-export function createAppAuth({ baseURL }: { baseURL: string }) {
+export function createAppAuth({ baseURL, enableWechatPhone }: { baseURL: string; enableWechatPhone?: boolean }) {
   return recoverableAuth(() =>
     createAuth({
       baseURL,
+      enableWechatPhone,
       trustedOrigins: getTrustedOrigins(),
       cookieDomain: env.COOKIE_DOMAIN,
     }),

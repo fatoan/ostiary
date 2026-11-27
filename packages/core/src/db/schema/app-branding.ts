@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { boolean, customType, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 import { oauthClient, user } from "./auth";
@@ -35,6 +36,7 @@ export const oauthClientBranding = pgTable("oauth_client_branding", {
   /** Social sign-in providers shown for this app (ids); null shows every enabled one. */
   socialProviders: jsonb("social_providers").$type<string[] | null>(),
   smsSignIn: boolean("sms_sign_in").notNull().default(true),
+  wechatPhoneSignIn: boolean("wechat_phone_sign_in").default(sql`null`),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   updatedBy: text("updated_by").references(() => user.id, { onDelete: "set null" }),
 });

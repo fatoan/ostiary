@@ -9,7 +9,7 @@
 
 import { resolveSafeRedirect } from "@ostiary/core/lib/safe-redirect";
 
-const EXACT = new Set(["/sign-in/social", "/one-tap/callback", "/sso/callback", "/verify-email"]);
+const EXACT = new Set(["/sign-in/social", "/one-tap/callback", "/sso/callback", "/verify-email", "/wechat-phone/callback"]);
 const PREFIXES = ["/callback/", "/oauth2/callback/", "/sso/callback/", "/sso/saml2/sp/acs/", "/sso/saml2/callback/"];
 
 export function isExternalSignInPath(path: string | undefined): boolean {

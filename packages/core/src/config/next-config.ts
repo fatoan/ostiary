@@ -38,6 +38,7 @@ export function createNextConfig({
 
   const config: NextConfig = {
     poweredByHeader: false,
+    agentRules: false,
     // NEXT_OUTPUT=standalone builds a self-contained server for the Docker image (Dockerfile).
     ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
     outputFileTracingRoot: monorepoRoot,

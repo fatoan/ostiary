@@ -192,6 +192,18 @@
       "unverified": "تطبيق غير موثَّق.",
       "unverifiedHint": "لم يراجعه {name}: لا تتابع إلا إذا كنت تثق به."
     },
+    "wechatPhone": {
+      "name": "رمز WeChat QR والهاتف",
+      "title": "اربط رقم هاتفك",
+      "description": "تحقّق من رقم هاتفك لإكمال تسجيل الدخول الأول عبر WeChat.",
+      "callbackFailed": "تعذر تسجيل الدخول عبر WeChat. امسح رمز QR مجددًا.",
+      "expired": "انتهت صلاحية طلب الربط. امسح رمز QR مجددًا.",
+      "retry": "العودة إلى تسجيل الدخول",
+      "complete": "اربط الهاتف وسجّل الدخول",
+      "signUpDisabled": "التسجيل معطّل. استخدم رقمًا مرتبطًا بحساب موجود.",
+      "bindingChanged": "تغيّر ربط WeChat. امسح رمز QR مجددًا.",
+      "resendTooSoon": "انتظر قبل طلب رمز آخر."
+    },
     "smsCode": {
       "title": "التحقق برسائل China Telecom",
       "description": "أدخل رقم هاتفك المحمول من البرّ الرئيسي للصين لتلقّي رمز تسجيل الدخول.",
@@ -499,6 +511,7 @@
             "noAccount": "ليس لديك حساب؟ <link>أنشئ حسابًا</link>"
           },
           "smsSignIn": "التحقق برسائل China Telecom",
+          "wechatPhoneSignInHint": "اعرض تسجيل الدخول عبر رمز WeChat QR والهاتف لهذا التطبيق عند تفعيله عمومًا.",
           "smsSignInHint": "اعرض تسجيل الدخول عبر الرسائل النصية لهذا التطبيق عند تفعيله على مستوى المنصة."
         },
         "claims": {
@@ -1371,6 +1384,11 @@
           "password": "البريد الإلكتروني أو اسم المستخدم وكلمة المرور",
           "passkey": "تسجيل الدخول باستخدام مفتاح المرور",
           "emailOtp": "أرسل لي رمز تسجيل الدخول بالبريد الإلكتروني",
+          "wechatPhoneDescription": "استخدم تطبيق ويب على منصة WeChat المفتوحة لتسجيل الدخول برمز QR.",
+          "wechatPhoneEnabled": "تفعيل رمز WeChat QR والهاتف",
+          "wechatPhoneNeedsSms": "فعّل التحقق برسائل China Telecom واضبطه أولًا.",
+          "missingWechatPhoneFields": "أدخل AppID وAppSecret لتفعيل تسجيل الدخول عبر WeChat.",
+          "keepWechatPhoneSecret": "اترك الحقل فارغًا للاحتفاظ بقيمة AppSecret المحفوظة.",
           "smsTitle": "التحقق برسائل China Telecom",
           "smsName": "التحقق برسائل نصية من China Telecom",
           "smsDescription": "اضبط بوابة FFCS Sendsms من China Telecom لتسجيل الدخول عبر الرسائل النصية.",
