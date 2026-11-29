@@ -8,6 +8,8 @@ const LOGO_SOURCES = ["app_icon", "url", "upload"] as const;
 export type LogoSource = (typeof LOGO_SOURCES)[number];
 
 export const BRANDING_LIMITS = {
+  brandName: 60,
+  brandFooter: 160,
   displayName: 60,
   tagline: 120,
   panelText: 160,
@@ -21,6 +23,8 @@ export const BRANDING_LIMITS = {
 const PANEL_IMAGE_TYPES: readonly IconType[] = ["image/png", "image/jpeg", "image/webp", "image/avif"];
 
 export type BrandingInput = {
+  brandName?: string | null;
+  brandFooter?: string | null;
   displayName?: string | null;
   tagline?: string | null;
   accentColor?: string | null;
@@ -34,6 +38,8 @@ export type BrandingInput = {
 };
 
 export type BrandingValues = {
+  brandName: string | null;
+  brandFooter: string | null;
   displayName: string | null;
   tagline: string | null;
   accentColor: string | null;
@@ -53,7 +59,7 @@ export type BrandingIssue =
   | { code: "textTooLong"; values: { max: number } }
   | { code: "displayNameTooLong" | "taglineTooLong" | "panelTextTooLong"; values: { max: number } }
   | { code: "accentColor"; values: { example: string } }
-  | { code: "logoSource" | "logoUrl" | "logoEmpty" | "logoTooLarge" | "logoType" | "panelImageEmpty" | "panelImageTooLarge" | "panelImageType"; values?: undefined };
+  | { code: "plainText" | "logoSource" | "logoUrl" | "logoEmpty" | "logoTooLarge" | "logoType" | "panelImageEmpty" | "panelImageTooLarge" | "panelImageType"; values?: undefined };
 
 export type ValidationFailure = { ok: false; error: string } & BrandingIssue;
 export type ValidationResult<T> = { ok: true; value: T } | ValidationFailure;
@@ -73,6 +79,13 @@ export function validateBrandingInput(
   input: BrandingInput,
   knownSocialProviders: readonly string[],
 ): ValidationResult<BrandingValues> {
+  const brandName = cleanText(input.brandName, BRANDING_LIMITS.brandName);
+  if (!brandName.ok) return brandName;
+  const brandFooter = cleanText(input.brandFooter, BRANDING_LIMITS.brandFooter);
+  if (!brandFooter.ok) return brandFooter;
+  if ([brandName.value, brandFooter.value].some((value) => value && /[<>]/.test(value))) {
+    return { ok: false, error: "Use plain text without angle brackets.", code: "plainText" };
+  }
   const displayName = cleanText(input.displayName, BRANDING_LIMITS.displayName);
   if (!displayName.ok) {
     return { ok: false, error: `Display name: ${displayName.error}`, code: "displayNameTooLong", values: { max: BRANDING_LIMITS.displayName } };
@@ -112,6 +125,8 @@ export function validateBrandingInput(
   return {
     ok: true,
     value: {
+      brandName: brandName.value,
+      brandFooter: brandFooter.value,
       displayName: displayName.value,
       tagline: tagline.value,
       accentColor,

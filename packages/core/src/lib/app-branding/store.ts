@@ -16,6 +16,9 @@ import { registrationSource } from "@ostiary/core/lib/client-registration-policy
 
 /** What the admin console edits. Images are flags: the bytes are served by a route. */
 export type AppBrandingSettings = {
+  brandName: string | null;
+  brandFooter: string | null;
+  hasBrandMark: boolean;
   displayName: string | null;
   tagline: string | null;
   accentColor: string | null;
@@ -31,6 +34,9 @@ export type AppBrandingSettings = {
 };
 
 const EMPTY_BRANDING: AppBrandingSettings = {
+  brandName: null,
+  brandFooter: null,
+  hasBrandMark: false,
   displayName: null,
   tagline: null,
   accentColor: null,
@@ -54,6 +60,9 @@ export type AuthScreenApp = {
   clientId: string;
   name: string;
   verified: boolean;
+  brandName: string | null;
+  brandFooter: string | null;
+  brandMarkUrl: string | null;
   /** Same-origin URL of the logo (see /api/app-branding), or null for the monogram. */
   logoUrl: string | null;
   tagline: string | null;
@@ -98,6 +107,9 @@ type BrandingRow = typeof oauthClientBranding.$inferSelect;
 function toSettings(row: BrandingRow | null): AppBrandingSettings {
   if (!row) return EMPTY_BRANDING;
   return {
+    brandName: row.brandName,
+    brandFooter: row.brandFooter,
+    hasBrandMark: Boolean(row.brandMarkData && row.brandMarkContentType),
     displayName: row.displayName,
     tagline: row.tagline,
     accentColor: row.accentColor,
@@ -123,6 +135,7 @@ export async function getAppBranding(clientId: string): Promise<{ settings: AppB
 export type BrandingImages = {
   /** New logo bytes, or "remove" to drop the uploaded one; absent keeps it. */
   logo?: ValidImage | "remove";
+  brandMark?: ValidImage | "remove";
   panelImage?: ValidImage | "remove";
 };
 
@@ -135,7 +148,10 @@ export async function saveAppBranding(
 ): Promise<void> {
   const logo = images.logo === "remove" ? { logoContentType: null, logoData: null } : images.logo ? { logoContentType: images.logo.contentType, logoData: images.logo.data } : {};
   const panel = images.panelImage === "remove" ? { panelImageContentType: null, panelImageData: null } : images.panelImage ? { panelImageContentType: images.panelImage.contentType, panelImageData: images.panelImage.data } : {};
-  const set = { ...values, ...logo, ...panel, updatedAt: new Date(), updatedBy: actorId };
+  const mark = images.brandMark === "remove"
+    ? { brandMarkContentType: null, brandMarkData: null }
+    : images.brandMark ? { brandMarkContentType: images.brandMark.contentType, brandMarkData: images.brandMark.data } : {};
+  const set = { ...values, ...logo, ...panel, ...mark, updatedAt: new Date(), updatedBy: actorId };
   await db
     .insert(oauthClientBranding)
     .values({ clientId, ...set })
@@ -150,7 +166,7 @@ export async function resetAppBranding(clientId: string): Promise<boolean> {
   return deleted.length > 0;
 }
 
-function appBrandingAssetPath(clientId: string, asset: "logo" | "panel", version?: string | null): string {
+function appBrandingAssetPath(clientId: string, asset: "logo" | "panel" | "mark", version?: string | null): string {
   const v = version ? `?v=${encodeURIComponent(version)}` : "";
   return `/api/app-branding/${encodeURIComponent(clientId)}/${asset}${v}`;
 }
@@ -177,6 +193,9 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
       ...base,
       name: clientName,
       verified: false,
+      brandName: null,
+      brandFooter: null,
+      brandMarkUrl: null,
       logoUrl: null,
       tagline: null,
       accent: null,
@@ -200,6 +219,9 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
     ...base,
     name: settings.displayName ?? clientName,
     verified: true,
+    brandName: settings.brandName,
+    brandFooter: settings.brandFooter,
+    brandMarkUrl: settings.hasBrandMark ? appBrandingAssetPath(row.client.clientId, "mark", version) : null,
     logoUrl: hasLogo ? appBrandingAssetPath(row.client.clientId, "logo", version) : null,
     tagline: settings.tagline,
     accent: settings.accentColor ? accentCssVariables(settings.accentColor) : null,
@@ -217,7 +239,7 @@ export async function resolveAuthScreenApp(context: VerifiedAppContext, secret: 
  */
 export async function getAppBrandingAsset(
   clientId: string,
-  asset: "logo" | "panel",
+  asset: "logo" | "panel" | "mark",
   options: { allowDisabled?: boolean } = {},
 ): Promise<StoredIcon | null> {
   const row = await loadRow(clientId);
@@ -225,6 +247,10 @@ export async function getAppBrandingAsset(
   if (row.client.disabled && !options.allowDisabled) return null;
   const branding = row.branding;
   const fetchedAt = branding?.updatedAt ?? new Date(0);
+  if (asset === "mark") {
+    if (!branding?.brandMarkData || !branding.brandMarkContentType) return null;
+    return { contentType: branding.brandMarkContentType as IconType, data: branding.brandMarkData, fetchedAt };
+  }
   if (asset === "panel") {
     if (!branding?.panelImageData || !branding.panelImageContentType) return null;
     return { contentType: branding.panelImageContentType as IconType, data: branding.panelImageData, fetchedAt };

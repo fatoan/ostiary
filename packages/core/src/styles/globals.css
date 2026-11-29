@@ -56,7 +56,8 @@
  * and door fittings. Brass marks what matters (focus, the mark, highlights); actions
  * stay in ink on light and turn brass on dark. Mirrors `lib/brand.ts`.
  */
-:root {
+:root,
+.brand-preview-light {
   --background: #f7f5f0;
   --foreground: #0c0b09;
   --card: #ffffff;
@@ -153,6 +154,10 @@
 }
 .dark [data-app-brand="accent"] {
   --app-accent-text: var(--app-accent-text-dark);
+}
+
+.brand-preview-light [data-app-brand="accent"] {
+  --app-accent-text: var(--app-accent-text-light);
 }
 
 @layer base {

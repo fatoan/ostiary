@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Vzhled přihlášení",
-          "description": "Jak vypadají přihlašovací obrazovky, když lidé přicházejí z <app>{client}</app>: přihlášení, registrace, dvoufázové ověření, obnovení hesla a souhlas. Značka {brand} zůstává viditelná na každé obrazovce.",
+          "description": "Jak vypadají přihlašovací obrazovky, když lidé přicházejí z <app>{client}</app>: přihlášení, registrace, dvoufázové ověření, obnovení hesla a souhlas.",
+          "brandMark": "Znak značky",
+          "brandName": "Název značky",
+          "brandFooter": "Zápatí značky",
           "logoFetchedOnSave": "Server načte logo při uložení; náhled ho pak zobrazí.",
           "accentInvalid": "Zadejte barvu zvýraznění jako hex kód, např. {example}.",
           "hexInvalid": "Zadejte barvu jako hex kód, např. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Zobrazuje se v konzoli a v účtech lidí, kteří aplikaci používají. Obrazovka souhlasu u samostatně registrovaných aplikací dál ukazuje monogram a upozornění na neověřenou aplikaci. Ponechte prázdné, chcete-li ji odebrat."
         },
         "brandingErrors": {
+          "plainText": "Použijte prostý text bez špičatých závorek.",
           "textTooLong": "Nepřekračujte {max} znaků.",
           "displayNameTooLong": "Zobrazovaný název: nepřekračujte {max} znaků.",
           "taglineTooLong": "Slogan: nepřekračujte {max} znaků.",

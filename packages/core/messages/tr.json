@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Giriş ekranı markalaması",
-          "description": "Kullanıcılar <app>{client}</app> üzerinden geldiğinde giriş ekranlarının görünümü: giriş, kayıt, iki faktörlü doğrulama, parola sıfırlama ve onay. {brand} işareti her ekranda görünür kalır.",
+          "description": "Kullanıcılar <app>{client}</app> üzerinden geldiğinde giriş ekranlarının görünümü: giriş, kayıt, iki faktörlü doğrulama, parola sıfırlama ve onay.",
+          "brandMark": "Marka logosu",
+          "brandName": "Marka adı",
+          "brandFooter": "Marka alt bilgisi",
           "logoFetchedOnSave": "Sunucu, kaydettiğinizde logoyu alır; önizleme onu o zaman gösterir.",
           "accentInvalid": "Vurgu rengini {example} gibi bir hex renk olarak girin.",
           "hexInvalid": "{example} gibi bir hex renk girin.",
@@ -748,6 +751,7 @@
           "iconDescription": "Konsolda ve uygulamayı kullanan kişilerin hesaplarında gösterilir. Onay ekranı, kendi kendine kaydolan uygulamalar için monogramı ve doğrulanmamış uygulama uyarısını göstermeye devam eder. Kaldırmak için boş bırakın."
         },
         "brandingErrors": {
+          "plainText": "Açılı ayraç içermeyen düz metin kullanın.",
           "textTooLong": "{max} karakterin altında tutun.",
           "displayNameTooLong": "Görünen ad: {max} karakterin altında tutun.",
           "taglineTooLong": "Slogan: {max} karakterin altında tutun.",

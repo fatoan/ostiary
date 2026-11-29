@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Wygląd logowania",
-          "description": "Jak wyglądają ekrany logowania, gdy użytkownicy przychodzą z <app>{client}</app>: logowanie, rejestracja, uwierzytelnianie dwuskładnikowe, resetowanie hasła i zgoda. Znak {brand} pozostaje widoczny na każdym ekranie.",
+          "description": "Jak wyglądają ekrany logowania, gdy użytkownicy przychodzą z <app>{client}</app>: logowanie, rejestracja, uwierzytelnianie dwuskładnikowe, resetowanie hasła i zgoda.",
+          "brandMark": "Znak marki",
+          "brandName": "Nazwa marki",
+          "brandFooter": "Stopka marki",
           "logoFetchedOnSave": "Serwer pobiera logo przy zapisie; wtedy pojawi się w podglądzie.",
           "accentInvalid": "Wpisz kolor akcentu w formacie szesnastkowym, np. {example}.",
           "hexInvalid": "Wpisz kolor w formacie szesnastkowym, np. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Wyświetlana w konsoli i na kontach osób korzystających z aplikacji. Ekran zgody nadal pokazuje monogram i ostrzeżenie o niezweryfikowanej aplikacji dla aplikacji zarejestrowanych samodzielnie. Pozostaw puste, aby ją usunąć."
         },
         "brandingErrors": {
+          "plainText": "Użyj zwykłego tekstu bez nawiasów ostrych.",
           "textTooLong": "Maksymalnie {max} znaków.",
           "displayNameTooLong": "Wyświetlana nazwa: maksymalnie {max} znaków.",
           "taglineTooLong": "Hasło: maksymalnie {max} znaków.",

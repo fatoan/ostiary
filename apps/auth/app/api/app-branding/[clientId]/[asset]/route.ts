@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ clientId: string; asset: string }> }) {
   const { clientId, asset } = await params;
-  if (asset !== "logo" && asset !== "panel") {
+  if (asset !== "logo" && asset !== "panel" && asset !== "mark") {
     return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
   }
   const image = await getAppBrandingAsset(clientId, asset).catch((error: unknown) => {

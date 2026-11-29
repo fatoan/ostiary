@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Personalización del inicio de sesión",
-          "description": "El aspecto de las pantallas de inicio de sesión cuando las personas llegan desde <app>{client}</app>: inicio de sesión, registro, autenticación en dos pasos, restablecimiento de contraseña y consentimiento. La marca {brand} sigue visible en todas las pantallas.",
+          "description": "El aspecto de las pantallas de inicio de sesión cuando las personas llegan desde <app>{client}</app>: inicio de sesión, registro, autenticación en dos pasos, restablecimiento de contraseña y consentimiento.",
+          "brandMark": "Logotipo de la marca",
+          "brandName": "Nombre de la marca",
+          "brandFooter": "Pie de página de la marca",
           "logoFetchedOnSave": "El servidor descarga el logotipo al guardar; la vista previa lo mostrará entonces.",
           "accentInvalid": "Introduce el color de acento como color hexadecimal, p. ej., {example}.",
           "hexInvalid": "Introduce un color hexadecimal, p. ej., {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Se muestra en la consola y en las cuentas de quienes usan la aplicación. La pantalla de consentimiento mantiene el monograma y el aviso de no verificada para las aplicaciones autorregistradas. Déjalo vacío para quitarlo."
         },
         "brandingErrors": {
+          "plainText": "Utiliza texto sin formato ni corchetes angulares.",
           "textTooLong": "No superes los {max} caracteres.",
           "displayNameTooLong": "Nombre visible: no superes los {max} caracteres.",
           "taglineTooLong": "Eslogan: no superes los {max} caracteres.",

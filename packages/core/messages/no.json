@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Innloggingsdesign",
-          "description": "Hvordan innloggingsskjermene ser ut når folk kommer fra <app>{client}</app>: innlogging, registrering, tofaktor, tilbakestilling av passord og samtykke. {brand}-merket forblir synlig på alle skjermer.",
+          "description": "Hvordan innloggingsskjermene ser ut når folk kommer fra <app>{client}</app>: innlogging, registrering, tofaktor, tilbakestilling av passord og samtykke.",
+          "brandMark": "Merkelogo",
+          "brandName": "Merkenavn",
+          "brandFooter": "Merkets bunntekst",
           "logoFetchedOnSave": "Serveren henter logoen når du lagrer; forhåndsvisningen viser den da.",
           "accentInvalid": "Angi aksentfargen som en hex-farge, for eksempel {example}.",
           "hexInvalid": "Angi en hex-farge, for eksempel {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Vises i konsollen og i kontoene til dem som bruker appen. Samtykkeskjermen beholder monogrammet og varselet om ubekreftet app for selvregistrerte apper. La feltet stå tomt for å fjerne det."
         },
         "brandingErrors": {
+          "plainText": "Bruk ren tekst uten vinkelparenteser.",
           "textTooLong": "Hold det under {max} tegn.",
           "displayNameTooLong": "Visningsnavn: Hold det under {max} tegn.",
           "taglineTooLong": "Slagord: Hold det under {max} tegn.",

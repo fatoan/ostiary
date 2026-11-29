@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Personalização do login",
-          "description": "A aparência das telas de login quando as pessoas chegam de <app>{client}</app>: login, cadastro, dois fatores, redefinição de senha e consentimento. A marca {brand} continua visível em todas as telas.",
+          "description": "A aparência das telas de login quando as pessoas chegam de <app>{client}</app>: login, cadastro, dois fatores, redefinição de senha e consentimento.",
+          "brandMark": "Logotipo da marca",
+          "brandName": "Nome da marca",
+          "brandFooter": "Rodapé da marca",
           "logoFetchedOnSave": "O servidor obtém o logotipo quando você salva; a pré-visualização o mostra a partir daí.",
           "accentInvalid": "Insira a cor de destaque em hexadecimal, como {example}.",
           "hexInvalid": "Insira uma cor em hexadecimal, como {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Exibido na consola e nas contas das pessoas que usam a aplicação. O ecrã de consentimento mantém o monograma e o aviso de não verificada para aplicações autorregistadas. Deixe vazio para o remover."
         },
         "brandingErrors": {
+          "plainText": "Use texto simples sem sinais de menor ou maior.",
           "textTooLong": "Use menos de {max} caracteres.",
           "displayNameTooLong": "Nome de exibição: use menos de {max} caracteres.",
           "taglineTooLong": "Slogan: use menos de {max} caracteres.",

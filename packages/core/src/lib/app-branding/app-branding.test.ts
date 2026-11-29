@@ -211,6 +211,8 @@ describe("branding input", () => {
     expect(result).toEqual({
       ok: true,
       value: {
+        brandName: null,
+        brandFooter: null,
         displayName: "Cyber Library",
         tagline: null,
         accentColor: "#aabbcc",
@@ -222,6 +224,17 @@ describe("branding input", () => {
         wechatPhoneSignIn: null,
       },
     });
+  });
+
+  it("validates the brand name and footer as independent, optional plain text", () => {
+    expect(validateBrandingInput({ brandName: "  Lab  ", brandFooter: "  " }, [])).toMatchObject({
+      ok: true, value: { brandName: "Lab", brandFooter: null, displayName: null },
+    });
+    for (const [field, max] of [["brandName", 60], ["brandFooter", 160]] as const) {
+      expect(validateBrandingInput({ [field]: "字".repeat(max) }, []).ok).toBe(true);
+      expect(validateBrandingInput({ [field]: "字".repeat(max + 1) }, []).ok).toBe(false);
+      expect(validateBrandingInput({ [field]: "<b>Lab</b>" }, [])).toMatchObject({ ok: false, code: "plainText" });
+    }
   });
 
   it("refuses bad values", () => {

@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Login-branding",
-          "description": "Hvordan loginskærmene ser ud, når folk kommer fra <app>{client}</app>: login, tilmelding, totrinsgodkendelse, nulstilling af adgangskode og samtykke. {brand}-mærket forbliver synligt på alle skærme.",
+          "description": "Hvordan loginskærmene ser ud, når folk kommer fra <app>{client}</app>: login, tilmelding, totrinsgodkendelse, nulstilling af adgangskode og samtykke.",
+          "brandMark": "Brandlogo",
+          "brandName": "Brandnavn",
+          "brandFooter": "Brandets sidefod",
           "logoFetchedOnSave": "Serveren henter logoet, når du gemmer; forhåndsvisningen viser det derefter.",
           "accentInvalid": "Angiv accentfarven som en hex-farve, f.eks. {example}.",
           "hexInvalid": "Angiv en hex-farve, f.eks. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Vises i konsollen og i kontiene hos dem, der bruger appen. Samtykkeskærmen beholder monogrammet og advarslen om ikke-verificeret app for selvregistrerede apps. Lad feltet være tomt for at fjerne det."
         },
         "brandingErrors": {
+          "plainText": "Brug almindelig tekst uden vinkelparenteser.",
           "textTooLong": "Hold det under {max} tegn.",
           "displayNameTooLong": "Visningsnavn: Hold det under {max} tegn.",
           "taglineTooLong": "Tagline: Hold den under {max} tegn.",

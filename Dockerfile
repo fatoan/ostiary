@@ -67,6 +67,8 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0
 WORKDIR /app
+COPY LICENSE ./LICENSE
+COPY apps/auth/assets/fonts/OFL-*.txt ./licenses/
 
 FROM runtime AS auth
 COPY --from=build-auth --chown=node:node /repo/apps/auth/.next/standalone ./

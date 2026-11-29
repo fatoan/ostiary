@@ -17,6 +17,10 @@ export const oauthClientBranding = pgTable("oauth_client_branding", {
   clientId: text("client_id")
     .primaryKey()
     .references(() => oauthClient.clientId, { onDelete: "cascade" }),
+  brandName: text("brand_name"),
+  brandFooter: text("brand_footer"),
+  brandMarkContentType: text("brand_mark_content_type"),
+  brandMarkData: bytea("brand_mark_data"),
   /** Shown instead of the client name on the sign-in screens. */
   displayName: text("display_name"),
   /** One short line under "Continue to …". */

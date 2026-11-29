@@ -15,7 +15,7 @@ vi.mock("@ostiary/core/db/index", async () => {
 
 import * as database from "@ostiary/core/db/index";
 import * as schema from "@ostiary/core/db/schema";
-import { createAppContextToken } from "@ostiary/core/lib/app-branding/context";
+import { createAppContextToken, verifyAppContext } from "@ostiary/core/lib/app-branding/context";
 import { createAuth } from "@ostiary/core/lib/auth-factory";
 import { env } from "@ostiary/core/lib/env";
 import { saveSmsProvider, saveWechatPhoneProvider } from "@ostiary/core/lib/sign-in-methods";
@@ -163,6 +163,9 @@ it("creates a verified phone user once, signs in with a shared cookie, and resum
     state: "rp-state", code_challenge_method: "S256", code_challenge: Buffer.from(hash).toString("base64url") });
   const app = createAppContextToken({ clientId, authorizeQuery: query.toString() }, env.BETTER_AUTH_SECRET);
   const flow = await ticketFor("first-openid", callbackURL, { app });
+  const details = await get("ticket", { ticket: flow.ticket }, flow.cookie);
+  const retry = new URL((await details.json()).retry, base);
+  expect(verifyAppContext(retry.searchParams, env.BETTER_AUTH_SECRET)?.clientId).toBe(clientId);
   const phone = "+8613800138000";
   expect((await post("send-code", { ticket: flow.ticket, phoneNumber: phone }, flow.cookie, "https://evil.example.test")).status).toBe(403);
   const code = await sendCode(flow, phone);

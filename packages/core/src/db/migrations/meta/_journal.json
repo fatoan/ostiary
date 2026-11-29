@@ -127,6 +127,13 @@
       "when": 1795773371087,
       "tag": "0017_wechat_phone_sign_in",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795959096300,
+      "tag": "0018_app_brand_identity",
+      "breakpoints": true
     }
   ]
 }

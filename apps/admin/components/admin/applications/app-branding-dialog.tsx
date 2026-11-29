@@ -38,7 +38,7 @@ import {
 import { BrandingPreview } from "@/components/admin/applications/app-branding-preview";
 import { adminAppIconUrl } from "@/lib/app-icon-url";
 
-function assetUrl(clientId: string, asset: "logo" | "panel", version: string | null) {
+function assetUrl(clientId: string, asset: "logo" | "panel" | "mark", version: string | null) {
   return `/api/admin/app-branding/${encodeURIComponent(clientId)}/${asset}${version ? `?v=${encodeURIComponent(version)}` : ""}`;
 }
 
@@ -59,6 +59,8 @@ function useObjectUrl(file: File | null): string | null {
 
 function toForm(settings: AppBrandingSettings): BrandingFormState {
   return {
+    brandName: settings.brandName ?? "",
+    brandFooter: settings.brandFooter ?? "",
     displayName: settings.displayName ?? "",
     tagline: settings.tagline ?? "",
     accentEnabled: Boolean(settings.accentColor),
@@ -76,9 +78,13 @@ function toForm(settings: AppBrandingSettings): BrandingFormState {
 /** The body `saveAppBrandingAction` reads. */
 function toFormData(
   form: BrandingFormState,
-  files: { logoFile: File | null; panelFile: File | null; removePanel: boolean },
+  files: { markFile: File | null; removeMark: boolean; logoFile: File | null; panelFile: File | null; removePanel: boolean },
 ): FormData {
   const body = new FormData();
+  body.set("brandName", form.brandName);
+  body.set("brandFooter", form.brandFooter);
+  if (files.markFile) body.set("brandMark", files.markFile);
+  if (files.removeMark) body.set("removeBrandMark", "1");
   body.set("displayName", form.displayName);
   body.set("tagline", form.tagline);
   body.set("accentColor", form.accentEnabled ? form.accentColor : "");
@@ -110,12 +116,16 @@ export function AppBrandingDialog({
   const [data, setData] = React.useState<BrandingDialogData | null>(null);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [form, setForm] = React.useState<BrandingFormState | null>(null);
+  const markInput = React.useRef<HTMLInputElement>(null);
+  const [markFile, setMarkFile] = React.useState<File | null>(null);
+  const [removeMark, setRemoveMark] = React.useState(false);
   const [logoFile, setLogoFile] = React.useState<File | null>(null);
   const [panelFile, setPanelFile] = React.useState<File | null>(null);
   const [removePanel, setRemovePanel] = React.useState(false);
   const [pending, setPending] = React.useState<"save" | "reset" | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [darkPreview, setDarkPreview] = React.useState(false);
+  const markPreview = useObjectUrl(markFile);
   const logoPreview = useObjectUrl(logoFile);
   const panelPreview = useObjectUrl(panelFile);
 
@@ -126,6 +136,8 @@ export function AppBrandingDialog({
     setForm(null);
     setLoadError(null);
     setError(null);
+    setMarkFile(null);
+    setRemoveMark(false);
     setLogoFile(null);
     setPanelFile(null);
     setRemovePanel(false);
@@ -163,6 +175,7 @@ export function AppBrandingDialog({
       logoSrc = adminAppIconUrl(clientId);
     }
   }
+  const markSrc = removeMark ? null : (markPreview ?? (saved?.hasBrandMark ? assetUrl(clientId, "mark", saved.updatedAt) : null));
   const panelSrc = removePanel ? null : (panelPreview ?? (saved?.hasPanelImage ? assetUrl(clientId, "panel", saved.updatedAt) : null));
   const previewProviders =
     data && form ? (form.socialMode === "all" ? data.socialProviders : data.socialProviders.filter((p) => form.socialProviders.includes(p.id))) : [];
@@ -175,7 +188,7 @@ export function AppBrandingDialog({
       setError(t("accentInvalid", { example: "#2563eb" }));
       return;
     }
-    const body = toFormData(form, { logoFile, panelFile, removePanel });
+    const body = toFormData(form, { markFile, removeMark, logoFile, panelFile, removePanel });
     setPending("save");
     try {
       const result = await saveAppBrandingAction(clientId, body);
@@ -216,7 +229,6 @@ export function AppBrandingDialog({
           <DialogDescription>
             {t.rich("description", {
               client: data?.clientName ?? clientId,
-              brand: brand.name,
               app: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
             })}
           </DialogDescription>
@@ -233,6 +245,37 @@ export function AppBrandingDialog({
         ) : (
           <form onSubmit={(e) => void save(e)} className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
             <FieldGroup className="gap-5">
+              <Field>
+                <FieldLabel htmlFor={id("brand-mark")}>{t("brandMark")}</FieldLabel>
+                <Input
+                  id={id("brand-mark")}
+                  ref={markInput}
+                  type="file"
+                  accept="image/png,image/jpeg,image/gif,image/webp,image/avif,image/svg+xml,image/x-icon"
+                  onChange={(e) => {
+                    setMarkFile(e.target.files?.[0] ?? null);
+                    setRemoveMark(false);
+                  }}
+                />
+                <p className="text-muted-foreground text-xs">{t("logoFileHint")}</p>
+                {(saved?.hasBrandMark || markFile) && !removeMark ? (
+                  <Button type="button" variant="ghost" size="sm" onClick={() => {
+                    if (markInput.current) markInput.current.value = "";
+                    setMarkFile(null);
+                    setRemoveMark(true);
+                  }}>{t("removeImage")}</Button>
+                ) : null}
+              </Field>
+              <Field>
+                <FieldLabel htmlFor={id("brand-name")}>{t("brandName")}</FieldLabel>
+                <Input id={id("brand-name")} value={form.brandName} maxLength={BRANDING_LIMITS.brandName}
+                  placeholder={brand.name} onChange={(e) => update("brandName", e.target.value)} />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor={id("brand-footer")}>{t("brandFooter")}</FieldLabel>
+                <Input id={id("brand-footer")} value={form.brandFooter} maxLength={BRANDING_LIMITS.brandFooter}
+                  placeholder={tScreen("footer", { name: brand.name })} onChange={(e) => update("brandFooter", e.target.value)} />
+              </Field>
               <Field>
                 <FieldLabel htmlFor={id("name")}>{t("displayName")}</FieldLabel>
                 <Input
@@ -316,6 +359,9 @@ export function AppBrandingDialog({
               </div>
               <BrandingPreview
                 dark={darkPreview}
+                brandName={form.brandName.trim() || null}
+                brandFooter={form.brandFooter.trim() || null}
+                markSrc={markSrc}
                 name={form.displayName.trim() || data.clientName}
                 tagline={form.tagline.trim()}
                 logoSrc={logoSrc}

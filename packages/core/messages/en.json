@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Sign-in branding",
-          "description": "How the sign-in screens look when people arrive from <app>{client}</app>: login, sign-up, two-factor, password reset and consent. The {brand} mark stays visible on every screen.",
+          "description": "How the sign-in screens look when people arrive from <app>{client}</app>: login, sign-up, two-factor, password reset and consent.",
+          "brandMark": "Brand mark",
+          "brandName": "Brand name",
+          "brandFooter": "Brand footer",
           "logoFetchedOnSave": "The server fetches the logo when you save; the preview shows it then.",
           "accentInvalid": "Enter the accent as a hex color such as {example}.",
           "hexInvalid": "Enter a hex color such as {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Shown in the console and in the accounts of people who use the app. The consent screen keeps the monogram and the unverified notice for self-registered apps. Leave empty to remove it."
         },
         "brandingErrors": {
+          "plainText": "Use plain text without angle brackets.",
           "textTooLong": "Keep it under {max} characters.",
           "displayNameTooLong": "Display name: Keep it under {max} characters.",
           "taglineTooLong": "Tagline: Keep it under {max} characters.",

@@ -75,7 +75,7 @@ function text(form: FormData, key: string): string | null {
 
 async function upload(form: FormData, key: string): Promise<Uint8Array | null> {
   const file = form.get(key);
-  if (!file || typeof file === "string" || file.size === 0) return null;
+  if (!file || typeof file === "string") return null;
   // Read at most a little past the largest limit, whatever the client claims.
   if (file.size > 2 * 1024 * 1024) return new Uint8Array(2 * 1024 * 1024 + 1);
   return new Uint8Array(await file.arrayBuffer());
@@ -84,9 +84,10 @@ async function upload(form: FormData, key: string): Promise<Uint8Array | null> {
 /** Fields that differ, for the audit log (images as "changed"/"removed", never their bytes). */
 function changes(before: AppBrandingSettings, after: BrandingValues, images: BrandingImages): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const key of ["displayName", "tagline", "accentColor", "logoSource", "logoUrl", "panelText", "socialProviders", "smsSignIn", "wechatPhoneSignIn"] as const) {
+  for (const key of ["brandName", "brandFooter", "displayName", "tagline", "accentColor", "logoSource", "logoUrl", "panelText", "socialProviders", "smsSignIn", "wechatPhoneSignIn"] as const) {
     if (JSON.stringify(before[key] ?? null) !== JSON.stringify(after[key] ?? null)) out[key] = after[key];
   }
+  if (images.brandMark) out.brandMark = images.brandMark === "remove" ? "removed" : "changed";
   if (images.logo) out.logoUpload = images.logo === "remove" ? "removed" : "changed";
   if (images.panelImage) out.panelImage = images.panelImage === "remove" ? "removed" : "changed";
   return out;
@@ -114,6 +115,8 @@ async function saveAppBrandingActionRun(
   const wechatPhone = text(form, "wechatPhoneSignIn");
   const parsed = validateBrandingInput(
     {
+      brandName: text(form, "brandName"),
+      brandFooter: text(form, "brandFooter"),
       displayName: text(form, "displayName"),
       tagline: text(form, "tagline"),
       accentColor: text(form, "accentColor"),
@@ -130,6 +133,14 @@ async function saveAppBrandingActionRun(
   const values = parsed.value;
 
   const images: BrandingImages = {};
+  const markBytes = await upload(form, "brandMark");
+  if (markBytes) {
+    const mark = validateLogoUpload(markBytes);
+    if (!mark.ok) return brandingFailure(mark);
+    images.brandMark = mark.value;
+  } else if (text(form, "removeBrandMark") === "1") {
+    images.brandMark = "remove";
+  }
   const logoBytes = await upload(form, "logo");
   if (logoBytes) {
     const logo = validateLogoUpload(logoBytes);

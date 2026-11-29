@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Personalizzazione dell’accesso",
-          "description": "L’aspetto delle schermate di accesso quando le persone arrivano da <app>{client}</app>: accesso, registrazione, autenticazione a due fattori, reimpostazione della password e consenso. Il marchio {brand} resta visibile su ogni schermata.",
+          "description": "L’aspetto delle schermate di accesso quando le persone arrivano da <app>{client}</app>: accesso, registrazione, autenticazione a due fattori, reimpostazione della password e consenso.",
+          "brandMark": "Logo del marchio",
+          "brandName": "Nome del marchio",
+          "brandFooter": "Piè di pagina del marchio",
           "logoFetchedOnSave": "Il server scarica il logo al salvataggio; l’anteprima lo mostra da quel momento.",
           "accentInvalid": "Inserisci il colore di accento come colore esadecimale, ad es. {example}.",
           "hexInvalid": "Inserisci un colore esadecimale, ad es. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Mostrata nella console e negli account delle persone che usano l’app. Per le app autoregistrate la schermata di consenso mantiene il monogramma e l’avviso di app non verificata. Lascia vuoto per rimuoverla."
         },
         "brandingErrors": {
+          "plainText": "Usa testo semplice senza parentesi angolari.",
           "textTooLong": "Massimo {max} caratteri.",
           "displayNameTooLong": "Nome visualizzato: massimo {max} caratteri.",
           "taglineTooLong": "Slogan: massimo {max} caratteri.",

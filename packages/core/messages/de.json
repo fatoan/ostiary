@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Anmelde-Branding",
-          "description": "Wie die Anmeldebildschirme aussehen, wenn Personen von <app>{client}</app> kommen: Anmeldung, Registrierung, Zwei-Faktor, Passwort-Zurücksetzung und Einwilligung. Das {brand}-Logo bleibt auf jedem Bildschirm sichtbar.",
+          "description": "Wie die Anmeldebildschirme aussehen, wenn Personen von <app>{client}</app> kommen: Anmeldung, Registrierung, Zwei-Faktor, Passwort-Zurücksetzung und Einwilligung.",
+          "brandMark": "Markenzeichen",
+          "brandName": "Markenname",
+          "brandFooter": "Markenfußzeile",
           "logoFetchedOnSave": "Der Server ruft das Logo beim Speichern ab; dann zeigt die Vorschau es an.",
           "accentInvalid": "Geben Sie die Akzentfarbe als Hex-Farbe ein, z. B. {example}.",
           "hexInvalid": "Geben Sie eine Hex-Farbe ein, z. B. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Wird in der Konsole und in den Konten der Personen angezeigt, die die App nutzen. Der Zustimmungsbildschirm zeigt für selbst registrierte Apps weiterhin das Monogramm und den Hinweis „nicht verifiziert“. Leer lassen, um es zu entfernen."
         },
         "brandingErrors": {
+          "plainText": "Verwenden Sie Klartext ohne spitze Klammern.",
           "textTooLong": "Höchstens {max} Zeichen.",
           "displayNameTooLong": "Anzeigename: höchstens {max} Zeichen.",
           "taglineTooLong": "Slogan: höchstens {max} Zeichen.",

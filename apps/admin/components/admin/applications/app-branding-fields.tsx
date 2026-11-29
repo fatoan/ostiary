@@ -12,6 +12,8 @@ import { cn } from "@ostiary/core/lib/utils";
 import { AccentContrast } from "@/components/admin/applications/app-branding-preview";
 
 export type BrandingFormState = {
+  brandName: string;
+  brandFooter: string;
   displayName: string;
   tagline: string;
   accentEnabled: boolean;

@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "登录品牌",
-          "description": "用户从 <app>{client}</app> 进入时登录页面的外观：登录、注册、双重身份验证、重置密码和同意。{brand} 标志在每个页面上都会保留。",
+          "description": "用户从 <app>{client}</app> 进入时登录页面的外观：登录、注册、双重身份验证、重置密码和同意。",
+          "brandMark": "品牌标志",
+          "brandName": "品牌名称",
+          "brandFooter": "品牌页脚",
           "logoFetchedOnSave": "服务器会在你保存时获取标志，届时预览中才会显示。",
           "accentInvalid": "请以十六进制颜色输入强调色，例如 {example}。",
           "hexInvalid": "请输入十六进制颜色，例如 {example}。",
@@ -748,6 +751,7 @@
           "iconDescription": "显示在控制台以及使用该应用的用户账户中。对于自行注册的应用，授权同意页面仍显示首字母图标和未验证提示。留空即可移除。"
         },
         "brandingErrors": {
+          "plainText": "请输入纯文本，不能包含尖括号。",
           "textTooLong": "请不要超过 {max} 个字符。",
           "displayNameTooLong": "显示名称：请不要超过 {max} 个字符。",
           "taglineTooLong": "标语：请不要超过 {max} 个字符。",

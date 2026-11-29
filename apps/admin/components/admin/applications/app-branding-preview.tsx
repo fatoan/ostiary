@@ -67,6 +67,9 @@ export function AccentContrast({ palette }: { palette: AccentPalette }) {
  * with the same `[data-app-brand]` variables the auth app sets.
  */
 export function BrandingPreview({
+  markSrc,
+  brandName,
+  brandFooter,
   dark,
   name,
   tagline,
@@ -76,6 +79,9 @@ export function BrandingPreview({
   panelImage,
   socialProviders,
 }: {
+  markSrc: string | null;
+  brandName: string | null;
+  brandFooter: string | null;
   dark: boolean;
   name: string;
   tagline: string;
@@ -91,7 +97,7 @@ export function BrandingPreview({
   const vars = accent ? (accentCssVariables(accent) as React.CSSProperties) : undefined;
   const appName = name || t("appFallback");
   return (
-    <div className={cn("overflow-hidden rounded-lg border shadow-sm", dark && "dark")} aria-label={t("label")}>
+    <div className={cn("overflow-hidden rounded-lg border shadow-sm", dark ? "dark" : "brand-preview-light")} aria-label={t("label")}>
       <div className="grid min-h-[22rem] grid-cols-[2fr_3fr] bg-background text-foreground">
         <div className="dark relative flex flex-col justify-between overflow-hidden border-e bg-background p-4 text-foreground">
           {panelImage ? (
@@ -101,11 +107,11 @@ export function BrandingPreview({
               <div className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),color-mix(in_oklab,var(--background)_35%,transparent)_40%,var(--background)_95%)]" />
             </div>
           ) : null}
-          <Logo className="relative scale-90 origin-top-left" />
+          <Logo markSrc={markSrc} name={brandName} className="relative scale-90 origin-top-left" />
           <p className="relative text-lg leading-tight font-semibold tracking-tight text-pretty">
             {panelText || tScreen.markup("headline", { accent: (chunks) => chunks })}
           </p>
-          <p className="relative text-[10px] text-muted-foreground">{tScreen("footer", { name: brand.name })}</p>
+          <p className="relative break-words text-[10px] text-muted-foreground">{brandFooter ?? tScreen("footer", { name: brand.name })}</p>
         </div>
         <div className="flex items-center p-4" data-app-brand={accent ? "accent" : "plain"} style={vars}>
           <div className="w-full space-y-3">

@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Huisstijl van het inloggen",
-          "description": "Hoe de inlogschermen eruitzien als mensen komen vanaf <app>{client}</app>: inloggen, registreren, tweestapsverificatie, wachtwoordherstel en toestemming. Het {brand}-logo blijft op elk scherm zichtbaar.",
+          "description": "Hoe de inlogschermen eruitzien als mensen komen vanaf <app>{client}</app>: inloggen, registreren, tweestapsverificatie, wachtwoordherstel en toestemming.",
+          "brandMark": "Merklogo",
+          "brandName": "Merknaam",
+          "brandFooter": "Merkvoettekst",
           "logoFetchedOnSave": "De server haalt het logo op wanneer je opslaat; de voorbeeldweergave toont het dan.",
           "accentInvalid": "Voer de accentkleur in als hexkleur, zoals {example}.",
           "hexInvalid": "Voer een hexkleur in, zoals {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Wordt getoond in de console en in de accounts van mensen die de app gebruiken. Het toestemmingsscherm houdt voor zelfgeregistreerde apps het monogram en de melding 'niet geverifieerd'. Laat leeg om het te verwijderen."
         },
         "brandingErrors": {
+          "plainText": "Gebruik platte tekst zonder punthaken.",
           "textTooLong": "Gebruik minder dan {max} tekens.",
           "displayNameTooLong": "Weergavenaam: gebruik minder dan {max} tekens.",
           "taglineTooLong": "Slogan: gebruik minder dan {max} tekens.",

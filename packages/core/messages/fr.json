@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Personnalisation de la connexion",
-          "description": "L’apparence des écrans de connexion quand les utilisateurs arrivent depuis <app>{client}</app> : connexion, inscription, double authentification, réinitialisation du mot de passe et consentement. La marque {brand} reste visible sur chaque écran.",
+          "description": "L’apparence des écrans de connexion quand les utilisateurs arrivent depuis <app>{client}</app> : connexion, inscription, double authentification, réinitialisation du mot de passe et consentement.",
+          "brandMark": "Logo de la marque",
+          "brandName": "Nom de la marque",
+          "brandFooter": "Pied de page de la marque",
           "logoFetchedOnSave": "Le serveur récupère le logo à l’enregistrement ; l’aperçu l’affiche ensuite.",
           "accentInvalid": "Saisissez la couleur d’accent en hexadécimal, par ex. {example}.",
           "hexInvalid": "Saisissez une couleur hexadécimale, par ex. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Affichée dans la console et dans les comptes des personnes qui utilisent l’application. L’écran de consentement garde le monogramme et l’avertissement « non vérifiée » pour les applications auto-enregistrées. Laissez vide pour la retirer."
         },
         "brandingErrors": {
+          "plainText": "Utilisez du texte brut sans chevrons.",
           "textTooLong": "Ne dépassez pas {max} caractères.",
           "displayNameTooLong": "Nom affiché : ne dépassez pas {max} caractères.",
           "taglineTooLong": "Slogan : ne dépassez pas {max} caractères.",

@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "로그인 브랜딩",
-          "description": "<app>{client}</app>에서 들어온 사용자에게 보이는 로그인 화면(로그인, 가입, 2단계 인증, 비밀번호 재설정, 동의)의 모양입니다. {brand} 표시는 모든 화면에 계속 나타납니다.",
+          "description": "<app>{client}</app>에서 들어온 사용자에게 보이는 로그인 화면(로그인, 가입, 2단계 인증, 비밀번호 재설정, 동의)의 모양입니다.",
+          "brandMark": "브랜드 로고",
+          "brandName": "브랜드 이름",
+          "brandFooter": "브랜드 바닥글",
           "logoFetchedOnSave": "저장할 때 서버가 로고를 가져오며, 그 후 미리 보기에 표시됩니다.",
           "accentInvalid": "강조 색상을 {example} 같은 16진수 색상으로 입력하세요.",
           "hexInvalid": "{example} 같은 16진수 색상을 입력하세요.",
@@ -748,6 +751,7 @@
           "iconDescription": "콘솔과 앱을 사용하는 사람들의 계정에 표시됩니다. 자체 등록된 앱의 동의 화면에는 계속 모노그램과 확인되지 않은 앱 알림이 표시됩니다. 제거하려면 비워 두세요."
         },
         "brandingErrors": {
+          "plainText": "꺾쇠괄호가 없는 일반 텍스트를 입력하세요.",
           "textTooLong": "{max}자 미만으로 입력하세요.",
           "displayNameTooLong": "표시 이름: {max}자 미만으로 입력하세요.",
           "taglineTooLong": "태그라인: {max}자 미만으로 입력하세요.",

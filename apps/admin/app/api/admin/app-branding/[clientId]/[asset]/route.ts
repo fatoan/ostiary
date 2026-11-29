@@ -9,6 +9,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cli
   const gate = await requireAdminApiRequest();
   if (!gate.ok) return new Response(null, { status: gate.status, headers: { "cache-control": "no-store" } });
   const { clientId, asset } = await params;
-  if (asset !== "logo" && asset !== "panel") return new Response(null, { status: 404 });
+  if (asset !== "logo" && asset !== "panel" && asset !== "mark") return new Response(null, { status: 404 });
   return appIconResponse(await getAppBrandingAsset(clientId, asset, { allowDisabled: true }));
 }

@@ -4,6 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { AuthScreen } from "@/components/auth/auth-screen";
 import { SmsCodeSignIn } from "@/components/auth/sms-code-sign-in";
 import { Link } from "@/i18n/navigation";
+import { authScreenApp } from "@/lib/app-context";
+import { APP_CONTEXT_PARAM } from "@ostiary/core/lib/app-branding/constants";
 import { Button } from "@ostiary/core/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@ostiary/core/components/ui/card";
 import { captchaConfig } from "@ostiary/core/lib/captcha";
@@ -25,8 +27,13 @@ export default async function BindPhonePage({ params, searchParams }: {
     ? await wechatPhoneTicketDetails(ticket, browser, provider)
     : null;
 
+  // The validated ticket's retry link carries the token minted at WeChat start.
+  // An unsigned callback's client_id or query parameters on this page cannot set the brand.
+  const token = details && new URL(details.retry, "https://localhost").searchParams.get(APP_CONTEXT_PARAM);
+  const app = token ? await authScreenApp({ [APP_CONTEXT_PARAM]: token }) : null;
+
   return (
-    <AuthScreen locale={locale}>
+    <AuthScreen locale={locale} app={app}>
       {details && typeof ticket === "string" ? (
         <SmsCodeSignIn binding={{ ticket, ...details }} captcha={captchaConfig()} />
       ) : (

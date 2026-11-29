@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Kirjautumisen brändäys",
-          "description": "Miltä kirjautumisnäkymät näyttävät, kun käyttäjät tulevat sovelluksesta <app>{client}</app>: kirjautuminen, rekisteröityminen, kaksivaiheinen tunnistautuminen, salasanan palautus ja suostumus. {brand}-merkki pysyy näkyvissä jokaisessa näkymässä.",
+          "description": "Miltä kirjautumisnäkymät näyttävät, kun käyttäjät tulevat sovelluksesta <app>{client}</app>: kirjautuminen, rekisteröityminen, kaksivaiheinen tunnistautuminen, salasanan palautus ja suostumus.",
+          "brandMark": "Bränditunnus",
+          "brandName": "Brändin nimi",
+          "brandFooter": "Brändin alatunniste",
           "logoFetchedOnSave": "Palvelin hakee logon, kun tallennat; esikatselu näyttää sen sen jälkeen.",
           "accentInvalid": "Anna korostusväri heksavärinä, esim. {example}.",
           "hexInvalid": "Anna heksaväri, esim. {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Näytetään konsolissa ja sovellusta käyttävien henkilöiden tileillä. Suostumusnäkymä näyttää itse rekisteröityneille sovelluksille edelleen monogrammin ja varmentamattoman sovelluksen ilmoituksen. Jätä tyhjäksi poistaaksesi sen."
         },
         "brandingErrors": {
+          "plainText": "Käytä tavallista tekstiä ilman kulmasulkeita.",
           "textTooLong": "Pidä se alle {max} merkissä.",
           "displayNameTooLong": "Näyttönimi: pidä se alle {max} merkissä.",
           "taglineTooLong": "Iskulause: pidä se alle {max} merkissä.",

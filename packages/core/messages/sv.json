@@ -448,7 +448,10 @@
         },
         "branding": {
           "title": "Inloggningsutseende",
-          "description": "Hur inloggningsskärmarna ser ut när användare kommer från <app>{client}</app>: inloggning, registrering, tvåfaktorsautentisering, lösenordsåterställning och samtycke. Märket {brand} syns på alla skärmar.",
+          "description": "Hur inloggningsskärmarna ser ut när användare kommer från <app>{client}</app>: inloggning, registrering, tvåfaktorsautentisering, lösenordsåterställning och samtycke.",
+          "brandMark": "Varumärkeslogotyp",
+          "brandName": "Varumärkesnamn",
+          "brandFooter": "Varumärkets sidfot",
           "logoFetchedOnSave": "Servern hämtar logotypen när du sparar; förhandsvisningen visar den då.",
           "accentInvalid": "Ange accentfärgen som en hexfärg, till exempel {example}.",
           "hexInvalid": "Ange en hexfärg, till exempel {example}.",
@@ -748,6 +751,7 @@
           "iconDescription": "Visas i konsolen och i kontona hos dem som använder appen. Samtyckesskärmen behåller monogrammet och varningen om overifierad app för självregistrerade appar. Lämna tomt för att ta bort den."
         },
         "brandingErrors": {
+          "plainText": "Använd vanlig text utan vinkelparenteser.",
           "textTooLong": "Håll det under {max} tecken.",
           "displayNameTooLong": "Visningsnamn: håll det under {max} tecken.",
           "taglineTooLong": "Slogan: håll den under {max} tecken.",

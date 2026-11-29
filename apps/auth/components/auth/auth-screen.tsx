@@ -61,8 +61,7 @@ function PanelImage({ src }: { src: string }) {
  *
  * With `app` (a verified app context, see lib/app-context.ts) the form column shows which app
  * the user is signing in to and takes its accent color through `[data-app-brand]`; the side
- * panel may show the app's headline and image. The identity provider's own mark and footer
- * always stay, so people can tell where they are typing their password.
+ * panel and provider identity can be customized for admin-registered apps.
  */
 export async function AuthScreen({
   children,
@@ -77,6 +76,8 @@ export async function AuthScreen({
   appIntent?: AppBrandIntent | "none";
 }) {
   const t = await getTranslations({ locale, namespace: "auth.screen" });
+  const branding = app?.verified ? app : null;
+  const footer = branding?.brandFooter ?? t("footer", { name: brand.name });
   const ecosystem = brand.ecosystem;
   const panelText = app?.verified ? app.panelText : null;
   const panelImage = app?.verified ? app.panelImageUrl : null;
@@ -89,7 +90,7 @@ export async function AuthScreen({
       <aside className="dark relative hidden flex-col justify-between overflow-hidden border-r bg-background p-10 text-foreground lg:flex xl:p-14">
         {panelImage ? <PanelImage src={panelImage} /> : <Doorway />}
         <div className="relative">
-          <Logo />
+          <Logo markSrc={branding?.brandMarkUrl} name={branding?.brandName} />
         </div>
         <div className="relative max-w-sm">
           {panelText ? (
@@ -116,7 +117,7 @@ export async function AuthScreen({
             </>
           )}
         </div>
-        <p className="relative text-xs text-muted-foreground">{t("footer", { name: brand.name })}</p>
+        <p className="relative text-xs break-words text-muted-foreground">{footer}</p>
       </aside>
 
       {/* Form side */}
@@ -132,13 +133,13 @@ export async function AuthScreen({
           style={accent ? (accent as CSSProperties) : undefined}
         >
           <div className={app && appIntent !== "none" ? "mb-6 flex justify-center lg:hidden" : "mb-8 flex justify-center lg:hidden"}>
-            <Logo />
+            <Logo markSrc={branding?.brandMarkUrl} name={branding?.brandName} />
           </div>
           {app && appIntent !== "none" ? <AppBrandHeader app={app} intent={appIntent} locale={locale} /> : null}
           {children}
           {app ? (
             // On phones the side panel is hidden: say whose sign-in page this is under the form too.
-            <p className="mt-6 text-center text-xs text-muted-foreground lg:hidden">{t("footer", { name: brand.name })}</p>
+            <p className="mt-6 text-center text-xs break-words text-muted-foreground lg:hidden">{footer}</p>
           ) : null}
         </main>
       </div>

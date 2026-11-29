@@ -16,11 +16,14 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /** Mark + wordmark. The wordmark is the name set in the heading font. */
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, name, markSrc }: { className?: string; name?: string | null; markSrc?: string | null }) {
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-2.5", className)}>
-      <LogoMark />
-      <span className="truncate font-heading text-[1.05rem] font-semibold tracking-[-0.02em]">{brand.name}</span>
+      {markSrc ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={markSrc} alt="" className="size-7 shrink-0 object-contain" />
+      ) : <LogoMark />}
+      <span className="truncate font-heading text-[1.05rem] font-semibold tracking-[-0.02em]">{name ?? brand.name}</span>
     </span>
   );
 }
