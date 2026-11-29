@@ -108,9 +108,16 @@ export function BrandingPreview({
             </div>
           ) : null}
           <Logo markSrc={markSrc} name={brandName} className="relative scale-90 origin-top-left" />
-          <p className="relative text-lg leading-tight font-semibold tracking-tight text-pretty">
-            {panelText || tScreen.markup("headline", { accent: (chunks) => chunks })}
-          </p>
+          <div className="relative">
+            <p className="text-lg leading-tight font-semibold tracking-tight text-pretty">
+              {panelText || tScreen.markup("headline", { accent: (chunks) => chunks })}
+            </p>
+            {!panelText && (
+              <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
+                {tScreen("subhead", { name: brandName ?? brand.name })}
+              </p>
+            )}
+          </div>
           <p className="relative break-words text-[10px] text-muted-foreground">{brandFooter ?? tScreen("footer", { name: brand.name })}</p>
         </div>
         <div className="flex items-center p-4" data-app-brand={accent ? "accent" : "plain"} style={vars}>

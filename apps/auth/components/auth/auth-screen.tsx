@@ -104,7 +104,7 @@ export async function AuthScreen({
                   accent: (chunks) => <span className="text-serif-accent text-brass">{chunks}</span>,
                 })}
               </h1>
-              <p className="mt-5 max-w-[19rem] leading-relaxed text-muted-foreground">{t("subhead", { name: brand.name })}</p>
+              <p className="mt-5 max-w-[19rem] leading-relaxed text-muted-foreground">{t("subhead", { name: branding?.brandName ?? brand.name })}</p>
               {ecosystem.length ? (
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {ecosystem.map((name) => (

@@ -16,8 +16,8 @@ import { authClient } from "@/lib/auth-client"
 import { useAuthErrorMessage, type AuthClientError } from "@/lib/auth-error-message"
 
 type Binding = { ticket: string; nickname?: string; avatar?: string; retry: string }
-type SignInProps = { callbackURL: string; onTwoFactor: () => void; appContext?: string; binding?: never }
-type BindingProps = { binding: Binding; callbackURL?: never; onTwoFactor?: never; appContext?: never }
+type SignInProps = { title: string; callbackURL: string; onTwoFactor: () => void; appContext?: string; binding?: never }
+type BindingProps = { title?: never; binding: Binding; callbackURL?: never; onTwoFactor?: never; appContext?: never }
 
 async function bindingRequest(endpoint: "send-code" | "complete", body: Record<string, string>, headers?: HeadersInit) {
   const requestHeaders = new Headers(headers)
@@ -28,7 +28,7 @@ async function bindingRequest(endpoint: "send-code" | "complete", body: Record<s
   return { response, data, error }
 }
 
-export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appContext, binding }:
+export function SmsCodeSignIn({ title, callbackURL, captcha: config, onTwoFactor, appContext, binding }:
   { captcha: CaptchaConfig | null } & (SignInProps | BindingProps)
 ) {
   const t = useTranslations("auth.smsCode")
@@ -136,7 +136,7 @@ export function SmsCodeSignIn({ callbackURL, captcha: config, onTwoFactor, appCo
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{binding ? tw("title") : t("title")}</CardTitle>
+        <CardTitle>{binding ? tw("title") : title}</CardTitle>
         <CardDescription>{binding ? tw("description") : t("description")}</CardDescription>
         {binding && (binding.avatar || binding.nickname) && (
           <div className="flex items-center gap-3 pt-2 text-sm font-medium">

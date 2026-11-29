@@ -50,6 +50,10 @@ test("brand overrides round-trip independently and only appear in this applicati
   async function assertSide(name: string, footer: string, hasMark: boolean) {
     await expect(side.getByText(name, { exact: true })).toBeVisible();
     await expect(side.getByText(footer, { exact: true })).toBeVisible();
+    const subhead = new URL(page.url()).pathname.startsWith("/cn/")
+      ? `登录一次，即可访问与 ${name} 关联的所有应用。`
+      : `Sign in once and reach every app connected to ${name}.`;
+    await expect(side.getByText(subhead)).toBeVisible();
     await expect(side.locator('img[src*="/mark?"]')).toHaveCount(hasMark ? 1 : 0);
   }
   const defaultFooter = "Secured by Ostiary.";
@@ -75,6 +79,7 @@ test("brand overrides round-trip independently and only appear in this applicati
   await open();
   await expect(nameField).toHaveValue("Library ID");
   await nameField.fill("");
+  await expect(preview.getByText("Sign in once and reach every app connected to Ostiary.")).toBeVisible();
   await footerField.fill("Library account services");
   await save();
   await page.reload();
@@ -93,7 +98,8 @@ test("brand overrides round-trip independently and only appear in this applicati
   await footerField.fill("Library account services");
   for (const scheme of ["Light", "Dark"]) {
     await dialog.getByRole("button", { name: scheme, exact: true }).click();
-    await expect(preview.getByText("Library ID")).toBeVisible();
+    await expect(preview.getByText("Library ID", { exact: true })).toBeVisible();
+    await expect(preview.getByText("Sign in once and reach every app connected to Library ID.")).toBeVisible();
     await expect(preview.getByText("Library account services")).toBeVisible();
     await expect(preview.locator('img[src^="blob:"]')).toBeVisible();
     await expect(preview.locator(".bg-card")).toHaveCSS("background-color", scheme === "Light" ? "rgb(255, 255, 255)" : "rgb(20, 19, 17)");

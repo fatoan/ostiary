@@ -123,6 +123,7 @@ export function LoginForm({
   const [passkeySubmitting, setPasskeySubmitting] = useState(false);
   const { lastUsedMethod, lastUsedHint } = useLastUsedMethod(methods, socialProviders);
   const { showSso, buttonLabels } = loginDisplay;
+  const smsLabel = buttonLabels.sms || t("smsCode");
   const [needsVerification, setNeedsVerification] = useState(false);
   const [mode, setMode] = useState<"choices" | "code" | "sms">(
     smsEnabled && searchParams.get("method") === "sms" ? "sms" : methods.password ? "choices" : smsEnabled ? "sms" : methods.emailOtp ? "code" : "choices",
@@ -236,7 +237,7 @@ export function LoginForm({
     return (
       <div className={cn("flex flex-col gap-6", className)} {...props}>
         {mode === "sms" ? (
-          <SmsCodeSignIn callbackURL={appLink?.resumePath ?? callbackURL} captcha={captchaConfig}
+          <SmsCodeSignIn title={smsLabel} callbackURL={appLink?.resumePath ?? callbackURL} captcha={captchaConfig}
             appContext={appLink?.token} onTwoFactor={() => continueToTwoFactor(locale, appLink?.resumePath)} />
         ) : (
           <EmailCodeSignIn defaultEmail={typedEmail} callbackURL={callbackURL} captcha={captchaConfig}
@@ -351,7 +352,7 @@ export function LoginForm({
                 </Button>}
                 {smsEnabled && <Button type="button" variant="outline" className="mt-2 w-full max-w-full sm:w-auto"
                   disabled={isSubmitting || passkeySubmitting} onClick={() => setMode("sms")}>
-                  <span className="truncate">{buttonLabels.sms || t("smsCode")}</span>
+                  <span className="truncate">{smsLabel}</span>
                 </Button>}
                 {wechatPhone}
                 <SocialSignInButtons
