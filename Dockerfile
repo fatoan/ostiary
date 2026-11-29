@@ -1,15 +1,16 @@
 # syntax=docker/dockerfile:1
 #
-# Ostiary images: one target per app, plus the migration job. docker-compose.yml builds all
-# three; https://www.ostiary.dev/docs/self-hosting explains the variables.
+# Ostiary production images: two Next.js standalone apps (`auth` and `admin`), plus the
+# `migrate` target. `auth` also bundles the standalone migration script (`scripts/migrate.mjs`)
+# and SQL migrations so deployments using prebuilt GHCR images run migrations without a third image.
 #
 #   docker build --target auth    -t ostiary-auth .
 #   docker build --target admin   -t ostiary-admin .
 #   docker build --target migrate -t ostiary-migrate .
 #
-# The browser-side URLs (NEXT_PUBLIC_*) and CAPTCHA_PROVIDER are read when the apps are built,
-# so they are build arguments: build the images for your own domains. Everything else (database,
-# secret, email, AUTH_APP_URL, ...) is read when the container starts.
+# Prebuilt images work with any runtime AUTH_APP_URL / ADMIN_APP_URL: leaving NEXT_PUBLIC_*
+# empty keeps browser auth calls same-origin and reads ADMIN_APP_URL from the server at runtime.
+# Only pass CAPTCHA_PROVIDER as a build argument if you want its hosts in the static fallback CSP.
 
 ARG NODE_VERSION=22
 
@@ -33,10 +34,10 @@ RUN --mount=type=cache,id=ostiary-pnpm-store,target=/pnpm-store \
 FROM deps AS source
 COPY . .
 
-# The apps' build: a standalone server each (next.config: NEXT_OUTPUT=standalone).
+# Build both apps as standalone Next.js servers (next.config: NEXT_OUTPUT=standalone).
 FROM source AS build-base
-ARG NEXT_PUBLIC_APP_URL=http://localhost:3000
-ARG NEXT_PUBLIC_ADMIN_APP_URL=http://localhost:3001
+ARG NEXT_PUBLIC_APP_URL=
+ARG NEXT_PUBLIC_ADMIN_APP_URL=
 ARG CAPTCHA_PROVIDER=
 ENV NEXT_OUTPUT=standalone \
     NODE_ENV=production \
@@ -48,9 +49,9 @@ ENV NEXT_OUTPUT=standalone \
 RUN printf '%s\n' \
       "DATABASE_URL=postgresql://build:build@localhost:5432/build" \
       "BETTER_AUTH_SECRET=build-time-placeholder-0123456789abcdef" \
-      "BETTER_AUTH_URL=${NEXT_PUBLIC_APP_URL}" \
-      "AUTH_APP_URL=${NEXT_PUBLIC_APP_URL}" \
-      "ADMIN_APP_URL=${NEXT_PUBLIC_ADMIN_APP_URL}" \
+      "BETTER_AUTH_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}" \
+      "AUTH_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}" \
+      "ADMIN_APP_URL=${NEXT_PUBLIC_ADMIN_APP_URL:-http://localhost:3001}" \
       "RESEND_API_KEY=build-placeholder" \
       "RESEND_FROM='Ostiary <build@example.invalid>'" \
       > /tmp/build.env
@@ -61,7 +62,8 @@ RUN set -a && . /tmp/build.env && set +a && pnpm --filter @ostiary/auth build
 FROM build-base AS build-admin
 RUN set -a && . /tmp/build.env && set +a && pnpm --filter @ostiary/admin build
 
-# Runtime base: only the traced server files, no package manager, not running as root.
+# Runtime base: only the traced server files, no package manager, non-root execution,
+# and bundled project + font licenses (MIT + SIL OFL).
 FROM node:${NODE_VERSION}-alpine AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
@@ -74,6 +76,8 @@ FROM runtime AS auth
 COPY --from=build-auth --chown=node:node /repo/apps/auth/.next/standalone ./
 COPY --from=build-auth --chown=node:node /repo/apps/auth/.next/static ./apps/auth/.next/static
 COPY --from=build-auth --chown=node:node /repo/apps/auth/public ./apps/auth/public
+COPY --from=source --chown=node:node /repo/packages/core/src/db/migrations ./migrations
+COPY --from=source --chown=node:node /repo/packages/core/src/db/migrate-standalone.mjs ./scripts/migrate.mjs
 USER node
 ENV PORT=3000
 EXPOSE 3000
@@ -92,9 +96,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD wget -q -O /dev/null http://127.0.0.1:3001/api/health || exit 1
 CMD ["node", "apps/admin/server.js"]
 
-# Applies the database migrations and registers the OAuth resources, then exits. Run it before
-# starting (or upgrading) the apps: docker-compose.yml does.
-FROM source AS migrate
-WORKDIR /repo/packages/core
-USER node
-CMD ["sh", "-c", "node_modules/.bin/drizzle-kit migrate && node_modules/.bin/tsx src/db/seed-resources.ts"]
+# One-shot migration target: applies SQL migrations (recording versions in
+# drizzle.__drizzle_migrations) and idempotently seeds oauth_resource, then exits.
+FROM auth AS migrate
+HEALTHCHECK NONE
+CMD ["node", "scripts/migrate.mjs"]

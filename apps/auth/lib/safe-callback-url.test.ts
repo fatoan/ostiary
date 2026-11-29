@@ -45,4 +45,16 @@ describe("safeCallbackURL", () => {
     expect(safeCallbackURL("https://auth.example.com/en/dashboard", "/fallback")).toMatch(/\/en\/dashboard$/);
     expect(safeCallbackURL("https://evil.example.com/", "/fallback")).toBe("/fallback");
   });
+
+  it("allows runtime admin origins when NEXT_PUBLIC URLs are unset", () => {
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "");
+    vi.stubEnv("NEXT_PUBLIC_ADMIN_APP_URL", "");
+    vi.stubGlobal("window", { location: { origin: "https://auth.prod.example" } });
+    expect(
+      safeCallbackURL("https://admin.prod.example/en/users", "/fallback", ["https://admin.prod.example"]),
+    ).toBe("https://admin.prod.example/en/users");
+    expect(
+      safeCallbackURL("https://evil.example.com/", "/fallback", ["https://admin.prod.example"]),
+    ).toBe("/fallback");
+  });
 });

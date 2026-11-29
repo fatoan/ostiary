@@ -83,6 +83,7 @@ export function DashboardShell({
   children,
   user,
   isAdmin,
+  adminAppUrl = null,
   showOrganizations,
   showApiKeys,
   impersonation,
@@ -90,6 +91,7 @@ export function DashboardShell({
   children: React.ReactNode;
   user: { id: string; name: string; email: string };
   isAdmin: boolean;
+  adminAppUrl?: string | null;
   /** False when the user is only in the default Public workspace. */
   showOrganizations: boolean;
   /** True while API keys are allowed, or the user still has some. */
@@ -144,7 +146,7 @@ export function DashboardShell({
             <Logo />
           </Link>
 
-          <AccountMenu user={user} isAdmin={isAdmin} multiAccount={!impersonation} />
+          <AccountMenu user={user} isAdmin={isAdmin} adminAppUrl={adminAppUrl} multiAccount={!impersonation} />
         </div>
 
         <nav

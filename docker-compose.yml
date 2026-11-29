@@ -1,14 +1,17 @@
-# Ostiary on one machine: Postgres, the migrations, the auth app, the admin console and the
-# daily housekeeping job. See https://www.ostiary.dev/docs/self-hosting.
+# Ostiary production stack: PostgreSQL, automatic one-shot migrations, auth app, admin console,
+# and daily housekeeping cron. See docs/docker-self-hosting.md for reverse proxy, HTTPS, and IP
+# header setup.
 #
-#   cp .env.docker.example .env   # then fill it in
+#   cp .env.example .env       # fill in URLs, secrets, and email settings
 #   docker compose up -d --build
 #
-# Put a reverse proxy with TLS in front of ports 3000 (auth) and 3001 (admin), and set the
-# URLs in .env to the public https addresses.
+# To deploy prebuilt GHCR images instead of building locally, set OSTIARY_AUTH_IMAGE and
+# OSTIARY_ADMIN_IMAGE in .env and run:
+#
+#   docker compose up -d --no-build
 
 x-app-env: &app-env
-  DATABASE_URL: postgresql://ostiary:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/ostiary
+  DATABASE_URL: postgresql://${POSTGRES_USER:-ostiary}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-ostiary}
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
   BETTER_AUTH_URL: ${AUTH_APP_URL:?set AUTH_APP_URL in .env}
   AUTH_APP_URL: ${AUTH_APP_URL}
@@ -22,22 +25,27 @@ x-app-env: &app-env
   REQUIRE_ADMIN_2FA: ${REQUIRE_ADMIN_2FA:-true}
   EMAIL_DEDUP: ${EMAIL_DEDUP:-}
   CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET in .env}
-  # Where the client IP comes from: the header your reverse proxy sets (https://www.ostiary.dev/docs/self-hosting).
+  # Client IP behind a reverse proxy (set one of these; see docs/docker-self-hosting.md).
   IP_ADDRESS_HEADERS: ${IP_ADDRESS_HEADERS:-}
   TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+  RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-}
+  OPENAPI_SCHEMA_ENABLED: ${OPENAPI_SCHEMA_ENABLED:-}
   CAPTCHA_PROVIDER: ${CAPTCHA_PROVIDER:-}
   CAPTCHA_SITE_KEY: ${CAPTCHA_SITE_KEY:-}
   CAPTCHA_SECRET_KEY: ${CAPTCHA_SECRET_KEY:-}
   OAUTH_API_SCOPES: ${OAUTH_API_SCOPES:-}
   OAUTH_API_AUDIENCES: ${OAUTH_API_AUDIENCES:-}
   API_KEY_PREFIX: ${API_KEY_PREFIX:-}
-  # Other variables from https://www.ostiary.dev/docs/configuration (GITHUB_CLIENT_ID, SCIM_TOKEN_SECRET, ...): add
-  # them here as `NAME: ${NAME}` and set them in .env.
+  PAIRWISE_SECRET: ${PAIRWISE_SECRET:-}
+  SCIM_TOKEN_SECRET: ${SCIM_TOKEN_SECRET:-}
+  AUTH_EVENT_RETENTION_DAYS: ${AUTH_EVENT_RETENTION_DAYS:-}
+  GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+  GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
 
-# The browser-side URLs and the captcha provider are built into the apps.
+# Prebuilt images are domain-agnostic by default; leave NEXT_PUBLIC_* empty unless overriding.
 x-build-args: &build-args
-  NEXT_PUBLIC_APP_URL: ${AUTH_APP_URL}
-  NEXT_PUBLIC_ADMIN_APP_URL: ${ADMIN_APP_URL}
+  NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-}
+  NEXT_PUBLIC_ADMIN_APP_URL: ${NEXT_PUBLIC_ADMIN_APP_URL:-}
   CAPTCHA_PROVIDER: ${CAPTCHA_PROVIDER:-}
 
 services:
@@ -45,40 +53,49 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ostiary
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ostiary
+      POSTGRES_USER: ${POSTGRES_USER:-ostiary}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-ostiary}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ostiary -d ostiary"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ostiary} -d ${POSTGRES_DB:-ostiary}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  # Runs once per `docker compose up`: applies new migrations, registers the OAuth resources
-  # (APIs) from the environment, then exits.
+  # Runs once per `docker compose up`: applies pending SQL migrations (idempotent, advisory-locked)
+  # and registers OAuth resources before auth/admin start. Any failure exits non-zero and blocks
+  # auth/admin from starting. Uses the same auth image so prebuilt GHCR deployments need no extra image.
   migrate:
-    build: { context: ., target: migrate }
+    image: ${OSTIARY_AUTH_IMAGE:-ostiary-auth:local}
+    build: { context: ., target: auth, args: *build-args }
+    command: ["node", "scripts/migrate.mjs"]
+    healthcheck:
+      disable: true
     environment: *app-env
     depends_on:
       db: { condition: service_healthy }
     restart: "no"
 
   auth:
+    image: ${OSTIARY_AUTH_IMAGE:-ostiary-auth:local}
     build: { context: ., target: auth, args: *build-args }
     restart: unless-stopped
     environment: *app-env
     ports: ["${AUTH_PORT:-3000}:3000"]
     depends_on:
+      db: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
 
   admin:
+    image: ${OSTIARY_ADMIN_IMAGE:-ostiary-admin:local}
     build: { context: ., target: admin, args: *build-args }
     restart: unless-stopped
     environment: *app-env
     ports: ["${ADMIN_PORT:-3001}:3001"]
     depends_on:
+      db: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
 
   # Daily housekeeping (webhook retries, retention), at 04:00 UTC like apps/auth/vercel.json.
@@ -86,7 +103,7 @@ services:
     image: alpine:3.22
     restart: unless-stopped
     environment:
-      CRON_SECRET: ${CRON_SECRET}
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET in .env}
     command:
       - sh
       - -c

@@ -48,10 +48,12 @@ function AccountRow({ account, active }: { account: Pick<DeviceAccount, "name" |
 export function AccountMenu({
   user,
   isAdmin,
+  adminAppUrl = null,
   multiAccount = true,
 }: {
   user: { id: string; name: string; email: string };
   isAdmin: boolean;
+  adminAppUrl?: string | null;
   /** Off while impersonating: the impersonated session is not one of the person's accounts. */
   multiAccount?: boolean;
 }) {
@@ -137,7 +139,7 @@ export function AccountMenu({
         <DropdownMenuSeparator />
         {isAdmin ? (
           <DropdownMenuItem asChild>
-            <a href={process.env.NEXT_PUBLIC_ADMIN_APP_URL ?? "/"}>{t("nav.admin")}</a>
+            <a href={adminAppUrl || process.env.NEXT_PUBLIC_ADMIN_APP_URL || "/"}>{t("nav.admin")}</a>
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuItem asChild>

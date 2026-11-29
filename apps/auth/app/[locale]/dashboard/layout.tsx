@@ -62,6 +62,7 @@ export default async function DashboardLayout({
         email: displayEmail(sessionUser.email),
       }}
       isAdmin={isAdmin}
+      adminAppUrl={env.ADMIN_APP_URL ?? null}
       showOrganizations={hasOrganizations}
       showApiKeys={showApiKeys}
       impersonation={

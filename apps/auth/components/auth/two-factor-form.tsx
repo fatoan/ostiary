@@ -28,13 +28,16 @@ type Method = "totp" | "backup";
  */
 export function TwoFactorForm({
   className,
+  adminAppUrl = null,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & {
+  adminAppUrl?: string | null;
+}) {
   const t = useTranslations("auth.twoFactor");
   const errorMessage = useAuthErrorMessage();
   const locale = useLocale();
   const searchParams = useSearchParams();
-  const callbackURL = safeCallbackURL(searchParams.get("callbackURL"), `/${locale}`);
+  const callbackURL = safeCallbackURL(searchParams.get("callbackURL"), `/${locale}`, [adminAppUrl]);
   const loginHref = `/${locale}/login${searchParams.size ? `?${searchParams.toString()}` : ""}`;
 
   const [method, setMethod] = useState<Method>("totp");

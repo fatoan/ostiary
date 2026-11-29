@@ -113,14 +113,14 @@ Two ways: Vercel with a Neon database (below), or your own server with Docker ([
 
 ### Self-host with Docker
 
-`docker-compose.yml` runs Postgres, the migrations, both apps and the daily housekeeping job on your own server:
+`docker-compose.yml` runs Postgres, automatic one-shot migrations, both apps (`auth` and `admin`), and the daily housekeeping job on your own server:
 
 ```bash
-cp .env.docker.example .env   # fill in the URLs, secrets and Resend key
+cp .env.example .env          # fill in the URLs, secrets and Resend key
 docker compose up -d --build
 ```
 
-Put a reverse proxy with TLS in front of ports 3000 (auth) and 3001 (admin). [Self-hosting](https://www.ostiary.dev/docs/self-hosting) covers the proxy, the client IP header, backups and upgrades.
+Put a reverse proxy with TLS in front of ports 3000 (auth) and 3001 (admin), and configure `IP_ADDRESS_HEADERS` or `TRUSTED_PROXIES`. See [docs/docker-self-hosting.md](docs/docker-self-hosting.md) and [Self-hosting](https://www.ostiary.dev/docs/self-hosting) for prebuilt GHCR images, reverse proxy examples, client IP headers, backups and upgrades.
 
 ## Connect an app
 

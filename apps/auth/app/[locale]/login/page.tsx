@@ -48,6 +48,7 @@ export default async function Page({
           wechatPhoneEnabled={!admin && Boolean(wechatPhone) && app?.wechatPhoneSignIn !== false}
           loginDisplay={loginDisplay}
           admin={admin}
+          adminAppUrl={env.ADMIN_APP_URL ?? null}
         />
       </Suspense>
     </AuthScreen>

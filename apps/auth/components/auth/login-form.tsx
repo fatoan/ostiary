@@ -91,6 +91,7 @@ export function LoginForm({
   wechatPhoneEnabled,
   loginDisplay,
   admin,
+  adminAppUrl = null,
   ...props
 }: React.ComponentProps<"div"> & {
   socialProviders?: SocialProviderOption[]
@@ -103,6 +104,7 @@ export function LoginForm({
   wechatPhoneEnabled: boolean
   loginDisplay: LoginDisplaySettings
   admin: boolean
+  adminAppUrl?: string | null
 }) {
   const t = useTranslations("auth.login")
   const tw = useTranslations("auth.wechatPhone")
@@ -110,7 +112,7 @@ export function LoginForm({
   const tSso = useTranslations("sso");
   const locale = useLocale()
   const searchParams = useSearchParams()
-  const callbackURL = safeCallbackURL(searchParams.get("callbackURL"), `/${locale}`)
+  const callbackURL = safeCallbackURL(searchParams.get("callbackURL"), `/${locale}`, [adminAppUrl])
   const showPostRegisterHint = searchParams.get("registered") === "1"
   // Signing in one more account (account menu, select-account page): the others stay signed in.
   const addingAccount = searchParams.get("addAccount") === "1"
