@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "साइन-इन प्रदाता",
         "description": "लोगों को Google, Apple, Microsoft और 30 से अधिक अन्य खातों से {name} में साइन इन करने दें।",
+        "loginDisplay": {
+          "title": "साइन-इन पेज का प्रदर्शन",
+          "description": "सामान्य साइन-इन पेज पर SSO लिंक और बटन के लेबल सेट करें। SSO से साइन इन करने का सीधा लिंक उपलब्ध रहेगा।",
+          "showSso": "SSO साइन-इन लिंक दिखाएँ",
+          "buttonLabels": "बटन के लेबल",
+          "buttonLabelsHint": "साइन-इन पेज की भाषा में मौजूदा टेक्स्ट इस्तेमाल करने के लिए फ़ील्ड खाली छोड़ें।"
+        },
         "panel": {
           "copyCallback": "कॉलबैक URL कॉपी करें",
           "authAppFallback": "साइन-इन ऐप का पता",

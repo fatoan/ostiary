@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Sign-in providers",
         "description": "Let people sign in to {name} with Google, Apple, Microsoft and 30+ other accounts.",
+        "loginDisplay": {
+          "title": "Sign-in page display",
+          "description": "Set the SSO link and button labels on the regular sign-in page. The direct SSO sign-in URL remains available.",
+          "showSso": "Show SSO sign-in link",
+          "buttonLabels": "Button labels",
+          "buttonLabelsHint": "Leave a field blank to use the existing text in the sign-in page’s language."
+        },
         "panel": {
           "copyCallback": "Copy the callback URL",
           "authAppFallback": "the sign-in app's address",

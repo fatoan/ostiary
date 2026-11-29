@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Inloggningsleverantörer",
         "description": "Låt användare logga in på {name} med Google, Apple, Microsoft och över 30 andra konton.",
+        "loginDisplay": {
+          "title": "Visning av inloggningssidan",
+          "description": "Ställ in SSO-länken och knapptexterna på den vanliga inloggningssidan. Direktlänken för SSO-inloggning är fortfarande tillgänglig.",
+          "showSso": "Visa länk till SSO-inloggning",
+          "buttonLabels": "Knapptexter",
+          "buttonLabelsHint": "Lämna fältet tomt för att använda den vanliga texten på inloggningssidans språk."
+        },
         "panel": {
           "copyCallback": "Kopiera callback-URL:en",
           "authAppFallback": "inloggningsappens adress",

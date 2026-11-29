@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Proveedores de inicio de sesión",
         "description": "Permite iniciar sesión en {name} con Google, Apple, Microsoft y más de 30 cuentas más.",
+        "loginDisplay": {
+          "title": "Apariencia de la página de inicio de sesión",
+          "description": "Configura el enlace de SSO y los textos de los botones de la página de inicio de sesión habitual. El enlace directo de SSO sigue disponible.",
+          "showSso": "Mostrar el enlace de inicio de sesión con SSO",
+          "buttonLabels": "Textos de los botones",
+          "buttonLabelsHint": "Deja un campo vacío para usar el texto habitual en el idioma de la página de inicio de sesión."
+        },
         "panel": {
           "copyCallback": "Copiar la URL de callback",
           "authAppFallback": "la dirección de la aplicación de inicio de sesión",

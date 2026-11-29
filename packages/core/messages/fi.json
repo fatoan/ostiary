@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Kirjautumispalvelut",
         "description": "Anna käyttäjien kirjautua palveluun {name} Google-, Apple-, Microsoft- ja yli 30 muulla tilillä.",
+        "loginDisplay": {
+          "title": "Kirjautumissivun ulkoasu",
+          "description": "Määritä tavallisen kirjautumissivun SSO-linkki ja painiketekstit. Suora SSO-kirjautumislinkki pysyy käytettävissä.",
+          "showSso": "Näytä SSO-kirjautumislinkki",
+          "buttonLabels": "Painiketekstit",
+          "buttonLabelsHint": "Jätä kenttä tyhjäksi, jos haluat käyttää aiempaa tekstiä kirjautumissivun kielellä."
+        },
         "panel": {
           "copyCallback": "Kopioi paluuosoite (callback URL)",
           "authAppFallback": "kirjautumissovelluksen osoite",

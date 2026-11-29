@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Fournisseurs de connexion",
         "description": "Permettez la connexion à {name} avec Google, Apple, Microsoft et plus de 30 autres comptes.",
+        "loginDisplay": {
+          "title": "Affichage de la page de connexion",
+          "description": "Réglez le lien SSO et les libellés des boutons sur la page de connexion habituelle. Le lien direct de connexion SSO reste disponible.",
+          "showSso": "Afficher le lien de connexion SSO",
+          "buttonLabels": "Libellés des boutons",
+          "buttonLabelsHint": "Laissez un champ vide pour utiliser le texte habituel dans la langue de la page de connexion."
+        },
         "panel": {
           "copyCallback": "Copier l’URL de rappel",
           "authAppFallback": "l’adresse de l’application de connexion",

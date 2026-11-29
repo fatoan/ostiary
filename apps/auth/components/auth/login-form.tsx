@@ -31,6 +31,7 @@ import { authClient } from "@/lib/auth-client"
 import { ResendVerification } from "@/components/auth/resend-verification"
 import { SmsCodeSignIn } from "@/components/auth/sms-code-sign-in"
 import { ADMIN_CALLBACK_HEADER, type SignInMethods } from "@ostiary/core/lib/sign-in-method-options"
+import type { LoginDisplaySettings } from "@ostiary/core/lib/login-display-options"
 import { EmailCodeSignIn } from "@/components/auth/email-code-sign-in"
 import { useCaptcha } from "@/components/auth/captcha"
 import type { CaptchaConfig } from "@ostiary/core/lib/captcha-providers"
@@ -88,6 +89,7 @@ export function LoginForm({
   methods,
   smsEnabled,
   wechatPhoneEnabled,
+  loginDisplay,
   admin,
   ...props
 }: React.ComponentProps<"div"> & {
@@ -99,6 +101,7 @@ export function LoginForm({
   methods: SignInMethods
   smsEnabled: boolean
   wechatPhoneEnabled: boolean
+  loginDisplay: LoginDisplaySettings
   admin: boolean
 }) {
   const t = useTranslations("auth.login")
@@ -118,7 +121,8 @@ export function LoginForm({
   const [password, setPassword] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [passkeySubmitting, setPasskeySubmitting] = useState(false);
-  const { lastUsedMethod, lastUsedHint } = useLastUsedMethod(socialProviders);
+  const { lastUsedMethod, lastUsedHint } = useLastUsedMethod(methods, socialProviders);
+  const { showSso, buttonLabels } = loginDisplay;
   const [needsVerification, setNeedsVerification] = useState(false);
   const [mode, setMode] = useState<"choices" | "code" | "sms">(
     smsEnabled && searchParams.get("method") === "sms" ? "sms" : methods.password ? "choices" : smsEnabled ? "sms" : methods.emailOtp ? "code" : "choices",
@@ -217,7 +221,10 @@ export function LoginForm({
   const wechatPhone = <>
     {wechatPhoneEnabled && (
       <Button asChild variant="outline" className="w-full">
-        <a href={`/api/auth/wechat-phone/start?${wechatQuery}`}><QrCode aria-hidden />{tw("name")}</a>
+        <a href={`/api/auth/wechat-phone/start?${wechatQuery}`}>
+          <QrCode aria-hidden />
+          <span className="truncate">{buttonLabels.wechatPhone || tw("name")}</span>
+        </a>
       </Button>
     )}
     {searchParams.get("wechatPhoneError") === "callback_failed" && (
@@ -260,7 +267,9 @@ export function LoginForm({
       <Card>
         <CardHeader>
           <CardTitle>{t("title")}</CardTitle>
-          <CardDescription>{addingAccount ? t("addAccountDescription") : t("description")}</CardDescription>
+          {addingAccount || methods.password ? (
+            <CardDescription>{addingAccount ? t("addAccountDescription") : t("description")}</CardDescription>
+          ) : null}
           {lastUsedHint ? (
             <p className="text-xs text-muted-foreground" role="note">
               {lastUsedHint}
@@ -340,14 +349,17 @@ export function LoginForm({
                   {t("emailCode")}
                   {lastUsedMethod === "email-otp" ? <LastUsedBadge spaced /> : null}
                 </Button>}
-                {smsEnabled && <Button type="button" variant="outline" className="mt-2 w-full sm:w-auto"
-                  disabled={isSubmitting || passkeySubmitting} onClick={() => setMode("sms")}>{t("smsCode")}</Button>}
+                {smsEnabled && <Button type="button" variant="outline" className="mt-2 w-full max-w-full sm:w-auto"
+                  disabled={isSubmitting || passkeySubmitting} onClick={() => setMode("sms")}>
+                  <span className="truncate">{buttonLabels.sms || t("smsCode")}</span>
+                </Button>}
                 {wechatPhone}
                 <SocialSignInButtons
                   providers={socialProviders}
                   callbackURL={callbackURL}
                   newUserCallbackURL={appLink?.resumePath}
                   lastUsedMethod={lastUsedMethod}
+                  buttonLabels={{ wechat: buttonLabels.wechat }}
                   disabled={isSubmitting || passkeySubmitting}
                 />
                 {/* Not when adding an account: someone is already signed in here. */}
@@ -366,11 +378,13 @@ export function LoginForm({
               </Field>
             </FieldGroup>
           </form>
-          <p className="text-center text-sm text-muted-foreground">
-            <Link href="/sso" className="underline-offset-4 hover:underline">
-              {tSso("signInLink")}
-            </Link>
-          </p>
+          {showSso && (
+            <p className="text-center text-sm text-muted-foreground">
+              <Link href="/sso" className="wrap-anywhere underline-offset-4 hover:underline">
+                {buttonLabels.sso || tSso("signInLink")}
+              </Link>
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

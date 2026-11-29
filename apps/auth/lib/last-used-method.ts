@@ -4,22 +4,19 @@ import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
 import type { SocialProviderOption } from "@ostiary/core/lib/social-provider-meta";
+import type { SignInMethods } from "@ostiary/core/lib/sign-in-method-options";
 import { authClient } from "@/lib/auth-client";
 
-/** The hint for a built-in sign-in method; null for other methods. */
-function lastUsedHintKey(method: string) {
-  switch (method) {
-    case "email":
-      return "lastUsedHintEmail";
-    case "username":
-      return "lastUsedHintUsername";
-    case "passkey":
-      return "lastUsedHintPasskey";
-    case "email-otp":
-      return "lastUsedHintEmailCode";
-    default:
-      return null;
-  }
+/** The hint and the setting that makes each built-in method available. */
+const builtInHints = {
+  email: { setting: "password", key: "lastUsedHintEmail" },
+  username: { setting: "password", key: "lastUsedHintUsername" },
+  passkey: { setting: "passkey", key: "lastUsedHintPasskey" },
+  "email-otp": { setting: "emailOtp", key: "lastUsedHintEmailCode" },
+} as const;
+
+function builtInHint(method: string) {
+  return Object.hasOwn(builtInHints, method) ? builtInHints[method as keyof typeof builtInHints] : null;
 }
 
 /** The cookie does not change while the login page is open. */
@@ -40,11 +37,10 @@ function decodeMethod(raw: string): string {
 }
 
 /**
- * The sign-in method this browser used last (Better Auth's last-login-method cookie) and the
- * hint that names it: a built-in method in words, a social provider by its name. A method the
- * login page has no wording for gets no hint, rather than its id turned into English words.
+ * The sign-in method this browser used last (Better Auth's last-login-method cookie),
+ * with a hint when that method is available and has wording on this page.
  */
-export function useLastUsedMethod(socialProviders: SocialProviderOption[]): {
+export function useLastUsedMethod(methods: SignInMethods, socialProviders: SocialProviderOption[]): {
   lastUsedMethod: string | null;
   lastUsedHint: string | null;
 } {
@@ -54,11 +50,15 @@ export function useLastUsedMethod(socialProviders: SocialProviderOption[]): {
   const lastUsedMethod = raw ? decodeMethod(raw) : null;
 
   if (!lastUsedMethod) return { lastUsedMethod, lastUsedHint: null };
-  const key = lastUsedHintKey(lastUsedMethod);
-  if (key) return { lastUsedMethod, lastUsedHint: t(key) };
+  const hint = builtInHint(lastUsedMethod);
+  if (hint) {
+    return methods[hint.setting]
+      ? { lastUsedMethod, lastUsedHint: t(hint.key) }
+      : { lastUsedMethod: null, lastUsedHint: null };
+  }
   const provider = socialProviders.find((p) => p.id === lastUsedMethod);
   return {
-    lastUsedMethod,
+    lastUsedMethod: provider?.id ?? null,
     lastUsedHint: provider ? t("lastUsedHintOther", { method: provider.name }) : null,
   };
 }

@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Oturum açma sağlayıcıları",
         "description": "Kullanıcıların {name} hesabına Google, Apple, Microsoft ve 30'dan fazla başka hesapla oturum açmasını sağlayın.",
+        "loginDisplay": {
+          "title": "Oturum açma sayfasının görünümü",
+          "description": "Standart oturum açma sayfasındaki SSO bağlantısını ve düğme metinlerini ayarlayın. Doğrudan SSO bağlantısı kullanılabilir durumda kalır.",
+          "showSso": "SSO oturum açma bağlantısını göster",
+          "buttonLabels": "Düğme metinleri",
+          "buttonLabelsHint": "Oturum açma sayfasının dilindeki mevcut metni kullanmak için alanı boş bırakın."
+        },
         "panel": {
           "copyCallback": "Geri çağırma URL'sini kopyala",
           "authAppFallback": "giriş uygulamasının adresi",

@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "サインインプロバイダー",
         "description": "Google、Apple、Microsoft など 30 以上のアカウントで {name} にサインインできるようにします。",
+        "loginDisplay": {
+          "title": "ログイン画面の表示",
+          "description": "通常のログイン画面に表示する SSO リンクとボタンの文言を設定します。SSO ログインへは引き続き直接アクセスできます。",
+          "showSso": "SSO ログインへのリンクを表示",
+          "buttonLabels": "ボタンの表示名",
+          "buttonLabelsHint": "空欄の場合は、ログイン画面の言語に応じた従来の文言が表示されます。"
+        },
         "panel": {
           "copyCallback": "コールバック URL をコピー",
           "authAppFallback": "サインインアプリのアドレス",

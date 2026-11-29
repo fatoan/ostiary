@@ -60,6 +60,7 @@ export function SocialSignInButtons({
   callbackURL,
   newUserCallbackURL,
   lastUsedMethod,
+  buttonLabels,
   disabled,
 }: {
   providers: SocialProviderOption[];
@@ -67,6 +68,7 @@ export function SocialSignInButtons({
   /** Where a new account lands; during an app's sign-in, the path that resumes it. */
   newUserCallbackURL?: string;
   lastUsedMethod?: string | null;
+  buttonLabels?: Partial<Record<SocialProviderOption["id"], string>>;
   disabled?: boolean;
 }) {
   const t = useTranslations("auth.social");
@@ -77,9 +79,9 @@ export function SocialSignInButtons({
   if (providers.length === 0) return null;
 
   const label = (provider: SocialProviderOption) =>
-    SOCIAL_PROVIDER_META[provider.id]?.button === "signIn"
+    buttonLabels?.[provider.id] || (SOCIAL_PROVIDER_META[provider.id]?.button === "signIn"
       ? t("signInWith", { provider: provider.name })
-      : t("continueWith", { provider: provider.name });
+      : t("continueWith", { provider: provider.name }));
 
   async function signIn(provider: SocialProviderOption) {
     setPending(provider.id);
@@ -187,7 +189,7 @@ export function SocialSignInButtons({
                   ) : (
                     <ProviderIcon provider={provider} className="size-4" />
                   )}
-                  <span className="truncate">{provider.name}</span>
+                  <span className="truncate">{buttonLabels?.[provider.id] || provider.name}</span>
                 </Button>
               </li>
             ))}

@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Provider di accesso",
         "description": "Consenti l’accesso a {name} con Google, Apple, Microsoft e oltre 30 altri account.",
+        "loginDisplay": {
+          "title": "Aspetto della pagina di accesso",
+          "description": "Imposta il link SSO e i testi dei pulsanti nella normale pagina di accesso. Il link diretto per accedere con SSO rimane disponibile.",
+          "showSso": "Mostra il link per accedere con SSO",
+          "buttonLabels": "Testi dei pulsanti",
+          "buttonLabelsHint": "Lascia un campo vuoto per usare il testo abituale nella lingua della pagina di accesso."
+        },
         "panel": {
           "copyCallback": "Copia l’URL di callback",
           "authAppFallback": "l’indirizzo dell’app di accesso",

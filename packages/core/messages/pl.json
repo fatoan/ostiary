@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Dostawcy logowania",
         "description": "Pozwól logować się do {name} kontem Google, Apple, Microsoft i ponad 30 innymi.",
+        "loginDisplay": {
+          "title": "Wygląd strony logowania",
+          "description": "Ustaw link SSO i etykiety przycisków na standardowej stronie logowania. Bezpośredni link do logowania przez SSO pozostaje dostępny.",
+          "showSso": "Pokaż link do logowania przez SSO",
+          "buttonLabels": "Etykiety przycisków",
+          "buttonLabelsHint": "Pozostaw pole puste, aby użyć dotychczasowego tekstu w języku strony logowania."
+        },
         "panel": {
           "copyCallback": "Kopiuj URL wywołania zwrotnego",
           "authAppFallback": "adres aplikacji logowania",

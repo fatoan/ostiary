@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/admin/common/page-header";
 import { AdminSignInProvidersPanel } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
-import { BuiltInSignInCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { BuiltInSignInCard, LoginDisplayCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { loadLoginDisplaySettings } from "@ostiary/core/lib/login-display";
 import { loadSignInMethods } from "@ostiary/core/lib/sign-in-methods";
 import { loadSmsProvider, loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
 import { loadWechatPhoneProviderAdminView } from "@ostiary/core/lib/wechat-phone-provider";
@@ -32,8 +33,9 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
   await requireAdminSession();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "admin.pages.signInProviders" });
-  const [methods, sms, smsRuntime, wechatPhone, providers, linked] = await Promise.all([
+  const [methods, loginDisplay, sms, smsRuntime, wechatPhone, providers, linked] = await Promise.all([
     loadSignInMethods(),
+    loadLoginDisplaySettings(),
     loadSmsProviderAdminView(),
     loadSmsProvider(),
     loadWechatPhoneProviderAdminView(),
@@ -48,6 +50,7 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description", { name: brand.name })} />
       <BuiltInSignInCard initial={methods} />
+      <LoginDisplayCard initial={loginDisplay} />
       <AdminSignInProvidersPanel
         sms={sms}
         smsAvailable={Boolean(smsRuntime)}

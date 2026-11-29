@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "登录提供商",
         "description": "让用户使用 Google、Apple、Microsoft 等 30 多种账号登录 {name}。",
+        "loginDisplay": {
+          "title": "登录页显示",
+          "description": "设置普通登录页的 SSO 入口和按钮文案。仍可通过直接链接访问 SSO 登录。",
+          "showSso": "显示 SSO 登录入口",
+          "buttonLabels": "按钮显示名称",
+          "buttonLabelsHint": "留空时使用登录页当前语言的原有文案。"
+        },
         "panel": {
           "copyCallback": "复制回调 URL",
           "authAppFallback": "登录应用的地址",

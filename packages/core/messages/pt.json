@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Provedores de login",
         "description": "Permita entrar no {name} com Google, Apple, Microsoft e mais de 30 outras contas.",
+        "loginDisplay": {
+          "title": "Apresentação da página de início de sessão",
+          "description": "Defina a ligação de SSO e os textos dos botões na página de início de sessão normal. A ligação direta para iniciar sessão com SSO continua disponível.",
+          "showSso": "Mostrar ligação para iniciar sessão com SSO",
+          "buttonLabels": "Textos dos botões",
+          "buttonLabelsHint": "Deixe um campo em branco para usar o texto habitual no idioma da página de início de sessão."
+        },
         "panel": {
           "copyCallback": "Copiar a URL de callback",
           "authAppFallback": "o endereço do app de login",

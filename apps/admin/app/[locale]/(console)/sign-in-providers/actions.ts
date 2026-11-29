@@ -21,6 +21,8 @@ import { normalizeChinaPhone } from "@ostiary/core/lib/phone";
 import { saveWechatPhoneProvider as persistWechatPhoneProvider } from "@ostiary/core/lib/sign-in-methods";
 import { wechatPhoneProviderInputSchema, type WechatPhoneProviderInput } from "@ostiary/core/lib/wechat-phone-provider";
 import type { ActionResult } from "@/lib/action-result";
+import { loginDisplayInputSchema, type LoginDisplaySettings } from "@ostiary/core/lib/login-display-options";
+import { saveLoginDisplaySettings } from "@ostiary/core/lib/login-display";
 
 /*
  * Social sign-in providers (Google, Apple, Microsoft...). Settings live in `social_provider`,
@@ -152,6 +154,14 @@ export async function saveMethods(methods: SignInMethods): Promise<ActionResult>
     const error = await saveSignInMethods(value, session.user.id);
     if (error) return settingsError(error);
     await audit({ action: "sign_in_methods.update", metadata: value });
+    return { ok: true };
+  });
+}
+
+export async function saveLoginDisplay(settings: LoginDisplaySettings): Promise<ActionResult> {
+  return adminAction(loginDisplayInputSchema, settings, async (value, { session, audit }) => {
+    await saveLoginDisplaySettings(value, session.user.id);
+    await audit({ action: "login_display.update", metadata: { showSso: value.showSso } });
     return { ok: true };
   });
 }

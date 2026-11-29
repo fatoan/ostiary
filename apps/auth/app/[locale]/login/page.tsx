@@ -2,6 +2,8 @@ import { AuthFormFallback } from "@/components/auth/auth-form-fallback";
 import { AuthScreen } from "@/components/auth/auth-screen";
 import { captchaConfig } from "@ostiary/core/lib/captcha";
 import { env } from "@ostiary/core/lib/env";
+import { currentLoginDisplaySettings } from "@ostiary/core/lib/login-display";
+import { DEFAULT_LOGIN_DISPLAY_SETTINGS } from "@ostiary/core/lib/login-display-options";
 import { isAdminCallback } from "@ostiary/core/lib/sign-in-method-options";
 import { currentSignInMethods } from "@ostiary/core/lib/sign-in-methods";
 import { currentSmsProvider } from "@ostiary/core/lib/sms-provider";
@@ -28,7 +30,10 @@ export default async function Page({
   const [app, providers, methods, sms, wechatPhone] = await Promise.all([authScreenApp(query), enabledSocialProviders(), currentSignInMethods(), currentSmsProvider(), currentWechatPhoneProvider()]);
   const admin = !app && isAdminCallback(query.callbackURL, env.ADMIN_APP_URL);
   // An app whose branding hides Google also gets no One Tap prompt.
-  const oneTap = appShowsProvider(app, "google") ? await googleOneTap() : null;
+  const [oneTap, loginDisplay] = await Promise.all([
+    appShowsProvider(app, "google") ? googleOneTap() : null,
+    admin ? DEFAULT_LOGIN_DISPLAY_SETTINGS : currentLoginDisplaySettings(),
+  ]);
 
   return (
     <AuthScreen locale={locale} app={app} appIntent="signIn">
@@ -41,6 +46,7 @@ export default async function Page({
           methods={admin ? { ...methods, password: true, passkey: true } : methods}
           smsEnabled={!admin && Boolean(sms) && app?.smsSignIn !== false}
           wechatPhoneEnabled={!admin && Boolean(wechatPhone) && app?.wechatPhoneSignIn !== false}
+          loginDisplay={loginDisplay}
           admin={admin}
         />
       </Suspense>

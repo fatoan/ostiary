@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Anmeldeanbieter",
         "description": "Lassen Sie Personen sich bei {name} mit Google, Apple, Microsoft und über 30 weiteren Konten anmelden.",
+        "loginDisplay": {
+          "title": "Anzeige der Anmeldeseite",
+          "description": "Legen Sie den SSO-Link und die Schaltflächentexte auf der regulären Anmeldeseite fest. Der direkte Link zur SSO-Anmeldung bleibt verfügbar.",
+          "showSso": "Link zur SSO-Anmeldung anzeigen",
+          "buttonLabels": "Schaltflächentexte",
+          "buttonLabelsHint": "Leere Felder verwenden den bisherigen Text in der Sprache der Anmeldeseite."
+        },
         "panel": {
           "copyCallback": "Callback-URL kopieren",
           "authAppFallback": "die Adresse der Anmelde-App",

@@ -904,6 +904,13 @@
       "signInProviders": {
         "title": "Inlogproviders",
         "description": "Laat mensen inloggen bij {name} met Google, Apple, Microsoft en meer dan 30 andere accounts.",
+        "loginDisplay": {
+          "title": "Weergave van de aanmeldpagina",
+          "description": "Stel de SSO-link en knopteksten op de gewone aanmeldpagina in. De directe link voor aanmelden via SSO blijft beschikbaar.",
+          "showSso": "Link voor aanmelden via SSO tonen",
+          "buttonLabels": "Knopteksten",
+          "buttonLabelsHint": "Laat een veld leeg om de bestaande tekst in de taal van de aanmeldpagina te gebruiken."
+        },
         "panel": {
           "copyCallback": "De callback-URL kopiëren",
           "authAppFallback": "het adres van de inlogapp",
