@@ -66,7 +66,7 @@ Key settings in `.env.example`:
 
 ## Reverse Proxy & HTTPS Domains
 
-Terminate TLS at a reverse proxy (Nginx, Caddy, Traefik, Cloudflare Tunnel, etc.) in front of `127.0.0.1:3000` (`auth`) and `127.0.0.1:3001` (`admin`).
+Terminate TLS at a reverse proxy (Nginx, Caddy, Traefik, Cloudflare Tunnel, etc.) in front of `127.0.0.1:3000` (`auth`) and `127.0.0.1:3001` (`admin`). Compose binds both ports to loopback by default. If the proxy is on another host, set `APP_BIND_ADDRESS` to a private interface and restrict inbound connections to the proxy before trusting its IP headers.
 
 Requirements:
 

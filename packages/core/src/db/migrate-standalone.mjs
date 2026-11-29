@@ -40,18 +40,34 @@ export function oauthResourceIdentifiers(baseURL, rawAudiences = "") {
 }
 
 function loadPg() {
-  const candidates = [
-    path.resolve(process.cwd(), "apps/auth/package.json"),
-    path.resolve(process.cwd(), "packages/core/package.json"),
-    import.meta.url,
+  const roots = [
+    process.cwd(),
+    path.resolve(process.cwd(), "apps/auth"),
+    path.resolve(process.cwd(), "packages/core"),
   ];
-  for (const base of candidates) {
+  const candidates = [];
+  for (const root of roots) {
+    candidates.push(path.join(root, "node_modules/pg/package.json"));
+  }
+  // Next.js standalone keeps the pnpm virtual store under node_modules/.pnpm:
+  // resolve the pg package inside each store directory directly.
+  const pnpmRoot = path.join(process.cwd(), "node_modules/.pnpm");
+  try {
+    for (const dir of fs.readdirSync(pnpmRoot)) {
+      if (dir.startsWith("pg@")) {
+        candidates.push(path.join(pnpmRoot, dir, "node_modules/pg/package.json"));
+      }
+    }
+  } catch {
+    // No .pnpm layout: skip.
+  }
+  for (const entry of candidates) {
     try {
-      const req = createRequire(base);
-      const mod = req("pg");
+      if (!fs.existsSync(entry)) continue;
+      const mod = createRequire(entry)(entry.replace(/package\.json$/, ""));
       return mod.default ?? mod;
     } catch {
-      // Try the next resolution root.
+      // Try the next candidate.
     }
   }
   throw new Error("Could not resolve 'pg' package from standalone runtime");

@@ -83,7 +83,7 @@ services:
     build: { context: ., target: auth, args: *build-args }
     restart: unless-stopped
     environment: *app-env
-    ports: ["${AUTH_PORT:-3000}:3000"]
+    ports: ["${APP_BIND_ADDRESS:-127.0.0.1}:${AUTH_PORT:-3000}:3000"]
     depends_on:
       db: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
@@ -93,7 +93,7 @@ services:
     build: { context: ., target: admin, args: *build-args }
     restart: unless-stopped
     environment: *app-env
-    ports: ["${ADMIN_PORT:-3001}:3001"]
+    ports: ["${APP_BIND_ADDRESS:-127.0.0.1}:${ADMIN_PORT:-3001}:3001"]
     depends_on:
       db: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
