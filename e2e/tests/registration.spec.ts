@@ -13,7 +13,7 @@ const registration = {
   token_endpoint_auth_method: "none",
   application_type: "native",
   grant_types: ["authorization_code", "refresh_token"],
-  scope: "openid profile email offline_access",
+  scope: "openid profile email phone offline_access",
 };
 
 async function setDynamicRegistration(page: Page, mode: RegExp) {

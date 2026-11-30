@@ -136,7 +136,7 @@ test("the Register application dialog sets private_key_jwt and a back-channel lo
   const dialog = adminPage.getByRole("dialog");
   await dialog.getByRole("textbox", { name: "Application name" }).fill(name);
   await dialog.getByLabel("Redirect URIs", { exact: true }).fill("https://app.e2e.test/callback");
-  await selectOption(adminPage, dialog, "Client authentication", "Private key JWT (public keys)");
+  await selectOption(adminPage, dialog, "Client authentication", "private_key_jwt");
   await dialog.getByRole("textbox", { name: "Public keys (JWKS)" }).fill("{not json");
   await dialog.getByRole("button", { name: "Create application" }).click();
   await expect(dialog.getByRole("alert")).toHaveText("The JWKS is not valid JSON.");

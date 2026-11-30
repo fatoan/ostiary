@@ -28,6 +28,7 @@ jobs:
   build:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     strategy:
@@ -48,13 +49,104 @@ jobs:
           target: ${{ matrix.target }}
           platforms: linux/amd64
           push: false
-          cache-from: type=gha,scope=ostiary-${{ matrix.target }}
-          cache-to: type=gha,mode=max,scope=ostiary-${{ matrix.target }}
+          cache-from: type=gha,scope=ostiary-${{ matrix.target }}-amd64
+          cache-to: type=gha,mode=max,scope=ostiary-${{ matrix.target }}-amd64
 
-  # Pushes to main and v* tags build and publish multi-arch images to GHCR via GITHUB_TOKEN.
+  # Pushes to main and v* tags build each architecture natively in parallel and push by digest to GHCR.
   publish:
     if: github.event_name != 'pull_request'
+    runs-on: ${{ matrix.arch.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [auth, admin]
+        arch:
+          - platform: linux/amd64
+            runner: ubuntu-latest
+            slug: amd64
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            slug: arm64
+    steps:
+      - name: Check platform selection
+        id: select
+        run: |
+          requested="${{ inputs.platforms || 'linux/amd64,linux/arm64' }}"
+          requested="${requested// /}"
+          if [[ ",${requested}," == *",${{ matrix.arch.platform }},"* ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.select.outputs.enabled == 'true'
+
+      - name: Set up Docker Buildx
+        if: steps.select.outputs.enabled == 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Set lowercased image name
+        if: steps.select.outputs.enabled == 'true'
+        id: image
+        run: |
+          echo "name=$(echo "${{ env.REGISTRY }}/${{ github.repository }}-${{ matrix.target }}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry
+        if: steps.select.outputs.enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata (OCI labels)
+        if: steps.select.outputs.enabled == 'true'
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+
+      - name: Build and push ${{ matrix.target }} (${{ matrix.arch.slug }}) by digest
+        if: steps.select.outputs.enabled == 'true'
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: ${{ matrix.target }}
+          platforms: ${{ matrix.arch.platform }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=image,name=${{ steps.image.outputs.name }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=ostiary-${{ matrix.target }}-${{ matrix.arch.slug }}
+          cache-to: type=gha,mode=max,scope=ostiary-${{ matrix.target }}-${{ matrix.arch.slug }}
+
+      - name: Export digest
+        if: steps.select.outputs.enabled == 'true'
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+
+      - name: Upload digest
+        if: steps.select.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.target }}-${{ matrix.arch.slug }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  # Combine per-architecture digests into a single multi-arch manifest list per image.
+  merge:
+    if: github.event_name != 'pull_request'
+    needs: [publish]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -63,13 +155,17 @@ jobs:
       matrix:
         target: [auth, admin]
     steps:
-      - uses: actions/checkout@v4
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digests-${{ matrix.target }}-*
+          merge-multiple: true
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Set lowercased image name
+        id: image
+        run: |
+          echo "name=$(echo "${{ env.REGISTRY }}/${{ github.repository }}-${{ matrix.target }}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
@@ -78,11 +174,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract image metadata (tags & OCI labels)
+      - name: Extract image metadata (tags)
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ github.repository }}-${{ matrix.target }}
+          images: ${{ steps.image.outputs.name }}
           tags: |
             type=ref,event=branch
             type=semver,pattern={{version}}
@@ -91,15 +187,31 @@ jobs:
             type=sha,prefix=sha-
             type=raw,value=latest,enable={{is_default_branch}}
 
-      - name: Build and push ${{ matrix.target }} image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./Dockerfile
-          target: ${{ matrix.target }}
-          platforms: ${{ inputs.platforms || 'linux/amd64,linux/arm64' }}
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha,scope=ostiary-${{ matrix.target }}-multiarch
-          cache-to: type=gha,mode=max,scope=ostiary-${{ matrix.target }}-multiarch
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create manifest list and push
+        working-directory: /tmp/digests
+        env:
+          IMAGE_NAME: ${{ steps.image.outputs.name }}
+          META_JSON: ${{ steps.meta.outputs.json }}
+        run: |
+          shopt -s nullglob
+          digests=(*)
+          if [ "${#digests[@]}" -eq 0 ]; then
+            echo "No image digests found to merge for ${{ matrix.target }}" >&2
+            exit 1
+          fi
+          mapfile -t tag_args < <(jq -r '.tags[] | "-t", .' <<< "$META_JSON")
+          sources=()
+          for d in "${digests[@]}"; do
+            sources+=("${IMAGE_NAME}@sha256:${d}")
+          done
+          docker buildx imagetools create "${tag_args[@]}" "${sources[@]}"
+
+      - name: Inspect published manifest
+        env:
+          META_JSON: ${{ steps.meta.outputs.json }}
+        run: |
+          first_tag="$(jq -r '.tags[0]' <<< "$META_JSON")"
+          docker buildx imagetools inspect "$first_tag"
