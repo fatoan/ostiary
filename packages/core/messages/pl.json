@@ -915,6 +915,13 @@
           "buttonLabels": "Etykiety przycisków",
           "buttonLabelsHint": "Pozostaw pole puste, aby użyć dotychczasowego tekstu w języku strony logowania."
         },
+        "defaultLocale": {
+          "title": "Domyślny język",
+          "description": "Używany, gdy odwiedzający nie ma zapisanej preferencji językowej, a przeglądarka nie żąda obsługiwanego języka. Zmiany zaczną obowiązywać we wszystkich instancjach w ciągu 30 sekund.",
+          "label": "Domyślny język",
+          "saved": "Zapisano domyślny język.",
+          "saveFailed": "Nie udało się zapisać domyślnego języka."
+        },
         "panel": {
           "copyCallback": "Kopiuj URL wywołania zwrotnego",
           "authAppFallback": "adres aplikacji logowania",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Zmieniono zasady sesji i haseł"
+          },
+          "default_locale": {
+            "update": "Zmieniono domyślny język"
           }
         },
         "actorPlaceholder": "Szukaj po wykonawcy (e-mail)…",

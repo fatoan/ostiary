@@ -11,7 +11,7 @@ import { leavesNoOwner, roleIncludesOwner } from "@ostiary/core/lib/admin/organi
 import { queueOrganizationInviteEmail } from "@ostiary/core/lib/email/queue-organization-invite-email";
 import { env } from "@ostiary/core/lib/env";
 import { PUBLIC_ORGANIZATION_ID } from "@ostiary/core/lib/organization-public";
-import { routing } from "@ostiary/core/i18n/routing";
+import { currentDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { makeEvent, memberSnapshot } from "@ostiary/core/lib/webhooks/events";
 import { enqueueWebhookEvents } from "@ostiary/core/lib/webhooks/outbox";
 import { adminAction, input } from "@/lib/admin-action";
@@ -153,9 +153,10 @@ export async function inviteMember(orgId: string, email: string, inviteRole: Rol
       inviterId: session.user.id,
       expiresAt: new Date(Date.now() + 48 * 3600 * 1000),
     });
+    const defaultLocale = await currentDefaultLocale();
     queueOrganizationInviteEmail({
       to: target,
-      inviteUrl: `${env.AUTH_APP_URL}/${routing.defaultLocale}/accept-invitation/${id}`,
+      inviteUrl: `${env.AUTH_APP_URL}/${defaultLocale}/accept-invitation/${id}`,
       organizationName: name,
       inviterName: session.user.name || "An administrator",
     });

@@ -915,6 +915,13 @@
           "buttonLabels": "Textos de los botones",
           "buttonLabelsHint": "Deja un campo vacío para usar el texto habitual en el idioma de la página de inicio de sesión."
         },
+        "defaultLocale": {
+          "title": "Idioma predeterminado",
+          "description": "Se usa cuando un visitante no tiene una preferencia de idioma guardada y su navegador no solicita un idioma compatible. Los cambios surten efecto en todas las instancias en un plazo de 30 segundos.",
+          "label": "Idioma predeterminado",
+          "saved": "Idioma predeterminado guardado.",
+          "saveFailed": "No se pudo guardar el idioma predeterminado."
+        },
         "panel": {
           "copyCallback": "Copiar la URL de callback",
           "authAppFallback": "la dirección de la aplicación de inicio de sesión",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Cambió la política de sesiones y contraseñas"
+          },
+          "default_locale": {
+            "update": "Cambió el idioma predeterminado"
           }
         },
         "actorPlaceholder": "Buscar por quién actuó (correo)…",

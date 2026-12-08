@@ -915,6 +915,13 @@
           "buttonLabels": "Button labels",
           "buttonLabelsHint": "Leave a field blank to use the existing text in the sign-in page’s language."
         },
+        "defaultLocale": {
+          "title": "Default language",
+          "description": "Used when a visitor has no saved language preference and their browser does not request a supported language. Changes take effect across instances within 30 seconds.",
+          "label": "Default language",
+          "saved": "Default language saved.",
+          "saveFailed": "Could not save the default language."
+        },
         "panel": {
           "copyCallback": "Copy the callback URL",
           "authAppFallback": "the sign-in app's address",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Changed the session and password policy"
+          },
+          "default_locale": {
+            "update": "Changed default language"
           }
         },
         "actorPlaceholder": "Search by who acted (email)…",

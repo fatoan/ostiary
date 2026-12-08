@@ -915,6 +915,13 @@
           "buttonLabels": "Knapptexter",
           "buttonLabelsHint": "Lämna fältet tomt för att använda den vanliga texten på inloggningssidans språk."
         },
+        "defaultLocale": {
+          "title": "Standardspråk",
+          "description": "Används när en besökare inte har någon sparad språkinställning och webbläsaren inte begär ett språk som stöds. Ändringar träder i kraft i alla instanser inom 30 sekunder.",
+          "label": "Standardspråk",
+          "saved": "Standardspråket sparades.",
+          "saveFailed": "Det gick inte att spara standardspråket."
+        },
         "panel": {
           "copyCallback": "Kopiera callback-URL:en",
           "authAppFallback": "inloggningsappens adress",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Ändrade policyn för sessioner och lösenord"
+          },
+          "default_locale": {
+            "update": "Ändrade standardspråk"
           }
         },
         "actorPlaceholder": "Sök på vem som agerade (e-post)…",

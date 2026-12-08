@@ -19,6 +19,8 @@ export function vitestConfig(packageDir, { include = ["**/*.test.ts"] } = {}) {
     },
     test: {
       environment: "node",
+      // next-intl's ESM middleware imports extensionless "next/server", which Node rejects unless Vite resolves it.
+      server: { deps: { inline: ["next-intl"] } },
       setupFiles: [path.join(coreDir, "vitest.setup.ts")],
       include,
       exclude: ["**/node_modules/**", "**/.next/**"],

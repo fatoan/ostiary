@@ -915,6 +915,13 @@
           "buttonLabels": "Testi dei pulsanti",
           "buttonLabelsHint": "Lascia un campo vuoto per usare il testo abituale nella lingua della pagina di accesso."
         },
+        "defaultLocale": {
+          "title": "Lingua predefinita",
+          "description": "Utilizzata quando un visitatore non ha una preferenza di lingua salvata e il browser non richiede una lingua supportata. Le modifiche hanno effetto su tutte le istanze entro 30 secondi.",
+          "label": "Lingua predefinita",
+          "saved": "Lingua predefinita salvata.",
+          "saveFailed": "Impossibile salvare la lingua predefinita."
+        },
         "panel": {
           "copyCallback": "Copia l’URL di callback",
           "authAppFallback": "l’indirizzo dell’app di accesso",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Criterio di sessioni e password modificato"
+          },
+          "default_locale": {
+            "update": "Lingua predefinita modificata"
           }
         },
         "actorPlaceholder": "Cerca per autore (email)…",

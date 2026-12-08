@@ -915,6 +915,13 @@
           "buttonLabels": "Schaltflächentexte",
           "buttonLabelsHint": "Leere Felder verwenden den bisherigen Text in der Sprache der Anmeldeseite."
         },
+        "defaultLocale": {
+          "title": "Standardsprache",
+          "description": "Wird verwendet, wenn ein Besucher keine gespeicherte Spracheinstellung hat und der Browser keine unterstützte Sprache anfordert. Änderungen werden innerhalb von 30 Sekunden auf allen Instanzen wirksam.",
+          "label": "Standardsprache",
+          "saved": "Standardsprache gespeichert.",
+          "saveFailed": "Die Standardsprache konnte nicht gespeichert werden."
+        },
         "panel": {
           "copyCallback": "Callback-URL kopieren",
           "authAppFallback": "die Adresse der Anmelde-App",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Sitzungs- und Passwortrichtlinie geändert"
+          },
+          "default_locale": {
+            "update": "Standardsprache geändert"
           }
         },
         "actorPlaceholder": "Nach Ausführendem suchen (E-Mail)…",

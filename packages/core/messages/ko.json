@@ -915,6 +915,13 @@
           "buttonLabels": "버튼 문구",
           "buttonLabelsHint": "필드를 비워 두면 로그인 페이지 언어에 맞는 기존 문구가 표시됩니다."
         },
+        "defaultLocale": {
+          "title": "기본 언어",
+          "description": "방문자에게 저장된 언어 설정이 없고 브라우저가 지원하는 언어를 요청하지 않을 때 사용됩니다. 변경 사항은 30초 이내에 모든 인스턴스에 적용됩니다.",
+          "label": "기본 언어",
+          "saved": "기본 언어를 저장했습니다.",
+          "saveFailed": "기본 언어를 저장할 수 없습니다."
+        },
         "panel": {
           "copyCallback": "콜백 URL 복사",
           "authAppFallback": "로그인 앱의 주소",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "세션 및 비밀번호 정책 변경"
+          },
+          "default_locale": {
+            "update": "기본 언어 변경"
           }
         },
         "actorPlaceholder": "수행자(이메일)로 검색…",

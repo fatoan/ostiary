@@ -915,6 +915,13 @@
           "buttonLabels": "Knaptekster",
           "buttonLabelsHint": "Lad feltet stå tomt for at bruge den hidtidige tekst på loginsidens sprog."
         },
+        "defaultLocale": {
+          "title": "Standardsprog",
+          "description": "Bruges, når en besøgende ikke har en gemt sprogindstilling, og browseren ikke anmoder om et understøttet sprog. Ændringer træder i kraft på tværs af instanser inden for 30 sekunder.",
+          "label": "Standardsprog",
+          "saved": "Standardsprog gemt.",
+          "saveFailed": "Kunne ikke gemme standardsproget."
+        },
         "panel": {
           "copyCallback": "Kopiér callback-URL'en",
           "authAppFallback": "login-appens adresse",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Ændrede politikken for sessioner og adgangskoder"
+          },
+          "default_locale": {
+            "update": "Ændrede standardsprog"
           }
         },
         "actorPlaceholder": "Søg efter hvem der handlede (e-mail)…",
