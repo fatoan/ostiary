@@ -66,14 +66,13 @@ export const proxy = withCsp(route, (request) => {
 });
 
 async function route(request: NextRequest): Promise<NextResponse> {
-  const defaultLocale = await currentDefaultLocale();
-  const intlResponse = handleI18nRequest(request, defaultLocale);
+  const intlResponse = await handleI18nRequest(request, currentDefaultLocale);
 
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;
   }
 
-  const { locale, restPath } = splitLocalePath(request.nextUrl.pathname, defaultLocale);
+  const { locale, restPath } = splitLocalePath(request.nextUrl.pathname);
   if (restPath === "/bind-phone") {
     intlResponse.headers.set("Referrer-Policy", "no-referrer");
     intlResponse.headers.set("Cache-Control", "no-store");

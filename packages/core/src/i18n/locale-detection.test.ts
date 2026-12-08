@@ -84,8 +84,10 @@ describe("normalizeAcceptLanguageHeader", () => {
     expect(normalizeAcceptLanguageHeader("zh_CN; q=0.9, en; q=0.5")).toBe("cn; q=0.9, en; q=0.5");
   });
 
-  it("leaves standard BCP-47 tags, non-matching prefixes, and wildcards untouched", () => {
+  it("leaves concrete language ranges untouched and removes wildcards before matching", () => {
     expect(normalizeAcceptLanguageHeader("en-US,en;q=0.9,fr-CA;q=0.8")).toBe("en-US,en;q=0.9,fr-CA;q=0.8");
-    expect(normalizeAcceptLanguageHeader("zha, uk-UA;q=0.8, *;q=0.1")).toBe("zha, uk-UA;q=0.8, *;q=0.1");
+    expect(normalizeAcceptLanguageHeader("zha, uk-UA;q=0.8, *;q=0.1")).toBe("zha, uk-UA;q=0.8");
+    expect(normalizeAcceptLanguageHeader("*;q=0.9,fr-FR;q=0.8,*,zh-Hans;q=0.7")).toBe("fr-FR;q=0.8,cn;q=0.7");
+    expect(normalizeAcceptLanguageHeader("*")).toBe("");
   });
 });

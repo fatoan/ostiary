@@ -47,6 +47,41 @@ describe("default locale setting", () => {
     expect(readAppSetting).toHaveBeenCalledTimes(2);
   });
 
+  it("bounds cold and expired cache waits while a single shared query continues", async () => {
+    const { currentDefaultLocale } = await loadModule();
+    vi.useFakeTimers();
+    try {
+      readAppSetting.mockImplementationOnce(() => new Promise((resolve) => {
+        setTimeout(() => resolve({ defaultLocale: "cn" }), 500);
+      }));
+      const cold = currentDefaultLocale();
+      const concurrent = currentDefaultLocale();
+      await vi.advanceTimersByTimeAsync(200);
+      expect(await cold).toBe("en");
+      expect(await concurrent).toBe("en");
+      expect(await currentDefaultLocale()).toBe("en");
+      expect(readAppSetting).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(300);
+      expect(await currentDefaultLocale()).toBe("cn");
+
+      await vi.advanceTimersByTimeAsync(30_000);
+      readAppSetting.mockImplementationOnce(() => new Promise((resolve) => {
+        setTimeout(() => resolve({ defaultLocale: "fr" }), 500);
+      }));
+      const refresh = currentDefaultLocale();
+      await vi.advanceTimersByTimeAsync(200);
+      expect(await refresh).toBe("cn");
+      expect(await currentDefaultLocale()).toBe("cn");
+      expect(readAppSetting).toHaveBeenCalledTimes(2);
+
+      await vi.advanceTimersByTimeAsync(300);
+      expect(await currentDefaultLocale()).toBe("fr");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("falls back to en on an initial DB failure and keeps the last known locale on later failures", async () => {
     const { currentDefaultLocale, invalidateDefaultLocale } = await loadModule();
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});

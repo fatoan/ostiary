@@ -18,14 +18,13 @@ const authAppUrl = env.AUTH_APP_URL!;
  * repeats these checks as a second gate.
  */
 async function route(request: NextRequest): Promise<NextResponse> {
-  const defaultLocale = await currentDefaultLocale();
-  const intlResponse = handleI18nRequest(request, defaultLocale);
+  const intlResponse = await handleI18nRequest(request, currentDefaultLocale);
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;
   }
 
   const { pathname, search } = request.nextUrl;
-  const { locale } = splitLocalePath(pathname, defaultLocale);
+  const { locale } = splitLocalePath(pathname);
   const session = await auth.api.getSession({ headers: request.headers });
   switch (adminAccess(session?.user)) {
     case "signed_out": {

@@ -21,6 +21,8 @@ export async function loadDefaultLocale(): Promise<AppLocale> {
 const defaultLocaleCache = refreshingCache({
   globalKey: "__ostiaryDefaultLocale",
   refreshMs: 30_000,
+  // Keep locale redirects responsive while the database connects or refreshes.
+  maxWaitMs: 200,
   initial: DEFAULT_LOCALE,
   load: loadDefaultLocale,
   loadError: "Could not load the default language setting",

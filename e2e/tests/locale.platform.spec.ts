@@ -33,8 +33,12 @@ test("browser locale detection and configurable default language apply to unpref
     expect(await redirectLocation("/login", { "accept-language": "zh-TW,zh;q=0.9,en;q=0.8" })).toBe("/cn/login");
     expect(await redirectLocation("/login", { "accept-language": "nn-NO,en;q=0.9" })).toBe("/no/login");
     expect(await redirectLocation("/login", { "accept-language": "en-US,en;q=0.9,zh-CN;q=0.8" })).toBe("/en/login");
-    // Unset default language falls back to English for unsupported browser languages.
-    expect(await redirectLocation("/login", { "accept-language": "th-TH,th;q=0.9" })).toBe("/en/login");
+    // Follow the fallback redirect and verify this browser has no sticky language before the save.
+    const fallbackHeaders = { "accept-language": "th-TH,*;q=0.1" };
+    const landing = await probe.get("/login", { headers: fallbackHeaders });
+    expect(landing.ok()).toBe(true);
+    expect(new URL(landing.url()).pathname).toBe("/en/login");
+    expect((await probe.storageState()).cookies.some(({ name }) => name === "NEXT_LOCALE")).toBe(false);
 
     // Change the app-level default language in the admin console.
     await adminPage.goto("/en/sign-in-providers");
@@ -59,13 +63,13 @@ test("browser locale detection and configurable default language apply to unpref
     // The auth app picks up the new default language within 30 seconds.
     await expect
       .poll(
-        async () => redirectLocation("/login", { "accept-language": "th-TH,th;q=0.9" }),
+        async () => redirectLocation("/login", fallbackHeaders),
         { timeout: 45_000, intervals: [1_000, 3_000] },
       )
       .toBe("/cn/login");
 
     // Supported browser languages and explicit NEXT_LOCALE cookies still take precedence over defaultLocale.
-    expect(await redirectLocation("/login", { "accept-language": "fr-FR,fr;q=0.9" })).toBe("/fr/login");
+    expect(await redirectLocation("/login", { "accept-language": "fr-FR,*;q=0.1" })).toBe("/fr/login");
     expect(await redirectLocation("/login", { "accept-language": "th-TH", cookie: "NEXT_LOCALE=de" })).toBe(
       "/de/login",
     );

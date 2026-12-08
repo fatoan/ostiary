@@ -37,16 +37,16 @@ export function mapLanguageTagToAppLocale(tag: string): AppLocale | undefined {
 }
 
 /**
- * Rewrites non-BCP-47 / aliased language tags inside an `Accept-Language` header (`zh` -> `cn`,
- * `nb`/`nn` -> `no`) while preserving weights (`;q=...`), ordering, and all other tags so
- * `next-intl`'s standard locale negotiation handles them natively.
+ * Normalizes browser language ranges (`zh` → `cn`, `nb`/`nn` → `no`) while preserving
+ * their weights and order. The wildcard is covered by the app fallback after concrete matches.
  */
 export function normalizeAcceptLanguageHeader(header: string): string {
   return header
     .split(",")
-    .map((entry) => {
+    .flatMap((entry) => {
       const [rawTag, ...params] = entry.split(";");
       const trimmed = rawTag?.trim() ?? "";
+      if (trimmed === "*") return [];
       if (!LANGUAGE_TAG_PATTERN.test(trimmed)) return entry;
       const primary = trimmed.toLowerCase().split(/[-_]/)[0];
       const mapped = primary ? PRIMARY_LANGUAGE_ALIASES[primary] : undefined;

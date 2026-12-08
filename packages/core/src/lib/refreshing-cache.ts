@@ -15,15 +15,17 @@ type CacheState<T> = {
  * more than once (Next.js server layers, tsx), and an admin change must reset the cache the
  * auth instance reads.
  *
- * invalidate() during a load is not lost: that load's result is served to the requests already
- * waiting for it, but the next `get()` loads again, so it sees the admin's change.
+ * A load invalidated in flight can still finish for its original callers. Only the current
+ * generation can publish its result to the cache.
  */
 export function refreshingCache<T>(options: {
   globalKey: string;
   refreshMs: number;
   initial: T;
   load: () => Promise<T>;
-  /** Served when a load fails before any has succeeded. Default: `initial`. */
+  /** Serve the last good value (or fallback) after this long. The shared load continues. */
+  maxWaitMs?: number;
+  /** Served on failure or timeout before any load has succeeded. Default: `initial`. */
   fallback?: () => T;
   /** Logged with the error when a load fails. */
   loadError: string;
@@ -40,26 +42,36 @@ export function refreshingCache<T>(options: {
   state.generation ??= 0;
   state.loaded ??= state.loadedAt > 0;
 
+  function fallbackValue(): T {
+    return state.loaded || !options.fallback ? state.current : options.fallback();
+  }
+
+  function limitWait(load: Promise<T>, maxWaitMs: number): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<void>((resolve) => { timer = setTimeout(resolve, maxWaitMs); });
+    return Promise.race([load, deadline.then(fallbackValue)]).finally(() => clearTimeout(timer));
+  }
+
   function startLoad(): Promise<T> {
     const generation = state.generation;
-    const promise = options
+    const load = options
       .load()
       .then((value) => {
-        state.current = value;
-        state.loaded = true;
-        // Fresh only if nothing was invalidated meanwhile.
-        if (state.generation === generation) state.loadedAt = Date.now();
+        if (state.generation === generation) {
+          state.current = value;
+          state.loaded = true;
+          state.loadedAt = Date.now();
+        }
         return value;
       })
       .catch((error) => {
-        // Keep serving the previous value (the fallback until a first successful load);
-        // retry on the next request.
         console.error(options.loadError, error);
-        return state.loaded || !options.fallback ? state.current : options.fallback();
+        return fallbackValue();
       })
       .finally(() => {
-        if (state.inFlight?.promise === promise) state.inFlight = null;
+        if (state.inFlight?.generation === generation) state.inFlight = null;
       });
+    const promise = options.maxWaitMs === undefined ? load : limitWait(load, options.maxWaitMs);
     state.inFlight = { promise, generation };
     return promise;
   }
