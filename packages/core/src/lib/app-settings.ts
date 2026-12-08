@@ -13,13 +13,23 @@ export function changeSignInSettings<T>(change: (tx: SettingsTransaction) => Pro
   });
 }
 
+function appSettingQuery(key: string, connection: Pick<typeof db, "select">) {
+  return connection.select({ value: appSetting.value }).from(appSetting).where(eq(appSetting.key, key)).limit(1);
+}
+
 /** The stored value of one `app_setting` row, undefined when it was never saved. */
 export async function readAppSetting(key: string, connection: Pick<typeof db, "select"> = db): Promise<unknown> {
-  const [row] = await connection
-    .select({ value: appSetting.value })
-    .from(appSetting)
-    .where(eq(appSetting.key, key))
-    .limit(1);
+  const [row] = await appSettingQuery(key, connection);
+  return row?.value;
+}
+
+/** A timed read on the shared pool, outside a transaction. Connection checkout has its own deadline. */
+export async function readAppSettingWithQueryTimeout(key: string, timeoutMs: number): Promise<unknown> {
+  const { sql: text, params: values } = appSettingQuery(key, db).toSQL();
+  // Drizzle doesn't expose the pg query timeout. Pass it to pg directly: Pool.query discards the
+  // client on timeout rather than leaving a hung query occupying a connection in the pool.
+  const query = { text, values, query_timeout: timeoutMs };
+  const { rows: [row] } = await db.$client.query<{ value: unknown }>(query);
   return row?.value;
 }
 

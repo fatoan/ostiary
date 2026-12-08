@@ -1,4 +1,4 @@
-import { readAppSetting, writeAppSetting } from "@ostiary/core/lib/app-settings";
+import { readAppSettingWithQueryTimeout, writeAppSetting } from "@ostiary/core/lib/app-settings";
 import { refreshingCache } from "@ostiary/core/lib/refreshing-cache";
 import { DEFAULT_LOCALE, parseDefaultLocale } from "@ostiary/core/lib/default-locale-options";
 import type { AppLocale } from "@ostiary/core/i18n/routing";
@@ -12,9 +12,10 @@ export {
 } from "@ostiary/core/lib/default-locale-options";
 
 const KEY = "default_locale";
+const QUERY_TIMEOUT_MS = 2_000;
 
 export async function loadDefaultLocale(): Promise<AppLocale> {
-  return parseDefaultLocale(await readAppSetting(KEY));
+  return parseDefaultLocale(await readAppSettingWithQueryTimeout(KEY, QUERY_TIMEOUT_MS));
 }
 
 /** Each instance reloads at most once every 30 seconds, matching other app settings. */

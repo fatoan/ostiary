@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { readAppSetting, writeAppSetting } = vi.hoisted(() => ({
-  readAppSetting: vi.fn(),
+const { readAppSettingWithQueryTimeout, writeAppSetting } = vi.hoisted(() => ({
+  readAppSettingWithQueryTimeout: vi.fn(),
   writeAppSetting: vi.fn(),
 }));
 
 vi.mock("@ostiary/core/lib/app-settings", () => ({
-  readAppSetting,
+  readAppSettingWithQueryTimeout,
   writeAppSetting,
 }));
 
@@ -23,35 +23,35 @@ describe("default locale setting", () => {
 
   it("returns en when unset and reads the stored locale when configured", async () => {
     const { loadDefaultLocale } = await loadModule();
-    readAppSetting.mockResolvedValueOnce(null);
+    readAppSettingWithQueryTimeout.mockResolvedValueOnce(null);
     expect(await loadDefaultLocale()).toBe("en");
-    expect(readAppSetting).toHaveBeenCalledWith("default_locale");
+    expect(readAppSettingWithQueryTimeout).toHaveBeenCalledWith("default_locale", 2_000);
 
-    readAppSetting.mockResolvedValueOnce({ defaultLocale: "cn" });
+    readAppSettingWithQueryTimeout.mockResolvedValueOnce({ defaultLocale: "cn" });
     expect(await loadDefaultLocale()).toBe("cn");
   });
 
   it("caches currentDefaultLocale and reloads after saveDefaultLocale", async () => {
     const { currentDefaultLocale, saveDefaultLocale } = await loadModule();
-    readAppSetting.mockResolvedValueOnce({ defaultLocale: "ja" });
+    readAppSettingWithQueryTimeout.mockResolvedValueOnce({ defaultLocale: "ja" });
     expect(await currentDefaultLocale()).toBe("ja");
     expect(await currentDefaultLocale()).toBe("ja");
-    expect(readAppSetting).toHaveBeenCalledTimes(1);
+    expect(readAppSettingWithQueryTimeout).toHaveBeenCalledTimes(1);
 
     writeAppSetting.mockResolvedValueOnce(undefined);
     await saveDefaultLocale("cn", "admin-1");
     expect(writeAppSetting).toHaveBeenCalledWith("default_locale", { defaultLocale: "cn" }, "admin-1");
 
-    readAppSetting.mockResolvedValueOnce({ defaultLocale: "cn" });
+    readAppSettingWithQueryTimeout.mockResolvedValueOnce({ defaultLocale: "cn" });
     expect(await currentDefaultLocale()).toBe("cn");
-    expect(readAppSetting).toHaveBeenCalledTimes(2);
+    expect(readAppSettingWithQueryTimeout).toHaveBeenCalledTimes(2);
   });
 
   it("bounds cold and expired cache waits while a single shared query continues", async () => {
     const { currentDefaultLocale } = await loadModule();
     vi.useFakeTimers();
     try {
-      readAppSetting.mockImplementationOnce(() => new Promise((resolve) => {
+      readAppSettingWithQueryTimeout.mockImplementationOnce(() => new Promise((resolve) => {
         setTimeout(() => resolve({ defaultLocale: "cn" }), 500);
       }));
       const cold = currentDefaultLocale();
@@ -60,20 +60,20 @@ describe("default locale setting", () => {
       expect(await cold).toBe("en");
       expect(await concurrent).toBe("en");
       expect(await currentDefaultLocale()).toBe("en");
-      expect(readAppSetting).toHaveBeenCalledTimes(1);
+      expect(readAppSettingWithQueryTimeout).toHaveBeenCalledTimes(1);
 
       await vi.advanceTimersByTimeAsync(300);
       expect(await currentDefaultLocale()).toBe("cn");
 
       await vi.advanceTimersByTimeAsync(30_000);
-      readAppSetting.mockImplementationOnce(() => new Promise((resolve) => {
+      readAppSettingWithQueryTimeout.mockImplementationOnce(() => new Promise((resolve) => {
         setTimeout(() => resolve({ defaultLocale: "fr" }), 500);
       }));
       const refresh = currentDefaultLocale();
       await vi.advanceTimersByTimeAsync(200);
       expect(await refresh).toBe("cn");
       expect(await currentDefaultLocale()).toBe("cn");
-      expect(readAppSetting).toHaveBeenCalledTimes(2);
+      expect(readAppSettingWithQueryTimeout).toHaveBeenCalledTimes(2);
 
       await vi.advanceTimersByTimeAsync(300);
       expect(await currentDefaultLocale()).toBe("fr");
@@ -86,14 +86,14 @@ describe("default locale setting", () => {
     const { currentDefaultLocale, invalidateDefaultLocale } = await loadModule();
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      readAppSetting.mockRejectedValueOnce(new Error("db down"));
+      readAppSettingWithQueryTimeout.mockRejectedValueOnce(new Error("db down"));
       expect(await currentDefaultLocale()).toBe("en");
 
-      readAppSetting.mockResolvedValueOnce({ defaultLocale: "cn" });
+      readAppSettingWithQueryTimeout.mockResolvedValueOnce({ defaultLocale: "cn" });
       expect(await currentDefaultLocale()).toBe("cn");
 
       invalidateDefaultLocale();
-      readAppSetting.mockRejectedValueOnce(new Error("db down again"));
+      readAppSettingWithQueryTimeout.mockRejectedValueOnce(new Error("db down again"));
       expect(await currentDefaultLocale()).toBe("cn");
     } finally {
       errorSpy.mockRestore();

@@ -10,7 +10,9 @@ vi.mock("@ostiary/core/db/index", async () => {
   const { drizzle } = await import("drizzle-orm/pglite");
   const schema = await import("@ostiary/core/db/schema");
   const client = new PGlite();
-  return { db: drizzle(client, { schema }), client };
+  // Adapt the one direct pg query-config call (the timed default-locale read) to PGlite.
+  const pool = { query: ({ text, values }: { text: string; values: unknown[] }) => client.query(text, values) };
+  return { db: Object.assign(drizzle(client, { schema }), { $client: pool }), client };
 });
 
 import * as database from "@ostiary/core/db/index";
