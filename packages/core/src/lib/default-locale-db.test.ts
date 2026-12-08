@@ -11,16 +11,16 @@ vi.mock("@ostiary/core/db/index", async () => {
 });
 
 it("discards a stalled default-locale query and reads the new value on the next request", async () => {
-  // Use pg's real Pool.query and Client.query timeout path, but no network: the first
-  // client never becomes ready to receive a query, and the second answers immediately.
+  // Use the real pg client deadline without a network: the first client never becomes
+  // ready for BEGIN, while the second can complete the read-only transaction.
   const stalledClient = Object.assign(new Client(), { release: vi.fn() });
   const healthyClient = Object.assign(new Client(), {
     release: vi.fn(),
-    query: vi.fn((_config, _values, done) => done(undefined, { rows: [{ value: { defaultLocale: "cn" } }] })),
+    query: vi.fn(async () => ({ rows: [{ value: { defaultLocale: "cn" } }] })),
   });
   const checkout = vi.spyOn(db.$client, "connect")
-    .mockImplementationOnce((done) => done(undefined, stalledClient, stalledClient.release))
-    .mockImplementationOnce((done) => done(undefined, healthyClient, healthyClient.release));
+    .mockImplementationOnce(async () => stalledClient)
+    .mockImplementationOnce(async () => healthyClient);
   const errors = vi.spyOn(console, "error").mockImplementation(() => {});
 
   vi.useFakeTimers();
@@ -32,8 +32,9 @@ it("discards a stalled default-locale query and reads the new value on the next 
     expect(checkout).toHaveBeenCalledTimes(1);
     expect(stalledClient.release).not.toHaveBeenCalled();
 
-    await vi.advanceTimersByTimeAsync(1_800);
-    expect(stalledClient.release).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ message: "Query read timeout" }));
+    await vi.advanceTimersByTimeAsync(2_300);
+    expect(stalledClient.release).toHaveBeenCalledExactlyOnceWith(true);
+    expect(errors).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ message: "Query read timeout" }));
     expect(await currentDefaultLocale()).toBe("cn");
     expect(await currentDefaultLocale()).toBe("cn");
     expect(checkout).toHaveBeenCalledTimes(2);

@@ -1,4 +1,5 @@
 import { eq, sql } from "drizzle-orm";
+import { DatabaseError } from "pg";
 
 import { db } from "@ostiary/core/db/index";
 import { appSetting } from "@ostiary/core/db/schema";
@@ -23,14 +24,46 @@ export async function readAppSetting(key: string, connection: Pick<typeof db, "s
   return row?.value;
 }
 
-/** A timed read on the shared pool, outside a transaction. Connection checkout has its own deadline. */
+/** A read with its own PostgreSQL statement deadline. Pool checkout has a separate timeout. */
 export async function readAppSettingWithQueryTimeout(key: string, timeoutMs: number): Promise<unknown> {
   const { sql: text, params: values } = appSettingQuery(key, db).toSQL();
-  // Drizzle doesn't expose the pg query timeout. Pass it to pg directly: Pool.query discards the
-  // client on timeout rather than leaving a hung query occupying a connection in the pool.
-  const query = { text, values, query_timeout: timeoutMs };
-  const { rows: [row] } = await db.$client.query<{ value: unknown }>(query);
-  return row?.value;
+  const client = await db.$client.connect();
+  let reusable = false;
+  let connectionFailed = false;
+  const onError = () => { connectionFailed = true; };
+  client.on("error", onError);
+
+  // Allow time to receive the server's cancellation; the client deadline still covers
+  // a stalled connection, including during BEGIN, COMMIT, or ROLLBACK.
+  const execute = (text: string, values?: unknown[]) => {
+    const query = { text, values, query_timeout: timeoutMs + 500 };
+    return client.query<{ value: unknown }>(query);
+  };
+
+  try {
+    await execute("begin read only");
+    // SET LOCAL, with a bound value. PostgreSQL stops a lock wait even if the client disconnects.
+    await execute("select set_config('statement_timeout', $1, true)", [`${timeoutMs}ms`]);
+    const { rows: [row] } = await execute(text, values);
+    await execute("commit");
+    reusable = true;
+    return row?.value;
+  } catch (error) {
+    // A server error (including statement_timeout) leaves the transaction aborted. Reset it
+    // before reuse. After a client/transport timeout we cannot rely on the connection to respond.
+    if (error instanceof DatabaseError && !connectionFailed) {
+      try {
+        await execute("rollback");
+        reusable = true;
+      } catch {
+        // Preserve the original read error and discard the connection.
+      }
+    }
+    throw error;
+  } finally {
+    client.off("error", onError);
+    client.release(!reusable || connectionFailed);
+  }
 }
 
 /** Creates or replaces one `app_setting` row. */

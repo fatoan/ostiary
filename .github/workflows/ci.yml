@@ -131,6 +131,9 @@ jobs:
       - name: Migrate and seed the database
         run: pnpm --filter @ostiary/e2e db:setup
 
+      - name: Verify default-language timeouts on PostgreSQL
+        run: OSTIARY_TEST_PG_URL="$DATABASE_URL" pnpm --filter @ostiary/core test src/lib/default-locale-postgres.test.ts
+
       - name: Build the auth and admin apps
         run: pnpm --filter @ostiary/e2e build:apps
 
