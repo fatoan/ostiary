@@ -21,6 +21,8 @@ import { normalizeChinaPhone } from "@ostiary/core/lib/phone";
 import { saveWechatPhoneProvider as persistWechatPhoneProvider } from "@ostiary/core/lib/sign-in-methods";
 import { wechatPhoneProviderInputSchema, type WechatPhoneProviderInput } from "@ostiary/core/lib/wechat-phone-provider";
 import type { ActionResult } from "@/lib/action-result";
+import { defaultLocaleInputSchema, type DefaultLocaleSetting } from "@ostiary/core/lib/default-locale-options";
+import { saveDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { loginDisplayInputSchema, type LoginDisplaySettings } from "@ostiary/core/lib/login-display-options";
 import { saveLoginDisplaySettings } from "@ostiary/core/lib/login-display";
 
@@ -162,6 +164,14 @@ export async function saveLoginDisplay(settings: LoginDisplaySettings): Promise<
   return adminAction(loginDisplayInputSchema, settings, async (value, { session, audit }) => {
     await saveLoginDisplaySettings(value, session.user.id);
     await audit({ action: "login_display.update", metadata: { showSso: value.showSso } });
+    return { ok: true };
+  });
+}
+
+export async function saveDefaultLocaleSetting(settings: DefaultLocaleSetting): Promise<ActionResult> {
+  return adminAction(defaultLocaleInputSchema, settings, async (value, { session, audit }) => {
+    await saveDefaultLocale(value.defaultLocale, session.user.id);
+    await audit({ action: "default_locale.update", metadata: { defaultLocale: value.defaultLocale } });
     return { ok: true };
   });
 }

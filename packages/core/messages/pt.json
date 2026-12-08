@@ -915,6 +915,13 @@
           "buttonLabels": "Textos dos botões",
           "buttonLabelsHint": "Deixe um campo em branco para usar o texto habitual no idioma da página de início de sessão."
         },
+        "defaultLocale": {
+          "title": "Idioma padrão",
+          "description": "Usado quando um visitante não tem uma preferência de idioma salva e o navegador não solicita um idioma compatível. As alterações entram em vigor em todas as instâncias em até 30 segundos.",
+          "label": "Idioma padrão",
+          "saved": "Idioma padrão salvo.",
+          "saveFailed": "Não foi possível salvar o idioma padrão."
+        },
         "panel": {
           "copyCallback": "Copiar a URL de callback",
           "authAppFallback": "o endereço do app de login",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Alterou a política de sessões e palavras-passe"
+          },
+          "default_locale": {
+            "update": "Alterou o idioma padrão"
           }
         },
         "actorPlaceholder": "Pesquisar por quem agiu (e-mail)…",

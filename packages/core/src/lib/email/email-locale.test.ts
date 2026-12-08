@@ -20,8 +20,10 @@ describe("emailLocale", () => {
     expect(emailLocale(h({ "accept-language": "de;q=0, it" }))).toBe("it");
   });
 
-  it("defaults to English", () => {
+  it("defaults to English or the configured default locale", () => {
     expect(emailLocale(undefined)).toBe("en");
     expect(emailLocale(h({ referer: "not a url", cookie: "NEXT_LOCALE=zz" }))).toBe("en");
+    expect(emailLocale(undefined, "cn")).toBe("cn");
+    expect(emailLocale(h({ "accept-language": "uk-UA" }), "ja")).toBe("ja");
   });
 });

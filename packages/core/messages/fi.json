@@ -915,6 +915,13 @@
           "buttonLabels": "Painiketekstit",
           "buttonLabelsHint": "Jätä kenttä tyhjäksi, jos haluat käyttää aiempaa tekstiä kirjautumissivun kielellä."
         },
+        "defaultLocale": {
+          "title": "Oletuskieli",
+          "description": "Käytetään, kun kävijällä ei ole tallennettua kieliasetusta eikä selain pyydä tuettua kieltä. Muutokset tulevat voimaan kaikissa instansseissa 30 sekunnin kuluessa.",
+          "label": "Oletuskieli",
+          "saved": "Oletuskieli tallennettu.",
+          "saveFailed": "Oletuskieltä ei voitu tallentaa."
+        },
         "panel": {
           "copyCallback": "Kopioi paluuosoite (callback URL)",
           "authAppFallback": "kirjautumissovelluksen osoite",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Muutti istunto- ja salasanakäytäntöä"
+          },
+          "default_locale": {
+            "update": "Muutti oletuskielen"
           }
         },
         "actorPlaceholder": "Hae tekijän mukaan (sähköposti)…",

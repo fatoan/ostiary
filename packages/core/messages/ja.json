@@ -915,6 +915,13 @@
           "buttonLabels": "ボタンの表示名",
           "buttonLabelsHint": "空欄の場合は、ログイン画面の言語に応じた従来の文言が表示されます。"
         },
+        "defaultLocale": {
+          "title": "デフォルト言語",
+          "description": "訪問者に保存された言語設定がなく、ブラウザーが対応言語を要求しない場合に使用されます。変更は30秒以内にすべてのインスタンスに反映されます。",
+          "label": "デフォルト言語",
+          "saved": "デフォルト言語を保存しました。",
+          "saveFailed": "デフォルト言語を保存できませんでした。"
+        },
         "panel": {
           "copyCallback": "コールバック URL をコピー",
           "authAppFallback": "サインインアプリのアドレス",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "セッションとパスワードのポリシーを変更"
+          },
+          "default_locale": {
+            "update": "デフォルト言語を変更"
           }
         },
         "actorPlaceholder": "実行者（メール）で検索…",

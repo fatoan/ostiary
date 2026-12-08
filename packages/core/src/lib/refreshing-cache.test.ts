@@ -44,6 +44,21 @@ describe("refreshingCache", () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps the new value when the invalidated load finishes last", async () => {
+    const { load, pending } = deferredLoads<string>();
+    const c = cache(load, { initial: "en" });
+    const stale = c.get();
+    c.invalidate();
+    const fresh = c.get();
+
+    pending[1]!.resolve("cn");
+    expect(await fresh).toBe("cn");
+    pending[0]!.resolve("en");
+    expect(await stale).toBe("en");
+    expect(await c.get()).toBe("cn");
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
   it("reloads on the next get() when a stale load finishes after invalidate()", async () => {
     const { load, pending } = deferredLoads<string>();
     const c = cache(load, { initial: "none" });

@@ -915,6 +915,13 @@
           "buttonLabels": "Düğme metinleri",
           "buttonLabelsHint": "Oturum açma sayfasının dilindeki mevcut metni kullanmak için alanı boş bırakın."
         },
+        "defaultLocale": {
+          "title": "Varsayılan dil",
+          "description": "Ziyaretçinin kayıtlı bir dil tercihi olmadığında ve tarayıcısı desteklenen bir dil istemediğinde kullanılır. Değişiklikler 30 saniye içinde tüm örneklerde geçerli olur.",
+          "label": "Varsayılan dil",
+          "saved": "Varsayılan dil kaydedildi.",
+          "saveFailed": "Varsayılan dil kaydedilemedi."
+        },
         "panel": {
           "copyCallback": "Geri çağırma URL'sini kopyala",
           "authAppFallback": "giriş uygulamasının adresi",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Oturum ve parola ilkesi değiştirildi"
+          },
+          "default_locale": {
+            "update": "Varsayılan dil değiştirildi"
           }
         },
         "actorPlaceholder": "İşlemi yapana göre ara (e-posta)…",

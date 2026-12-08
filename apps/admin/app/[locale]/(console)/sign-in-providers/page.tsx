@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/admin/common/page-header";
 import { AdminSignInProvidersPanel } from "@/components/admin/sign-in-providers/admin-sign-in-providers-panel";
-import { BuiltInSignInCard, LoginDisplayCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { BuiltInSignInCard, DefaultLocaleCard, LoginDisplayCard } from "@/components/admin/sign-in-providers/sign-in-settings-cards";
+import { loadDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { loadLoginDisplaySettings } from "@ostiary/core/lib/login-display";
 import { loadSignInMethods } from "@ostiary/core/lib/sign-in-methods";
 import { loadSmsProvider, loadSmsProviderAdminView } from "@ostiary/core/lib/sms-provider";
@@ -33,9 +34,10 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
   await requireAdminSession();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "admin.pages.signInProviders" });
-  const [methods, loginDisplay, sms, smsRuntime, wechatPhone, providers, linked] = await Promise.all([
+  const [methods, loginDisplay, defaultLocale, sms, smsRuntime, wechatPhone, providers, linked] = await Promise.all([
     loadSignInMethods(),
     loadLoginDisplaySettings(),
+    loadDefaultLocale(),
     loadSmsProviderAdminView(),
     loadSmsProvider(),
     loadWechatPhoneProviderAdminView(),
@@ -51,6 +53,7 @@ export default async function AdminSignInProvidersPage({ params }: { params: Pro
       <PageHeader title={t("title")} description={t("description", { name: brand.name })} />
       <BuiltInSignInCard initial={methods} />
       <LoginDisplayCard initial={loginDisplay} />
+      <DefaultLocaleCard initial={defaultLocale} />
       <AdminSignInProvidersPanel
         sms={sms}
         smsAvailable={Boolean(smsRuntime)}

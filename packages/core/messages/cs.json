@@ -915,6 +915,13 @@
           "buttonLabels": "Popisky tlačítek",
           "buttonLabelsHint": "Prázdné pole použije původní text v jazyce přihlašovací stránky."
         },
+        "defaultLocale": {
+          "title": "Výchozí jazyk",
+          "description": "Použije se, když návštěvník nemá uloženou jazykovou předvolbu a jeho prohlížeč nepožaduje podporovaný jazyk. Změny se ve všech instancích projeví do 30 sekund.",
+          "label": "Výchozí jazyk",
+          "saved": "Výchozí jazyk byl uložen.",
+          "saveFailed": "Výchozí jazyk se nepodařilo uložit."
+        },
         "panel": {
           "copyCallback": "Kopírovat URL zpětného volání",
           "authAppFallback": "adresa přihlašovací aplikace",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Změněny zásady relací a hesel"
+          },
+          "default_locale": {
+            "update": "Změněn výchozí jazyk"
           }
         },
         "actorPlaceholder": "Hledat podle toho, kdo akci provedl (e-mail)…",

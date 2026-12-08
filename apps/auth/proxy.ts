@@ -1,14 +1,13 @@
-import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 
+import { currentDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { env } from "@ostiary/core/lib/env";
 import { resolveSafeRedirect } from "@ostiary/core/lib/safe-redirect";
 import { withCsp } from "@ostiary/core/lib/with-csp";
 import { localizedUrl, splitLocalePath } from "@ostiary/core/i18n/locale-path";
+import { handleI18nRequest } from "@ostiary/core/i18n/middleware";
 import { routing, type AppLocale } from "@ostiary/core/i18n/routing";
 import { auth } from "@/lib/auth";
-
-const handleI18n = createMiddleware(routing);
 
 /**
  * Where a signed-in visitor of /login or /signup should go: the requested callbackURL when it
@@ -67,7 +66,7 @@ export const proxy = withCsp(route, (request) => {
 });
 
 async function route(request: NextRequest): Promise<NextResponse> {
-  const intlResponse = handleI18n(request);
+  const intlResponse = await handleI18nRequest(request, currentDefaultLocale);
 
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;

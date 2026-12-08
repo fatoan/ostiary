@@ -915,6 +915,13 @@
           "buttonLabels": "Knappetekster",
           "buttonLabelsHint": "La feltet stå tomt for å bruke den vanlige teksten på språket til innloggingssiden."
         },
+        "defaultLocale": {
+          "title": "Standardspråk",
+          "description": "Brukes når en besøkende ikke har en lagret språkinnstilling og nettleseren ikke ber om et støttet språk. Endringer trer i kraft på tvers av instanser innen 30 sekunder.",
+          "label": "Standardspråk",
+          "saved": "Standardspråk lagret.",
+          "saveFailed": "Kunne ikke lagre standardspråket."
+        },
         "panel": {
           "copyCallback": "Kopier callback-URL-en",
           "authAppFallback": "innloggingsappens adresse",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Endret retningslinjene for økter og passord"
+          },
+          "default_locale": {
+            "update": "Endret standardspråk"
           }
         },
         "actorPlaceholder": "Søk etter hvem som handlet (e-post)…",

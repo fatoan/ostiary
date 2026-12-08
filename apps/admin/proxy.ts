@@ -1,14 +1,13 @@
-import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 
 import { adminAccess } from "@ostiary/core/lib/admin/admin-access";
+import { currentDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { env } from "@ostiary/core/lib/env";
 import { withCsp } from "@ostiary/core/lib/with-csp";
 import { localizedUrl, splitLocalePath } from "@ostiary/core/i18n/locale-path";
-import { routing } from "@ostiary/core/i18n/routing";
+import { handleI18nRequest } from "@ostiary/core/i18n/middleware";
 import { auth } from "@/lib/auth";
 
-const handleI18n = createMiddleware(routing);
 // lib/auth.ts refuses to start without both URLs.
 const authAppUrl = env.AUTH_APP_URL!;
 
@@ -19,7 +18,7 @@ const authAppUrl = env.AUTH_APP_URL!;
  * repeats these checks as a second gate.
  */
 async function route(request: NextRequest): Promise<NextResponse> {
-  const intlResponse = handleI18n(request);
+  const intlResponse = await handleI18nRequest(request, currentDefaultLocale);
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
     return intlResponse;
   }

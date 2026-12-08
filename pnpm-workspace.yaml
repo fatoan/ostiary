@@ -70,3 +70,6 @@ catalog:
   "uqr": "0.1.2"
   "vitest": "4.1.12"
   "zod": "4.6.7"
+  '@formatjs/intl-localematcher': 0.8.14
+  negotiator: 1.1.0
+  '@types/negotiator': 0.6.4

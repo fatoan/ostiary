@@ -915,6 +915,13 @@
           "buttonLabels": "按钮显示名称",
           "buttonLabelsHint": "留空时使用登录页当前语言的原有文案。"
         },
+        "defaultLocale": {
+          "title": "默认语言",
+          "description": "当访问者未保存语言偏好且浏览器未请求受支持的语言时使用。更改将在 30 秒内在所有实例上生效。",
+          "label": "默认语言",
+          "saved": "默认语言已保存。",
+          "saveFailed": "无法保存默认语言。"
+        },
         "panel": {
           "copyCallback": "复制回调 URL",
           "authAppFallback": "登录应用的地址",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "更改了会话与密码策略"
+          },
+          "default_locale": {
+            "update": "更改了默认语言"
           }
         },
         "actorPlaceholder": "按操作者（邮箱）搜索…",

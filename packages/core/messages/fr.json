@@ -915,6 +915,13 @@
           "buttonLabels": "Libellés des boutons",
           "buttonLabelsHint": "Laissez un champ vide pour utiliser le texte habituel dans la langue de la page de connexion."
         },
+        "defaultLocale": {
+          "title": "Langue par défaut",
+          "description": "Utilisée lorsqu’un visiteur n’a pas de préférence de langue enregistrée et que son navigateur ne demande aucune langue prise en charge. Les modifications prennent effet sur toutes les instances dans les 30 secondes.",
+          "label": "Langue par défaut",
+          "saved": "Langue par défaut enregistrée.",
+          "saveFailed": "Impossible d’enregistrer la langue par défaut."
+        },
         "panel": {
           "copyCallback": "Copier l’URL de rappel",
           "authAppFallback": "l’adresse de l’application de connexion",
@@ -2026,6 +2033,9 @@
           },
           "security": {
             "update_policy": "Politique de sessions et de mots de passe modifiée"
+          },
+          "default_locale": {
+            "update": "A modifié la langue par défaut"
           }
         },
         "actorPlaceholder": "Rechercher par auteur (e-mail)…",

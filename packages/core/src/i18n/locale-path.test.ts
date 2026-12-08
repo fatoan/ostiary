@@ -12,6 +12,8 @@ describe("splitLocalePath", () => {
     expect(splitLocalePath("/")).toEqual({ locale: "en", restPath: "/" });
     expect(splitLocalePath("/login")).toEqual({ locale: "en", restPath: "/login" });
     expect(splitLocalePath("/xx/login")).toEqual({ locale: "en", restPath: "/xx/login" });
+    expect(splitLocalePath("/", "cn")).toEqual({ locale: "cn", restPath: "/" });
+    expect(splitLocalePath("/login", "ja")).toEqual({ locale: "ja", restPath: "/login" });
   });
 });
 

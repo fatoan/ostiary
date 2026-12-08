@@ -20,6 +20,7 @@
     "@better-auth/passkey": "catalog:",
     "@better-auth/scim": "catalog:",
     "@better-auth/sso": "catalog:",
+    "@formatjs/intl-localematcher": "catalog:",
     "@vercel/analytics": "catalog:",
     "@xmldom/xmldom": "catalog:",
     "bcryptjs": "catalog:",
@@ -30,6 +31,7 @@
     "drizzle-orm": "catalog:",
     "framer-motion": "catalog:",
     "lucide-react": "catalog:",
+    "negotiator": "catalog:",
     "next": "catalog:",
     "next-intl": "catalog:",
     "next-themes": "catalog:",
@@ -48,6 +50,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",
     "@formatjs/icu-messageformat-parser": "catalog:",
+    "@types/negotiator": "catalog:",
     "@types/node": "catalog:",
     "@types/pg": "catalog:",
     "@types/react": "catalog:",

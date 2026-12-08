@@ -43,7 +43,7 @@ import { idTokenIdentityClaims, phoneClaims, PHONE_CLAIMS, withoutPlaceholderEma
 import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES } from "@ostiary/core/lib/sign-in-code";
 import { emailLocale } from "@ostiary/core/lib/email/email-locale";
 import { captchaPluginOptions } from "@ostiary/core/lib/captcha";
-import { routing } from "@ostiary/core/i18n/routing";
+import { currentDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { recordAudit } from "@ostiary/core/lib/audit";
 import { clientIp } from "@ostiary/core/lib/auth-events";
 import { MAX_DEVICE_SESSIONS } from "@ostiary/core/lib/device-accounts";
@@ -515,7 +515,7 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain, enableWechat
                 enabled: true,
                 deleteTokenExpiresIn: ACCOUNT_DELETION_LINK_MINUTES * 60,
                 sendDeleteAccountVerification: async ({ user, token }, request) => {
-                    const locale = emailLocale(request?.headers);
+                    const locale = emailLocale(request?.headers, await currentDefaultLocale());
                     const url = `${baseURL}/${locale}/delete-account?token=${encodeURIComponent(token)}`;
                     queueAccountDeletionEmail({ to: user.email, url, locale });
                 },
@@ -618,7 +618,7 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain, enableWechat
                 // first use, after removing its password and sessions (they were never proven).
                 sendVerificationOTP: async ({ email, otp, type }, ctx) => {
                     if (type !== "sign-in") return;
-                    const locale = emailLocale(ctx?.headers ?? ctx?.request?.headers);
+                    const locale = emailLocale(ctx?.headers ?? ctx?.request?.headers, await currentDefaultLocale());
                     queueSignInCodeEmail({ to: email, code: otp, locale });
                 },
             }),
@@ -679,7 +679,8 @@ export function createAuth({ baseURL, trustedOrigins, cookieDomain, enableWechat
                 // server, so the UI is not the only gate.
                 allowUserToCreateOrganization: (user) => isPlatformAdmin(user.role),
                 sendInvitationEmail: async (data) => {
-                    const inviteUrl = `${baseURL}/${routing.defaultLocale}/accept-invitation/${data.id}`;
+                    const defaultLocale = await currentDefaultLocale();
+                    const inviteUrl = `${baseURL}/${defaultLocale}/accept-invitation/${data.id}`;
                     queueOrganizationInviteEmail({
                         to: data.email,
                         inviteUrl,

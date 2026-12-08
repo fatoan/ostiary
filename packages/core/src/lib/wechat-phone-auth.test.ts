@@ -13,6 +13,12 @@ vi.mock("@ostiary/core/db/index", async () => {
   return { db: drizzle(client, { schema }), client };
 });
 
+vi.mock("@ostiary/core/lib/app-settings", async (importOriginal) => {
+  const settings = await importOriginal<typeof import("@ostiary/core/lib/app-settings")>();
+  // Keep the settings read against PGlite; the pg transaction is exercised separately.
+  return { ...settings, readAppSettingWithQueryTimeout: (key: string) => settings.readAppSetting(key) };
+});
+
 import * as database from "@ostiary/core/db/index";
 import * as schema from "@ostiary/core/db/schema";
 import { createAppContextToken, verifyAppContext } from "@ostiary/core/lib/app-branding/context";

@@ -7,6 +7,7 @@ import { z } from "zod";
 import { routing } from "@ostiary/core/i18n/routing";
 import { createAppContextToken, resumeAuthorizePath, verifyAppContext } from "@ostiary/core/lib/app-branding/context";
 import { recordAuthEvent } from "@ostiary/core/lib/auth-events";
+import { currentDefaultLocale } from "@ostiary/core/lib/default-locale";
 import { env } from "@ostiary/core/lib/env";
 import { normalizeChinaPhone } from "@ostiary/core/lib/phone";
 import { SIGN_IN_CODE_LENGTH } from "@ostiary/core/lib/sign-in-code";
@@ -79,7 +80,7 @@ export function wechatPhoneEndpoints(baseURL: string) {
         if (!provider) throw unavailable();
         const query = new URL(ctx.request.url).searchParams;
         const requestedLocale = query.get("locale");
-        const locale = routing.locales.find((entry) => entry === requestedLocale) ?? routing.defaultLocale;
+        const locale = routing.locales.find((entry) => entry === requestedLocale) ?? (await currentDefaultLocale());
         const app = verifyAppContext(query, env.BETTER_AUTH_SECRET);
         if ((query.has("app") || query.has("sig")) && !app) {
           throw new APIError("BAD_REQUEST", { code: "WECHAT_PHONE_INVALID_CONTEXT", message: "The application sign-in request is invalid." });
@@ -104,7 +105,7 @@ export function wechatPhoneEndpoints(baseURL: string) {
       wechatPhoneCallback: createAuthEndpoint("/wechat-phone/callback", { method: "GET", metadata: privateResponse, requireRequest: true }, async (ctx) => {
         privateHeaders(ctx);
         const query = new URL(ctx.request.url).searchParams;
-        let retry = `/${routing.defaultLocale}/login`;
+        let retry = `/${await currentDefaultLocale()}/login`;
         function fail() {
           const url = new URL(retry, baseURL);
           url.searchParams.set("wechatPhoneError", "callback_failed");
